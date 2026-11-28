@@ -1,0 +1,227 @@
+import dotenv from 'dotenv';
+import express from 'express';
+import type { Request, Response } from 'express';
+import fs from 'fs';
+import path from 'path';
+import Stripe from 'stripe';
+import { fileURLToPath } from 'url';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const ALLOWED_DONATION_AMOUNTS_AUD = new Set<number>([5, 10, 20, 50, 100]);
+const SESSION_ID_PATTERN = /^cs_(test|live)_[a-zA-Z0-9]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const HOST_PATTERN = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/;
+
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY?.trim() || '';
+const stripeWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim() || '';
+
+const stripeClient = stripeSecretKey
+  ? new Stripe(stripeSecretKey, {
+      apiVersion: '2025-02-24.acacia' as Stripe.LatestApiVersion,
+    })
+  : null;
+
+function resolveSafeBaseUrl(req: Request): string | null {
+  const configuredAppUrl = process.env.APP_URL?.trim();
+  if (configuredAppUrl && configuredAppUrl !== 'MY_APP_URL') {
+    try {
+      const parsed = new URL(configuredAppUrl);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.origin;
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  const forwardedHost = req.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const rawHost = forwardedHost || req.get('host')?.trim() || '';
+  if (!rawHost || !HOST_PATTERN.test(rawHost)) {
+    return null;
+  }
+
+  const forwardedProto = req.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const protocol = forwardedProto === 'https' || req.secure ? 'https' : 'http';
+  return `${protocol}://${rawHost}`;
+}
+
+function sanitizeText(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLength);
+}
+
+async function startServer() {
+  const app = express();
+  app.set('trust proxy', 1);
+
+  // Stripe webhook requires the raw request body before express.json() parses payloads.
+  app.post(
+    '/api/donations/webhook',
+    express.raw({ type: 'application/json' }),
+    (req: Request, res: Response) => {
+      if (!stripeClient || !stripeWebhookSecret) {
+        res.status(503).json({ error: 'Stripe webhook is not configured.' });
+        return;
+      }
+
+      const signature = req.headers['stripe-signature'];
+      if (typeof signature !== 'string' || !signature) {
+        res.status(400).json({ error: 'Missing Stripe signature header.' });
+        return;
+      }
+
+      try {
+        stripeClient.webhooks.constructEvent(req.body as Buffer, signature, stripeWebhookSecret);
+        res.json({ received: true });
+      } catch {
+        res.status(400).json({ error: 'Webhook signature verification failed.' });
+      }
+    }
+  );
+
+  app.use(express.json({ limit: '16kb' }));
+
+  app.get('/api/donations/config', (_req: Request, res: Response) => {
+    res.json({
+      configured: Boolean(stripeClient),
+      currency: 'AUD',
+      allowedAmounts: [5, 10, 20, 50, 100],
+    });
+  });
+
+  app.post('/api/donations/create-checkout-session', async (req: Request, res: Response) => {
+    const rawAmount = req.body?.amountAud;
+    const amountAud = typeof rawAmount === 'number' ? rawAmount : Number(rawAmount);
+
+    if (!Number.isInteger(amountAud) || !ALLOWED_DONATION_AMOUNTS_AUD.has(amountAud)) {
+      res.status(400).json({
+        error: 'Please choose one of the supported donation amounts: $5, $10, $20, $50, or $100 AUD.',
+      });
+      return;
+    }
+
+    const supporterName = sanitizeText(req.body?.supporterName, 80);
+    const supporterEmail = sanitizeText(req.body?.supporterEmail, 120);
+    const note = sanitizeText(req.body?.note, 300);
+
+    if (supporterEmail && !EMAIL_PATTERN.test(supporterEmail)) {
+      res.status(400).json({ error: 'Please enter a valid email address or leave it blank.' });
+      return;
+    }
+
+    if (!stripeClient) {
+      res.status(503).json({
+        configured: false,
+        error:
+          'Online card checkout is ready as soon as STRIPE_SECRET_KEY is configured in environment secrets.',
+      });
+      return;
+    }
+
+    const baseUrl = resolveSafeBaseUrl(req);
+    if (!baseUrl) {
+      res.status(400).json({ error: 'Unable to determine a valid application origin for checkout redirect.' });
+      return;
+    }
+
+    try {
+      const session = await stripeClient.checkout.sessions.create({
+        mode: 'payment',
+        submit_type: 'donate',
+        customer_email: supporterEmail || undefined,
+        line_items: [
+          {
+            quantity: 1,
+            price_data: {
+              currency: 'aud',
+              unit_amount: amountAud * 100,
+              product_data: {
+                name: `Donate to WoRB — $${amountAud} AUD`,
+                description:
+                  'Independent supporter contribution for Project WoRB (World of Rohan Baldua Cartoon Universe).',
+              },
+            },
+          },
+        ],
+        metadata: {
+          source: 'project-worb-donate',
+          amountAud: String(amountAud),
+          supporterName,
+          note,
+        },
+        success_url: `${baseUrl}/?donate_status=success&session_id={CHECKOUT_SESSION_ID}#donate`,
+        cancel_url: `${baseUrl}/?donate_status=cancelled#donate`,
+      });
+
+      if (!session.url) {
+        res.status(502).json({ error: 'Checkout session did not return a payment URL.' });
+        return;
+      }
+
+      res.json({
+        configured: true,
+        url: session.url,
+        sessionId: session.id,
+      });
+    } catch {
+      res.status(502).json({ error: 'Unable to start Stripe Checkout right now. Please try again shortly.' });
+    }
+  });
+
+  app.get('/api/donations/session-status', async (req: Request, res: Response) => {
+    const sessionId = typeof req.query.session_id === 'string' ? req.query.session_id.trim() : '';
+
+    if (!SESSION_ID_PATTERN.test(sessionId)) {
+      res.status(400).json({ error: 'Invalid checkout session identifier.' });
+      return;
+    }
+
+    if (!stripeClient) {
+      res.status(503).json({ error: 'Stripe is not configured on the server.' });
+      return;
+    }
+
+    try {
+      const session = await stripeClient.checkout.sessions.retrieve(sessionId);
+      res.json({
+        paymentStatus: session.payment_status,
+        amountAud: typeof session.amount_total === 'number' ? Math.round(session.amount_total / 100) : null,
+        currency: session.currency ? session.currency.toUpperCase() : 'AUD',
+        supporterName: session.metadata?.supporterName || '',
+      });
+    } catch {
+      res.status(404).json({ error: 'Could not verify this checkout session.' });
+    }
+  });
+
+  const distDir = path.resolve(__dirname, 'dist');
+  const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distDir);
+
+  if (isProd) {
+    app.use(express.static(distDir));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  } else {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Project WoRB server listening on port ${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start Project WoRB server:', err);
+  process.exit(1);
+});

@@ -1,0 +1,6 @@
+{
+  "name": "Project WoRB",
+  "description": "Project WoRB interactive web app: World of Rohan Baldua Cartoon Universe (WoRB-CU).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

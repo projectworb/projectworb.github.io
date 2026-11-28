@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amaranth", Georgia, serif;
+  --font-sans: "ABeeZee", system-ui, sans-serif;
+  --color-worb-navy: #06184c;
+  --color-worb-deep: #041138;
+  --color-worb-shadow: #020922;
+  --color-worb-royal: #002e8b;
+  --color-worb-cobalt: #0a3ea8;
+  --color-worb-edge: #3868d6;
+  --color-worb-sky: #a9c7ff;
+  --color-worb-soft: #dce6ff;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #06184c;
+    font-family: "ABeeZee", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #06184c;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: "Amaranth", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.1;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #3868d6;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.worb-view-enter {
+  animation: viewFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .worb-view-enter {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   WoRB Initialising Translucent Loader
+   ========================================================================== */
+
+.worb-loader-backdrop {
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(0, 49, 138, 0.54) 0%,
+    rgba(0, 31, 91, 0.65) 46%,
+    rgba(0, 14, 46, 0.76) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+}
+
+.worb-loader-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0.9) 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0.9) 0%, transparent 70%);
+  animation: worbGridBreathe 11s ease-in-out infinite;
+}
+
+@keyframes worbGridBreathe {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+.worb-loader-globe-wrap {
+  opacity: 0;
+  transform: scale(0.92);
+  animation: worbGlobeEnter 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes worbGlobeEnter {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.worb-loader-halo {
+  background: radial-gradient(circle, rgba(110, 178, 255, 0.24) 0%, transparent 66%);
+  animation: worbHaloPulse 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes worbHaloPulse {
+  0%, 46%, 100% {
+    transform: scale(0.96);
+    opacity: 0.5;
+  }
+  23% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.worb-loader-ring {
+  animation: worbRingBreathe 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes worbRingBreathe {
+  0%, 46%, 100% {
+    transform: scale(1);
+    opacity: 0.32;
+  }
+  23% {
+    transform: scale(1.045);
+    opacity: 0.62;
+  }
+}
+
+.worb-loader-globe-svg {
+  transform-origin: 50% 50%;
+  backface-visibility: visible;
+  filter: drop-shadow(0 0 12px rgba(135, 196, 255, 0.24));
+  animation: worbGlobeFlipSpin 4.8s infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes worbGlobeFlipSpin {
+  0% {
+    transform: perspective(950px) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  46%, 100% {
+    transform: perspective(950px) rotateY(360deg);
+  }
+}
+
+.worb-loader-glow-group {
+  filter:
+    drop-shadow(0 0 6px rgba(215, 236, 255, 0.4))
+    drop-shadow(0 0 16px rgba(115, 185, 255, 0.32));
+}
+
+.worb-loader-wordmark {
+  font-family: "Canva Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  fill: rgba(255, 255, 255, 0.82);
+}
+
+.worb-loader-mask-stroke {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.worb-loader-status {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.worb-loader-status.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.worb-loader-caption {
+  font-family: "Signika", sans-serif;
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: rgba(215, 230, 255, 0.76);
+}
+
+.worb-loader-dots span {
+  opacity: 0.22;
+  animation: worbDotWave 2.2s ease-in-out infinite;
+}
+
+.worb-loader-dots span:nth-child(2) {
+  animation-delay: 0.28s;
+}
+
+.worb-loader-dots span:nth-child(3) {
+  animation-delay: 0.56s;
+}
+
+@keyframes worbDotWave {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translateY(0);
+  }
+  45% {
+    opacity: 0.92;
+    transform: translateY(-1.5px);
+  }
+}
+
+.worb-loader-glint {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+  animation: worbShimmerSlide 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes worbShimmerSlide {
+  0% {
+    transform: translateX(-60px);
+  }
+  100% {
+    transform: translateX(130px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worb-loader-grid,
+  .worb-loader-ring,
+  .worb-loader-globe-svg,
+  .worb-loader-halo,
+  .worb-loader-dots span,
+  .worb-loader-glint,
+  .worb-magic-spin,
+  .worb-magic-sheen {
+    animation: none !important;
+  }
+  .worb-loader-globe-wrap {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+  .worb-loader-status {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Magical Indigo Lore Pass Button Effects
+   ========================================================================== */
+
+@keyframes worbMagicSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes worbMagicSheen {
+  0%, 38% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.72;
+  }
+  72% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.worb-magic-spin {
+  animation: worbMagicSpin 5.5s linear infinite;
+}
+
+.worb-magic-sheen {
+  animation: worbMagicSheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

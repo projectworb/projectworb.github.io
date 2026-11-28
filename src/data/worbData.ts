@@ -1,0 +1,745 @@
+export type RouteId = 'home' | 'about' | 'projects' | 'gallery' | 'roadmap' | 'donate' | 'contact';
+
+export const VALID_ROUTES: RouteId[] = ['home', 'about', 'projects', 'gallery', 'roadmap', 'donate', 'contact'];
+
+export const PATREON_URL = 'https://www.patreon.com/cw/projectworb';
+
+export const WORB_LORE_ABRIDGED_URL =
+  'https://www.patreon.com/projectworb/posts/worb-abridged-176337040?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link';
+
+export interface DossierSection {
+  heading: string;
+  body: string;
+  points?: string[];
+}
+
+export interface DossierMetric {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+function buildDossierSlides(folder: string, count: number): string[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const pageNum = String(idx + 1).padStart(2, '0');
+    return `/assets/aistudio/dossiers/${folder}/page-${pageNum}.jpg`;
+  });
+}
+
+export interface AtarySpot {
+  x: number;
+  y: number;
+}
+
+export interface RoadmapDossier {
+  id: string;
+  code: string;
+  phaseLabel: string;
+  title: string;
+  subtitle: string;
+  publishedLabel: string;
+  pageCount: number;
+  pdfUrl: string;
+  pdfDownloadName: string;
+  slides: string[];
+  coverImage: string;
+  coverAlt: string;
+  coverWidth: number;
+  coverHeight: number;
+  atarySpot?: AtarySpot;
+  summary: string;
+  disclaimerNote: string;
+  metrics?: DossierMetric[];
+  sections: DossierSection[];
+  keyGoals: string[];
+}
+
+export const ROADMAP_DOSSIERS: RoadmapDossier[] = [
+  {
+    id: 'phase-1-consolidation',
+    code: 'Dossier 01',
+    phaseLabel: 'Phase 1',
+    title: 'The Consolidation of WoRB',
+    subtitle: 'Establishing identity, tone, core webcomics, and WoRB’s foundational audience',
+    publishedLabel: 'Published 12/11/2026',
+    pageCount: 14,
+    pdfUrl: '/assets/aistudio/The_Consolidation_of_WoRB__The_Consolidation_of_WoRB_a4698ff0.pdf',
+    pdfDownloadName: 'Project-WoRB-Phase-1-The-Consolidation-of-WoRB.pdf',
+    slides: buildDossierSlides('phase-1-consolidation', 14),
+    coverImage:
+      '/assets/aistudio/The_Consolidation_of_WoRB___The_Consolidation_of_WoRB_bf966d75.png',
+    coverAlt:
+      'Project WoRB: Phase 1 — The Consolidation of WoRB dossier cover featuring four WoRB characters on a park bench overlooking the city',
+    coverWidth: 1920,
+    coverHeight: 1080,
+    atarySpot: { x: 28, y: 51 },
+    summary:
+      'Defines WoRB’s “foundation era”—moving Project WoRB into the public eye through primary webcomics, the WoRB Database, centralised community moderation, and grassroots awareness.',
+    disclaimerNote:
+      'Information in this dossier (published 12/11/2026) is not absolute and may be modified as circumstances evolve. Contact project.worb@gmail.com for enquiries.',
+    sections: [
+      {
+        heading: 'The Nature of this Undertaking',
+        body: 'Project WoRB is structured as a deliberate, multi-step undertaking rather than a rush toward rapid growth. Progression is governed by completed objectives—allowing momentum, infrastructure, and audience familiarity to build gradually—rather than fixed deadlines or target years.',
+      },
+      {
+        heading: '1.1 WoRB As a Proof of Concept',
+        body: 'Phase 1 prioritises materialising the World of Rohan Baldua Cartoon Universe (WoRB-CU) as a living fictional universe before scaling organisational overhead.',
+        points: [
+          'Drafting and publishing primary webcomic instalments: The Product and The Synworld Office.',
+          'Operating primarily as a focused, story-first creative passion project.',
+        ],
+      },
+      {
+        heading: '1.2 Operation Brightstorm™ — Building WoRB’s Ecosystem',
+        body: 'Initiates consistent public visibility across online channels so newcomers have a clear, user-friendly doorway into WoRB.',
+        points: [
+          'Launching the official Project WoRB website while raising foundational funds.',
+          'Expanding social and art distribution to Instagram, Twitter/X, Pinterest, and DeviantArt.',
+          'Preparing to launch a community wiki fandom page once recognition grows.',
+        ],
+      },
+      {
+        heading: '1.3 Developing the Early Fanbase',
+        body: 'Launches the WoRB Database to clarify universe canon and sustain an ongoing creator-reader feedback loop ahead of expansion.',
+        points: [
+          'Public reference access including the WoRB-CU Main Sequence Dossier, Character Bible, Appendices, and WoRcyGloBedia articles.',
+        ],
+      },
+      {
+        heading: '1.4 Upholding Engagement & 1.5 Operation MECK MECK MECK™',
+        body: 'Establishes a voluntary community backbone online while pairing digital outreach with real-world promotion.',
+        points: [
+          'Recruiting voluntary Discord moderators, event managers, and social media maintainers.',
+          'Launching Operation MECK MECK MECK™ in the Sydney, NSW, Australia constituency: promotional materials, community events, partnership outreach, and branded apparel.',
+        ],
+      },
+    ],
+    keyGoals: [
+      'Establish a dedicated Project WoRB bank account for organised funding',
+      'Build consistent online presence (Website, Gallery, Patreon, Twitter, Instagram, YouTube)',
+      'Continue and publish The Product and The Synworld Office on Webtoon & GlobalComix',
+      'Complete structural WoRB Database material to power a future WoRB Wiki',
+    ],
+  },
+  {
+    id: 'operation-brightstorm',
+    code: 'Dossier 02',
+    phaseLabel: 'Phase 1 · Strategy',
+    title: 'Operation Brightstorm',
+    subtitle: 'Strategic supplement for solving discoverability and onboarding new readers',
+    publishedLabel: 'Phase 1 Strategic Supplement',
+    pageCount: 12,
+    pdfUrl: '/assets/aistudio/1_d061f965.pdf',
+    pdfDownloadName: 'Project-WoRB-Operation-Brightstorm.pdf',
+    slides: buildDossierSlides('operation-brightstorm', 12),
+    coverImage: '/assets/aistudio/operation_brightstorm_cover.png',
+    coverAlt:
+      'Operation Brightstorm — Phase 1 | The Consolidation of WoRB dossier cover slide',
+    coverWidth: 3000,
+    coverHeight: 1688,
+    summary:
+      'Diagnoses WoRB’s entry barrier—a deep, sprawling fictional universe cannot attract an audience by simply publishing comics alone—and lays out a five-principle discovery funnel.',
+    disclaimerNote:
+      'Companion Phase 1 strategic briefing for Project WoRB. Support and partnership enquiries can be sent to project.worb@gmail.com.',
+    metrics: [
+      {
+        label: 'Principle 01',
+        value: 'Discoverability',
+        detail: 'Easy to locate via search engines, social channels, and online communities.',
+      },
+      {
+        label: 'Principle 02',
+        value: 'Accessibility',
+        detail: 'Low barrier to entry anchored by a free debut comic introduction.',
+      },
+      {
+        label: 'Principle 03',
+        value: 'Curiosity',
+        detail: 'Distinctive characters, terminology, humour, and institutions spark exploration.',
+      },
+      {
+        label: 'Principle 04',
+        value: 'Documentation',
+        detail: 'Phase 1 dossiers, Wiki, and reference material explain lore without overloading comics.',
+      },
+      {
+        label: 'Principle 05',
+        value: 'Audience Expectation',
+        detail: 'Identify which demographics and formats respond most strongly beyond initial circles.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Defining the Problem',
+        body: 'WoRB already possesses substantial lore—characters, locations, institutions, history, humour, political themes, memes, and internal mythology—yet entry complexity creates an obstacle. Operation Brightstorm addresses how to turn an obscure universe into something discoverable, approachable, and memorable.',
+      },
+      {
+        heading: 'Core Initiatives',
+        body: 'Operation Brightstorm builds visibility across multiple media and online discovery touchpoints rather than relying solely on webcomic uploads.',
+        points: [
+          'Launching a free WoRB debut comic as a zero-friction introduction.',
+          'Establishing an active official online presence anchored by the Discord Community.',
+          'Developing search visibility (SEO) around distinctive characters, icons, scenes, and keywords.',
+          'Building a WoRB Encyclopedia as navigational reference for readers and development material.',
+          'Using memorable characters, jokes, scenes, and memes as organic discovery hooks connected across The Master Himself’s wider media ecosystem.',
+        ],
+      },
+      {
+        heading: 'The Expected Conversion Path',
+        body: 'A person encountering WoRB for the first time moves naturally along a five-step audience journey: Discoverability → Curiosity → First Read → Exploration → Fandom, establishing the public footprint needed for later phases.',
+      },
+    ],
+    keyGoals: [
+      'Lower the entry barrier so first-time visitors immediately grasp WoRB’s tone and cast',
+      'Shift lore heavy-lifting into accessible companion references (dossiers & WoRB Encyclopedia)',
+      'Monitor audience response to guide creative and outreach priorities across media channels',
+    ],
+  },
+  {
+    id: 'phase-1-5-preparing',
+    code: 'Dossier 03',
+    phaseLabel: 'Phase 1.5',
+    title: 'Preparing for Something Bigger',
+    subtitle: 'Transitioning from solo creator project to volunteer committees & $20,000 AUD preparation',
+    publishedLabel: 'Published 12/11/2026',
+    pageCount: 18,
+    pdfUrl: '/assets/aistudio/Phase_1.5__Preparing_for_Something_Bigger_2d738cb1.pdf',
+    pdfDownloadName: 'Project-WoRB-Phase-1.5-Preparing-for-Something-Bigger.pdf',
+    slides: buildDossierSlides('phase-1-5-preparing', 18),
+    coverImage: '/assets/aistudio/Phase_1.5___Preparing_for_Something_Bigger_060c7860.png',
+    coverAlt:
+      'Project WoRB: Phase 1.5 — Preparing for Something Bigger dossier cover illustration of a character waiting at a bus stop',
+    coverWidth: 1920,
+    coverHeight: 1080,
+    summary:
+      'The transitional bridge between Phase 1 and Phase 2—establishing the WoRB Committee, WoRB Fanbase Committee, custom financial calendar, and a $20,000 AUD seed campaign for the WoRB-HR Fund.',
+    disclaimerNote:
+      'Information in this dossier (published 12/11/2026) is not absolute and may be modified as circumstances evolve. Contact project.worb@gmail.com for enquiries.',
+    metrics: [
+      {
+        label: 'Phase 1.5 Seed Target',
+        value: '$20,000 AUD',
+        detail: 'Funding target via donations, crowdfunding, and capital contributions.',
+      },
+      {
+        label: 'Resource Reserve',
+        value: 'WoRB-HR Fund',
+        detail: 'Dedicated financial safety net to engage contractors and specialists for Phase 2.',
+      },
+      {
+        label: 'WoRB Financial Year',
+        value: '1 Dec – 30 Nov',
+        detail: 'Custom operational calendar tailored to Project WoRB’s developmental cycles.',
+      },
+    ],
+    sections: [
+      {
+        heading: '1.5.0 Expansion of WoRB-CU & the WoRB Financial Calendar',
+        body: 'Sets the long-term ambition of growing WoRB-CU into a multimedia entertainment franchise spanning publishing, animation, digital media, and interactive formats—inviting collaborators early and adopting a custom financial year running December 1 to November 30.',
+      },
+      {
+        heading: '1.5.1–1.5.2 The WoRB Committee & Fanbase Committee',
+        body: 'Transitions Project WoRB toward a collective, volunteer-supported model ahead of future Pty Ltd incorporation.',
+        points: [
+          'Executive WoRB Committee: Deputy Chairperson, Secretary, Committee Treasurer, Communications & Publicity Coordinator, and Head of the Fanbase Committee working alongside The Master Himself.',
+          'WoRB Fanbase Committee (unlimited volunteer membership across Discord & Reddit): Grassroots Ambassadors, Community Ambassadors, WoRB Enthusiasts, Greeters, Guides, and Community Hosts.',
+        ],
+      },
+      {
+        heading: '1.5.3 Financial & Resource Development ($20,000 AUD)',
+        body: 'Plans a fundraising drive reaching $20,000 AUD—through donations, crowdfunding campaigns, and capital contributions—with a portion seeding the WoRB-HR Fund to cover human-resource expenditure and contracted talent.',
+      },
+      {
+        heading: '1.5.4 Operation Homebrew™ & 1.5.5 WoRBulletin™',
+        body: 'Two bonus ecosystem programs built for community-led creativity and regular universe journalism.',
+        points: [
+          'Operation Homebrew™: Fanbase Committee campaigns, contests, and events encouraging fans to create and share their own WoRB interpretations.',
+          'WoRBulletin™: Official network newsletter, blog, and news platform staffed by volunteer Journalists and Announcement writers across email, Discord, and Reddit.',
+        ],
+      },
+    ],
+    keyGoals: [
+      'Complete and execute remaining Phase 1 foundational initiatives',
+      'Restructure into a volunteer-powered organisation via the WoRB & Fanbase Committees',
+      'Reach $20,000 AUD and establish the WoRB-HR Fund ahead of Phase 2',
+      'Launch Operation Homebrew™ and WoRBulletin™ to expand the ecosystem',
+    ],
+  },
+  {
+    id: 'prospects-phases-2-3-4',
+    code: 'Dossier 04',
+    phaseLabel: 'Phases 2, 3 & 4',
+    title: 'Project WoRB Prospects',
+    subtitle:
+      'Comprehensively outlines Phase 2 (corporate production, $100,000 AUD allocation, constituencies & staffing), alongside brief initial outlines for Phases 3 and 4',
+    publishedLabel: 'Future Horizons Briefing',
+    pageCount: 24,
+    pdfUrl:
+      '/assets/aistudio/Copy_of_Copy_of_The_Consolidation_of_WoRB__The_Consolidation_of_WoRB_edcac1e7.pdf',
+    pdfDownloadName: 'Project-WoRB-Prospects-Phases-2-3-and-4.pdf',
+    slides: buildDossierSlides('prospects-phases-2-3-4', 24),
+    coverImage:
+      '/assets/aistudio/Copy_of_Copy_of_The_Consolidation_of_WoRB___The_Consolidation_of_WoRB_9cf1a4ab.png',
+    coverAlt:
+      'Project WoRB Prospects — Phases 2, 3, and 4 dossier cover depicting the futuristic Anantha Aerodistrict city skyline and central rail station',
+    coverWidth: 1920,
+    coverHeight: 1080,
+    summary:
+      'For the Project WoRB Prospects dossier, it has only comprehensively outlined Phase 2—detailing Pty Ltd incorporation, governance, a $100,000 AUD budget, recruitment, and convention plans—while offering brief high-level previews of Phases 3 and 4.',
+    disclaimerNote:
+      'Note: The Project WoRB Prospects dossier has only comprehensively outlined Phase 2; Phases 3 and 4 are only introduced briefly ahead of future planning. All figures and structures remain subject to review.',
+    metrics: [
+      {
+        label: 'Phase 2 Target Fund',
+        value: '$100,000 AUD',
+        detail: 'Scaling from Phase 1.5’s $20,000 AUD reserve to fund formal studio operations.',
+      },
+      {
+        label: '33% Allocation',
+        value: 'WoRB-HR',
+        detail: 'Wages and contracts for hired creative, technical, and production specialists.',
+      },
+      {
+        label: '30% Allocation',
+        value: 'Logistical Ops',
+        detail: 'Workspace, travel, supplies, events, production logistics, and maintenance.',
+      },
+      {
+        label: '22% · 15% Split',
+        value: 'Experience & Reserve',
+        detail: '22% WoRB Experience software/tools; 15% Reserve savings for future funds.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Phase 2 — Corporate & Governance Framework (Pty Ltd)',
+        body: 'Transitions Project WoRB into a separate legal entity operating as a Proprietary Limited Company (Pty Ltd) responsible for IP ownership, revenue, expenses, and worker engagement.',
+        points: [
+          'Governance Hierarchy: The Master Himself (Rohan Baldua, Founder & Creative Director) → Shareholders → Board of Directors → WoRB Committee → Employees & WoRB Fanbase Committee.',
+          'Activated weekly WoRB Committee meetings led by Chairperson (initially The Master Himself), Deputy Chairperson, Secretary, and functional Coordinators.',
+        ],
+      },
+      {
+        heading: 'Phase 2 — Recruitment, Constituencies & Conventions',
+        body: 'Introduces structured hiring alongside physical operational hubs anchored in Sydney, Australia, with international expansion via appointed Constituency Presidents.',
+        points: [
+          'Three engagement tiers: Contractors, Temporary Employees, and Casual Employees across Creative & Production, Technology & Digital Infrastructure, and Communications Personnel.',
+          'Assessment criteria evaluate both domain competence and each candidate’s ability to “own WoRB”—genuine pride, initiative, and universe literacy.',
+          'Convention & exhibition participation targeting major public events including Oz Comic Con.',
+        ],
+      },
+      {
+        heading: 'Phase 3 — The Expansion of WoRB (Brief Overview)',
+        body: 'While the Project WoRB Prospects dossier has only comprehensively outlined Phase 2, it briefly previews Phase 3 as the transition into a staffed media organisation securing major screen-production milestones.',
+        points: [
+          'Target screen milestones: an independently produced animated pilot, short animated series, television/streaming adaptation, studio production partnership, or licensing agreement.',
+          'WoRB Committee evolves into a salaried governance structure employing full-time, part-time, contracted specialist, and management staff.',
+        ],
+      },
+      {
+        heading: 'Phase 4 — The Legacy of WoRB (Brief Overview)',
+        body: 'Introduced by name only alongside the brief Phase 3 preview—while Phase 2 remains the only phase comprehensively outlined in this dossier—signalling the fourth long-term horizon for sustaining WoRB-CU as an enduring cultural property.',
+      },
+    ],
+    keyGoals: [
+      'Incorporate as a Proprietary Limited Company (Pty Ltd) holding WoRB IP and contracts',
+      'Establish the $100,000 AUD operational fund across HR (33%), Logistics (30%), Experience (22%), and Reserve (15%)',
+      'Participate in public expos and conventions including Oz Comic Con',
+      'Deliver a Phase 3 screen-production milestone (animated pilot, series, or studio partnership)',
+    ],
+  },
+];
+
+export type ProjectCategory =
+  | 'Webcomics'
+  | 'Written Stories'
+  | 'Toons & Animation'
+  | 'Worldbuilding';
+
+export const PROJECT_CATEGORIES: ProjectCategory[] = [
+  'Webcomics',
+  'Written Stories',
+  'Toons & Animation',
+  'Worldbuilding',
+];
+
+export interface WorbProject {
+  id: string;
+  title: string;
+  category: ProjectCategory;
+  vibe: string;
+  entryPoint: string;
+  variant: 'cobalt' | 'royal' | 'deep';
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  posterImage?: string;
+  posterAlt?: string;
+  posterWidth?: number;
+  posterHeight?: number;
+  posterAtarySpot?: AtarySpot;
+  summary: string;
+  synopsis: string;
+  highlights: string[];
+  actionRoute: RouteId;
+  actionLabel: string;
+}
+
+export const WORB_PROJECTS: WorbProject[] = [
+  {
+    id: 'the-product',
+    title: 'The Product',
+    category: 'Webcomics',
+    vibe: 'Satirical Science Fiction',
+    entryPoint: 'Ongoing Webcomic',
+    variant: 'cobalt',
+    image: '/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png',
+    imageAlt:
+      'The Product — Story and Illustrations by The Master Himself, featuring Charley riding an airborne rocket engine against a bright blue sky',
+    imageWidth: 2732,
+    imageHeight: 2048,
+    posterImage: '/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png',
+    posterAlt:
+      'Official vertical cover poster for The Product webcomic by The Master Himself, featuring Charley riding a rocket, flying purple locomotives, a bearded diplomat, and the Synworld crew',
+    posterWidth: 1080,
+    posterHeight: 1920,
+    posterAtarySpot: { x: 50, y: 78 },
+    summary:
+      'Atary Niatzon, a 14-year-old CEO in Roahnland, launches an experimental AI chatbot—sparking a cyber-hijack, global scandal, and an international manhunt.',
+    synopsis:
+      'The Product follows the adventures of Atary Niatzon, a 14-year-old girl who also happens to be the CEO of Synworld Incorporation, a multinational technology company based in the fictional nation of Roahnland.\n\nSet in April 2023, Atary and her colleagues, Rajesh and Rosemary Sunshine, launch an experimental AI chatbot designed to challenge mainstream artificial intelligence platforms. What begins as a controversial technology project soon descends into chaos when the system is hacked and released to the public.\n\nAs the corrupted chatbot spreads extremist and hateful content across the internet, a worldwide scandal erupts. Blamed for the disaster, Atary and her friends find themselves pursued by governments, intelligence agencies, political leaders, journalists, and extremist organisations from around the globe.\n\nWhat follows is a chaotic international adventure that explores artificial intelligence, online culture, political extremism, censorship, accountability, and the unintended consequences of creating something far more powerful than expected.\n\nThe Product is an ongoing satirical science-fiction webcomic, with plans for future publication beyond Tapas and a free digital graphic novel release once the story is complete.',
+    highlights: [
+      'Story & illustrations by The Master Himself (Rohan Baldua) in the WoRB Cartoon Universe',
+      'Starring 14-year-old Synworld CEO Atary Niatzon, Rajesh, and Rosemary Sunshine',
+      'Ongoing satirical sci-fi webcomic with future publication beyond Tapas and a free digital graphic novel planned on completion',
+    ],
+    actionRoute: 'about',
+    actionLabel: 'Read the Atary case study',
+  },
+];
+
+export interface GalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  transparentBackdrop?: boolean;
+  atarySpot?: AtarySpot;
+}
+
+export const WORB_GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'gallery-worb-poster-table',
+    src: '/assets/aistudio/unnamed_27cdde86.jpg',
+    alt: 'WoRB wall poster above a four-leaf clover emblem and geometric prop on a tabletop',
+    width: 2732,
+    height: 2048,
+    atarySpot: { x: 63, y: 17 },
+  },
+  {
+    id: 'gallery-charley-rocket-extended',
+    src: '/assets/aistudio/Charley_rides_the_bomb__extended__99aa384c.png',
+    alt: 'Charley riding an airborne rocket across a bright blue sky',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-character-ensemble',
+    src: '/assets/aistudio/Character_Ensemble_2bb3929e.png',
+    alt: 'Wide multi-panel character ensemble across colorful diagonal bands',
+    width: 8192,
+    height: 3000,
+    atarySpot: { x: 43, y: 68 },
+  },
+  {
+    id: 'gallery-become-a-part-of-worb',
+    src: '/assets/aistudio/Become_a_part_of_WoRB_3be9ce75.png',
+    alt: 'Become a part of WoRB studio illustration with Atary at her desk and EO drone',
+    width: 4000,
+    height: 2500,
+    atarySpot: { x: 37, y: 58 },
+  },
+  {
+    id: 'gallery-atary-dossier',
+    src: '/assets/aistudio/Full_name_Atariana_Niatzon_Common_Name_Atary_Niatzon__frequency_95___Date_of_Birth_29062008_Pronouns_SheHer_Nationality_Roahnland_Heritage_Swiss_AmericanAshkenazi_5d934d6c.png',
+    alt: 'Atary Niatzon character profile sheet',
+    width: 3000,
+    height: 1600,
+    atarySpot: { x: 13, y: 52 },
+  },
+  {
+    id: 'gallery-four-heroes-triangles',
+    src: '/assets/aistudio/Untitled_-_17_July_2026_20.48.29_30c17cb1.png',
+    alt: 'Four WoRB characters framed inside colorful geometric triangles',
+    width: 2560,
+    height: 1440,
+    atarySpot: { x: 29, y: 46 },
+  },
+  {
+    id: 'gallery-bench-friends',
+    src: '/assets/aistudio/download_7176ae7b.jpg',
+    alt: 'Four WoRB characters sitting together on a park bench overlooking the city skyline',
+    width: 1703,
+    height: 1277,
+    atarySpot: { x: 28, y: 54 },
+  },
+  {
+    id: 'gallery-cafe-headphones',
+    src: '/assets/aistudio/EDVVE6573_47a6b89d.JPG',
+    alt: 'Atary wearing headphones at a cafe table with coffee and a cupcake at night',
+    width: 1457,
+    height: 2048,
+    atarySpot: { x: 53, y: 54 },
+  },
+  {
+    id: 'gallery-narrative-fuel',
+    src: '/assets/aistudio/NARRATIVE_FUEL_dce32d9c.jpg',
+    alt: 'WoRB characters working in the studio beside a sketch easel and Narrative Fuel beaker',
+    width: 2732,
+    height: 2048,
+    atarySpot: { x: 20, y: 52 },
+  },
+  {
+    id: 'gallery-office-interior',
+    src: '/assets/aistudio/Office_Interior_331b05ec.jpg',
+    alt: 'Synworld office interior artwork',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-purple-bucket-skyline',
+    src: '/assets/aistudio/0_78394302.jpg',
+    alt: 'Giant purple bucket looming over a city skyline',
+    width: 923,
+    height: 692,
+  },
+  {
+    id: 'gallery-unnamed-99e49d98',
+    src: '/assets/aistudio/unnamed_99e49d98.jpg',
+    alt: 'WoRB Universe illustration',
+    width: 3000,
+    height: 2048,
+  },
+  {
+    id: 'gallery-oct-1-2024',
+    src: '/assets/aistudio/Untitled_-_1_October_2024_21.28.27_98418ab0.png',
+    alt: 'WoRB illustration from October 2024',
+    width: 2732,
+    height: 1750,
+  },
+  {
+    id: 'gallery-jan-2-2024',
+    src: '/assets/aistudio/Untitled_-_2_January_2024_14.41_81b2d2bb.jpg',
+    alt: 'WoRB illustration from January 2024',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-oct-3-2024',
+    src: '/assets/aistudio/Untitled_-_3_October_2024_19.53_895c1842.jpg',
+    alt: 'WoRB square illustration from October 2024',
+    width: 2100,
+    height: 2100,
+  },
+  {
+    id: 'gallery-aug-8-2025',
+    src: '/assets/aistudio/Untitled_-_8_August_2025_20.53_41eb6118.jpg',
+    alt: 'WoRB illustration from August 2025',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-jan-21-2026',
+    src: '/assets/aistudio/Untitled_-_21_January_2026_22.59_f91bd09a.jpg',
+    alt: 'WoRB illustration from January 2026',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-dec-8-2024',
+    src: '/assets/aistudio/Untitled_-_8_December_2024_14.31.48_copy_04f5de71.jpg',
+    alt: 'WoRB illustration from December 2024',
+    width: 2732,
+    height: 1750,
+    atarySpot: { x: 21, y: 74 },
+  },
+  {
+    id: 'gallery-jun-8-2026',
+    src: '/assets/aistudio/Untitled_-_8_June_2026_21.11.51_c601cb68.png',
+    alt: 'WoRB square artwork from June 2026',
+    width: 1254,
+    height: 1254,
+    atarySpot: { x: 42, y: 80 },
+  },
+  {
+    id: 'gallery-nov-23-2024',
+    src: '/assets/aistudio/Untitled_-_23_November_2024_17.44_a11b9116.jpg',
+    alt: 'WoRB illustration from November 2024',
+    width: 2732,
+    height: 1750,
+  },
+  {
+    id: 'gallery-feb-22-2026',
+    src: '/assets/aistudio/Untitled_-_22_February_2026_21.57.40_copy_53631478.png',
+    alt: 'WoRB illustration from February 2026',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-jan-19-2025',
+    src: '/assets/aistudio/Untitled_-_19_January_2025_00.29.14_copy_935f33f0.jpg',
+    alt: 'WoRB illustration from January 2025',
+    width: 2732,
+    height: 2048,
+    atarySpot: { x: 49, y: 60 },
+  },
+  {
+    id: 'gallery-mar-31-2026-portrait',
+    src: '/assets/aistudio/Untitled_-_31_March_2026_20.50.31_0cef95dc.jpg',
+    alt: 'WoRB portrait illustration from March 2026',
+    width: 2048,
+    height: 2732,
+  },
+  {
+    id: 'gallery-dec-17-2024',
+    src: '/assets/aistudio/Untitled_-_17_December_2024_07.24_16544240.jpg',
+    alt: 'WoRB square artwork from December 2024',
+    width: 4200,
+    height: 4200,
+  },
+  {
+    id: 'gallery-sep-29-2026',
+    src: '/assets/aistudio/Untitled_-_29_September_2026_23.01.03_780f222b.png',
+    alt: 'WoRB illustration from September 2026',
+    width: 2732,
+    height: 2048,
+    atarySpot: { x: 41, y: 57 },
+  },
+  {
+    id: 'gallery-mar-31-2026-landscape',
+    src: '/assets/aistudio/Untitled_-_31_March_2026_19.24.14_81179fbf.jpg',
+    alt: 'WoRB illustration from March 2026',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-dec-2-2024',
+    src: '/assets/aistudio/Untitled_-_2_December_2024_14.31.50_copy_9e56731b.jpg',
+    alt: 'WoRB poster illustration from December 2024',
+    width: 2480,
+    height: 3508,
+    atarySpot: { x: 51, y: 70 },
+  },
+  {
+    id: 'gallery-oct-11-2026',
+    src: '/assets/aistudio/Untitled_-_11_October_2026_22.07_ce4e559c.jpg',
+    alt: 'WoRB illustration from October 2026',
+    width: 3170,
+    height: 1984,
+    atarySpot: { x: 31, y: 63 },
+  },
+  {
+    id: 'gallery-nov-2-2025',
+    src: '/assets/aistudio/Untitled_-_2_November_2025_21.33_14a2729b.jpg',
+    alt: 'WoRB illustration from November 2025',
+    width: 4000,
+    height: 2500,
+    atarySpot: { x: 41, y: 67 },
+  },
+  {
+    id: 'gallery-nov-1-2026',
+    src: '/assets/aistudio/Untitled_-_1_November_2026_23.03.53_bd46b7e7.png',
+    alt: 'WoRB portrait artwork from November 2026',
+    width: 2000,
+    height: 3000,
+    atarySpot: { x: 24, y: 40 },
+  },
+  {
+    id: 'gallery-jul-3-2026',
+    src: '/assets/aistudio/Untitled_-_3_July_2026_22.39.21_dc3fcc8f.png',
+    alt: 'WoRB portrait artwork from July 2026',
+    width: 2000,
+    height: 3000,
+    atarySpot: { x: 48, y: 62 },
+  },
+  {
+    id: 'gallery-apr-25-2026',
+    src: '/assets/aistudio/Untitled_-_25_April_2026_20.17.05_conflict__1__dd8184cf.jpg',
+    alt: 'WoRB illustration from April 2026',
+    width: 6000,
+    height: 4096,
+    atarySpot: { x: 26, y: 63 },
+  },
+  {
+    id: 'gallery-oct-10-2025',
+    src: '/assets/aistudio/Untitled_-_10_October_2025_20.15.52__1__92b4935a.png',
+    alt: 'WoRB illustration from October 2025',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-apr-11-2026',
+    src: '/assets/aistudio/Untitled_-_11_April_2026_22.35.40_6a618a72.png',
+    alt: 'WoRB illustration from April 2026',
+    width: 3000,
+    height: 2048,
+  },
+  {
+    id: 'gallery-mar-1-2025',
+    src: '/assets/aistudio/Untitled_-_1_March_2025_18.15.37_ce36e12b.png',
+    alt: 'WoRB illustration from March 2025',
+    width: 3000,
+    height: 2048,
+    atarySpot: { x: 25, y: 55 },
+  },
+  {
+    id: 'gallery-apr-5-2026',
+    src: '/assets/aistudio/Untitled_-_5_April_2026_23.56.41_19242d2a.png',
+    alt: 'WoRB portrait illustration from April 2026',
+    width: 2480,
+    height: 3508,
+    atarySpot: { x: 51, y: 76 },
+  },
+  {
+    id: 'gallery-jan-25-2026',
+    src: '/assets/aistudio/Untitled_-_25_January_2026_22.37_dc296c26.jpg',
+    alt: 'WoRB wide illustration from January 2026',
+    width: 7000,
+    height: 4000,
+    atarySpot: { x: 47, y: 24 },
+  },
+  {
+    id: 'gallery-jul-4-2026',
+    src: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png',
+    alt: 'WoRB high-resolution illustration from July 2026',
+    width: 6140,
+    height: 4096,
+  },
+  {
+    id: 'gallery-the-product-banner',
+    src: '/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png',
+    alt: 'The Product — Story and Illustrations by The Master Himself key visual',
+    width: 2732,
+    height: 2048,
+  },
+  {
+    id: 'gallery-synworld-chase',
+    src: '/assets/aistudio/unnamed_dd4b4dbf.png',
+    alt: 'Atary Niatzon sprinting forward with the Synworld cast',
+    width: 1517,
+    height: 1037,
+    transparentBackdrop: true,
+    atarySpot: { x: 24, y: 58 },
+  },
+  {
+    id: 'gallery-the-product-poster',
+    src: '/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png',
+    alt: 'Official vertical cover poster for The Product webcomic',
+    width: 1080,
+    height: 1920,
+    atarySpot: { x: 50, y: 78 },
+  },
+];

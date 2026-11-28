@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project WoRB — App</title>
+  <meta name="description" content="Project WoRB interactive web app: World of Rohan Baldua Cartoon Universe (WoRB-CU).">
+  <meta name="theme-color" content="#06184c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2306184c'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Cline x1='50' y1='16' x2='50' y2='84'/%3E%3Cline x1='16' y1='50' x2='84' y2='50'/%3E%3Cellipse cx='50' cy='50' rx='17' ry='34'/%3E%3Cpath d='M22 31 Q50 44 78 31'/%3E%3Cpath d='M22 69 Q50 56 78 69'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Amaranth:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #06184c;
+      --navy-deep: #041138;
+      --shadow: #020922;
+      --royal: #002e8b;
+      --cobalt: #0a3ea8;
+      --edge: #3868d6;
+      --sky: #a9c7ff;
+      --soft: #dce6ff;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--navy);
+      color: var(--white);
+      font: 400 1.125rem/1.65 "ABeeZee", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    a {
+      color: var(--sky);
+    }
+
+    a:hover {
+      color: var(--white);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Amaranth", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 0.5em;
+      color: var(--white);
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 4.8rem);
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      margin-top: 3rem;
+    }
+
+    h3 {
+      font-size: 1.85rem;
+    }
+
+    p {
+      margin: 0 0 1em;
+      max-width: 68ch;
+      color: var(--soft);
+    }
+
+    strong {
+      color: var(--white);
+    }
+
+    /* App Top Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy-deep);
+      border-bottom: 2px solid var(--edge);
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 0.55rem 0;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 0.1rem;
+      border-radius: 10px;
+      transition: transform 0.12s ease;
+    }
+
+    .logo-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-logo-svg {
+      width: 42px;
+      height: 54px;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--soft);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.15rem 0;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--white);
+      border-bottom-color: var(--white);
+    }
+
+    /* Main App Viewport */
+    main {
+      flex: 1;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: viewIn 0.28s ease-out;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--royal);
+      border: 2px solid var(--edge);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--shadow);
+      padding: 1.55rem 1.65rem;
+    }
+
+    .panel > :last-child {
+      margin-bottom: 0;
+    }
+
+    .panel.cobalt {
+      background: var(--cobalt);
+      border-color: var(--white);
+    }
+
+    .panel.deep {
+      background: var(--navy-deep);
+      border-color: var(--edge);
+    }
+
+    .panel h3 a {
+      color: var(--white);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 2.25rem;
+      align-items: stretch;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.5rem 0;
+    }
+
+    .hero-logo-svg {
+      width: 155px;
+      height: 202px;
+      display: block;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(3.2rem, 7.5vw, 5.5rem);
+      line-height: 0.98;
+      margin-bottom: 0.2em;
+    }
+
+    .hero-sub {
+      font-family: "Amaranth", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.85rem;
+      color: var(--sky);
+      margin-bottom: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .hero-right {
+      background: var(--royal);
+      border: 2px solid var(--edge);
+      border-radius: 24px;
+      box-shadow: 8px 8px 0 var(--shadow);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.1rem;
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 0.2rem 1rem;
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .bubble-box {
+      position: relative;
+      background: var(--cobalt);
+      border: 3px solid var(--white);
+      border-radius: 16px;
+      padding: 1.35rem 1.45rem;
+      box-shadow: 5px 5px 0 var(--shadow);
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      color: var(--white);
+    }
+
+    .bubble-box::after {
+      content: "";
+      position: absolute;
+      left: 2rem;
+      bottom: -14px;
+      width: 22px;
+      height: 22px;
+      background: var(--cobalt);
+      border-right: 3px solid var(--white);
+      border-bottom: 3px solid var(--white);
+      transform: rotate(45deg);
+    }
+
+    .credit {
+      margin: 0.85rem 0 0 1.3rem;
+      font-size: 0.95rem;
+      color: var(--sky);
+    }
+
+    .inner-card {
+      background: var(--navy);
+      border: 2px solid var(--edge);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+    }
+
+    .inner-card h3 {
+      margin-bottom: 0.3em;
+      font-size: 1.6rem;
+    }
+
+    .inner-card p {
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .pill {
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.08rem;
+      color: var(--white);
+      background: var(--navy-deep);
+      border: 2px solid var(--edge);
+      border-radius: 8px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    /* Buttons */
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.35rem;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+      background: var(--white);
+      color: var(--navy) !important;
+      text-decoration: none;
+      border: 3px solid var(--white);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      padding: 0.5rem 1.25rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .btn.outline {
+      background: var(--royal);
+      color: var(--white) !important;
+      border-color: var(--white);
+    }
+
+    .btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--shadow);
+      background: var(--soft);
+    }
+
+    .btn.outline:hover {
+      background: var(--cobalt);
+    }
+
+    /* Grids & Lists */
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .grid2.pair {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    ul.plain {
+      list-style: none;
+      margin: 0 0 1em;
+      padding: 0;
+      color: var(--soft);
+    }
+
+    ul.plain li {
+      position: relative;
+      padding-left: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    ul.plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 0.65rem;
+      height: 0.65rem;
+      background: var(--white);
+      border: 2px solid var(--edge);
+      border-radius: 2px;
+    }
+
+    .panel h3 {
+      margin-bottom: 0.4em;
+    }
+
+    /* Interactive Committee Roles */
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .role-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 1.05rem;
+      color: var(--soft);
+      background: rgba(6, 24, 76, 0.55);
+      border: 2px solid var(--edge);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .role-btn:hover {
+      background: var(--navy);
+      border-color: var(--white);
+      color: var(--white);
+      transform: translateX(2px);
+    }
+
+    .role-btn.selected {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--white);
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .role-action-bar {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Numbered Tiers */
+    ol.tiers {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1.5rem;
+      counter-reset: t;
+    }
+
+    ol.tiers li {
+      counter-increment: t;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    ol.tiers li::before {
+      content: counter(t);
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 2.3rem;
+      width: 3.75rem;
+      height: 3.75rem;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      color: var(--navy);
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    /* Form */
+    .field {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.28rem;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--white);
+      background: var(--navy);
+      border: 2px solid var(--edge);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--sky);
+      opacity: 0.7;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--white);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0 1.25rem;
+    }
+
+    .note {
+      font-size: 0.95rem;
+      color: var(--sky);
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 1.1rem;
+      background: var(--white);
+      color: var(--navy);
+      border: 3px solid var(--white);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: "Amaranth", serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--edge);
+      background: var(--navy-deep);
+      padding: 1.75rem 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-logo-svg {
+      width: 46px;
+      height: 60px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .site-footer p {
+      margin: 0 0 0.3em;
+      max-width: none;
+      color: var(--sky);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view.active {
+        animation: none;
+      }
+      .btn:hover,
+      .logo-link:hover,
+      .role-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-right {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Embedded Exact WoRB SVG Logo Symbol -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="worb-logo" viewBox="0 0 300 390">
+        <g transform="translate(-100,-40)">
+          <path d="M336.13,78.81c1.62,1.39,3.25,2.79,4.87,4.19c1.08,.86,2.17,1.71,3.25,2.56c3.61,3.21,6.66,6.73,9.75,10.44c.64,.75,1.28,1.51,1.94,2.28c23.66,28.53,33.87,64.69,30.84,101.36C383.64,227.76,372.42,253.55,354,275c-.77,.9-1.54,1.81-2.34,2.74C329.95,302.46,298.62,318.21,266,322c-5.17,.31-10.32,.39-15.5,.38c-.35-.01-.35-.01-2.12-.01c-11.83-.03-22.97-1.12-34.38-4.37c-.67-.18-1.33-.36-2.02-.55c-34.49-9.62-63.04-33.92-81.17-64.26c-18.04-32.02-22.55-69.56-12.86-105c10.71-36.43,35.39-66.15,68.51-84.41c48.46-24.36,107.4-19.34,149.67,15.03ZM225.7,70.24C217.14,79.1,203,96.88,203,110c14.2,2.83,27.4,4,42,4c0-17.67,0-35.33,0-53c-7.34,0-13.99,4.32-19.3,9.24ZM256,61c0,17.67,0,35.33,0,53c9.17,0,18.09-.23,27.19-1.37c1.1-.13,2.21-.26,3.34-.39c8.09-.99,8.09-.99,11.47-3.24c-7.49-17.92-16.92-38.94-36-47c-.99-.16-.99-.16-6-1ZM165,93c-1.36,2.32-1.36,2.32-2,4c20.55,10,20.55,10,29,10c.42-1,.85-2.01,1.29-3.04c5.18-12.15,10.41-23.76,19.01-33.94C214,68,214,68,216,65c-17.54,0-39,16.15-51,28ZM285,65c.85,1.29,1.71,2.58,2.56,3.88c.55,.83,1.1,1.66,1.67,2.52c1.11,1.63,2.26,3.25,3.45,4.83c5.3,7.1,8.81,14.8,12.44,22.84c1.22,2.68,2.54,5.31,3.88,7.93c5.38-.58,10.02-1.88,15.06-3.81c.68-.25,1.37-.5,2.07-.75c4.4-1.67,8.05-3.69,11.87-6.44c-1.64-1.7-3.31-3.35-5-5c-.51-.51-1.02-1.02-1.55-1.54C318.77,77.6,301.86,68.88,285,65ZM154,104c-17.48,22.09-29,47.47-29,76c18,0,36,0,54,0c.2-2.31,.2-2.31,1.19-13.87c1.26-13.76,3.4-27.16,6.29-40.67c.52-2.48,1.03-4.97,1.52-7.46c-.53-.18-1.07-.35-1.61-.53c-11.27-3.74-21.95-7.78-32.39-13.47Zm186.44,2.54C331.62,111.47,322.6,114.9,313,118c.66,5.91,1.7,11.63,2.94,17.44c3.04,14.8,4.17,29.44,5.06,44.56c18.33,0,36.67,0,55,0c-2.35-21.13-2.35-21.13-4.12-27.5c-.22-.78-.43-1.55-.65-2.35C366.28,132.97,357.79,117.44,346,104c-2.07,0-3.79,1.55-5.56,2.54ZM199,121c-2.3,6.34-3.89,12.61-5.06,19.25c-.09,.47-.09,.47-.52,2.86c-2.1,12.21-3.42,24.5-3.42,36.89c18.33,0,36.67,0,55,0c0-18.33,0-36.67,0-55c-13.19-.87-13.19-.87-17.26-1.14c-7.05-.48-13.96-1.26-20.93-2.46c-2.65-.38-5.14-.47-7.81-.4Zm92.86,.62c-.5,.07-.5,.07-3,.4c-2.03,.27-4.05,.55-6.08,.83c-8.91,1.17-17.81,1.62-26.78,2.15c0,18.33,0,36.67,0,55c18,0,36,0,54,0c0-8.05-.21-15.88-1.19-23.87c-.06-.54-.06-.54-.39-3.23c-1.39-10.8-3.74-21.35-6.42-31.9c-3.45-.06-6.72,.15-10.14,.62ZM125,191c0,7.01,.23,12.9,1.63,19.63c.17,.86,.35,1.72,.54,2.61c4.01,18.44,12.29,34.89,23.83,49.76c1,1.33,2,2.66,3,4c3.44-1.32,6.75-2.81,10.06-4.41c7.82-3.76,15.71-6.84,23.94-9.59c-.13-.58-.13-.58-.77-3.49c-4.22-19.41-6.58-38.68-8.23-58.51c-18,0-36,0-54,0Zm65,0c1.16,23.12,1.16,23.12,2.88,33c.16,1,.32,2,.48,3.04c2.92,17.52,2.92,17.52,5.64,22.96c5.05-.42,10.1-.89,15.14-1.48c.74-.08,1.48-.17,2.24-.26c1.43-.16,2.86-.34,4.28-.51c8.09-.95,16.22-1.27,24.34-1.75c0-18.33,0-36.67,0-55c-18.33,0-36.67,0-55,0Zm66,0c0,18.33,0,36.67,0,55c9,.67,18,1.33,27,2c4.33,.67,8.67,1.33,13,2c1.98,0,3.96,0,6,0c2.95-11.63,5.38-23.21,6.81-35.12c.13-1.01,.25-2.01,.38-3.05c.78-6.97,.81-13.82,.81-20.83c-18,0-36,0-54,0Zm65,0c-.67,8.67-1.33,17.33-2,26c-.59,4.43-1.19,8.75-2,13.13c-.16,.96-.33,1.92-.5,2.91c-.73,4.17-1.55,8.25-2.69,12.33c-.77,3.44-.85,5.31,.19,8.63c.89,.27,1.77,.54,2.68,.81c10.22,3.24,19.71,7.45,29.32,12.19c19.47-21.35,27.64-47.72,30-76c-18.33,0-36.67,0-55,0ZM217.81,258.44c-.55,.06-.55,.06-3.34,.41c-8.02,1-8.02,1-11.47,2.15c1.66,11.94,9.59,23.88,17,33c.49,.65,.98,1.3,1.48,1.98c6.35,8.08,13.85,11.8,23.52,15.02c0-18,0-36,0-54c-9.18,0-18.08,.25-27.19,1.44ZM256,257c0,17.67,0,35.33,0,53c11.58-1.93,19.57-8.98,26.44-18.21c6.63-9.31,11.24-19.25,15.56-29.79c-4.98-2.83-10.34-2.98-15.94-3.62c-1.06-.14-2.13-.27-3.23-.41c-.53-.06-.53-.06-3.23-.38c-.96-.12-1.91-.23-2.89-.35c-5.57-.36-11.13-.24-16.71-.24Zm-77.37,10.25c-.84,.3-1.68,.6-2.54,.91c-4.85,1.79-8.92,3.77-13.09,6.84c11.95,15.6,31.62,25.15,50,31c.66,0,1.32,0,2,0c-1.52-3.42-3.56-5.94-5.94-8.81c-7.4-9.68-13.21-21.64-17.06-33.19c-5.02,0-8.72,1.51-13.37,3.25ZM309,264c-.42,.93-.85,1.86-1.29,2.82c-6.33,13.82-13.1,26.36-22.71,38.18c2,1,2,1,5.17,.07c1.34-.49,2.68-1,4.02-1.51c.71-.27,1.42-.54,2.16-.82C312.3,296.45,325.2,287.31,338,276c-3.77-3.33-7.6-5.34-12.25-7.12c-.66-.26-1.32-.52-2-.79c-4.87-1.87-9.62-3.19-14.75-4.09Z" fill="#FFFFFF"/>
+          <path d="M134,356c1.98,0,3.96,0,6,0c2.06,4.59,3.07,9.28,4.13,14.17c.19,.87,.39,1.75,.59,2.65c.62,2.79,1.23,5.58,1.84,8.37c.62,2.8,1.24,5.6,1.86,8.39c.38,1.74,.77,3.48,1.15,5.22c1.32,5.98,1.32,5.98,2.43,8.2c.15-.54,.29-1.09,.44-1.65c1.52-5.66,3.05-11.32,4.58-16.98c.57-2.12,1.14-4.23,1.7-6.34c.82-3.04,1.64-6.08,2.46-9.11c.25-.95,.5-1.9,.76-2.87c.12-.44,.12-.44,.73-2.67c.21-.78,.42-1.55,.63-2.35C164,359,164,359,166,356c3.13-.19,3.13-.19,6,0c5.03,15.14,8.96,30.58,13,46c1.41-2.64,2.37-5.06,3.02-7.99c.18-.77,.35-1.54,.53-2.33c.18-.83,.36-1.65,.54-2.5c.4-1.75,.79-3.5,1.19-5.25c.61-2.75,1.22-5.51,1.83-8.26c.6-2.66,1.2-5.33,1.8-7.99c.18-.82,.36-1.65,.54-2.5c.81-3.55,1.51-6.12,3.55-9.18c3.13-.19,3.13-.19,6,0c-.63,6.92-1.89,13.51-3.47,20.27c-.24,1.05-.48,2.09-.73,3.17c-.5,2.2-1.01,4.39-1.52,6.58c-.78,3.36-1.56,6.73-2.33,10.09c-.49,2.14-.99,4.28-1.48,6.41c-.23,1.01-.47,2.02-.71,3.05c-.21,.93-.43,1.87-.65,2.83c-.19,.81-.38,1.63-.58,2.48c-.43,1.73-.97,3.43-1.53,5.12c-3.3,0-6.6,0-10,0c-4.38-13.56-8.21-27.26-12-41c-2.2,3.83-3.21,8-4.35,12.23c-.11,.4-.11,.4-.65,2.4c-.69,2.52-1.38,5.04-2.06,7.56c-.69,2.53-1.38,5.06-2.07,7.59c-.43,1.57-.86,3.15-1.28,4.72c-1.48,5.39-1.48,5.39-2.59,6.5c-1.69,.07-3.38,.08-5.06,.06c-.92-.01-1.84-.02-2.79-.02c-.71-.02-1.42-.03-2.15-.04c-1.72-7.23-3.44-14.46-5.14-21.7c-.79-3.36-1.58-6.72-2.38-10.07c-.92-3.86-1.83-7.73-2.73-11.59c-.29-1.2-.58-2.41-.88-3.65c-.26-1.12-.52-2.24-.79-3.4c-.23-.98-.47-1.97-.71-2.98c-.37-2.59-.21-4.16,.63-6.61Z" fill="#FFFFFF"/>
+          <path d="M322,356c28.94,0,28.94,0,35.44,4.25c3.21,3.45,4.52,5.98,4.59,10.73c-.35,4.78-1.56,7.55-5.03,11.02c-.33,.17-.33,.17-2,1c.54,.34,1.09,.68,1.64,1.03c4.49,3.04,7.47,5.54,9.02,10.83c.84,5.33,.08,9.62-2.28,14.45c-3.81,4.31-7.47,6.46-13.11,7.14c-1.31-.02-2.61-.04-3.95-.06c-1.29-.01-2.57-.02-3.89-.03c-1.61-.04-3.21-.07-4.87-.11c-5.18-.08-10.37-.17-15.56-.25c0-20,0-40,0-60Zm7,7c0,6,0,12,0,18c3.25,.11,6.5,.19,9.75,.25c.46,.02,.46,.02,2.79,.1c6.85,.1,6.85,.1,10.04-2.24c2.42-3.59,2.68-5.76,2.42-10.11c-.87-2.61-1.44-3.66-3.79-5.1c-2.44-1-4.13-1.13-6.76-1.1c-.84,.01-1.69,.02-2.56,.02c-.43,.01-.43,.01-2.64,.06c-.44,0-.44,0-2.69,.02c-2.19,.03-4.37,.06-6.56,.1Zm0,25c0,7.33,0,14.67,0,22c1.6,.02,1.6,.02,9.69,.13c.5,0,.5,0,3.02,.05c5.45,.03,9.59-.1,14.05-3.54c2.36-3.13,2.35-6.82,2.24-10.64c-1.13-3.27-1.85-5.26-4.79-7.15c-2.62-1.01-4.61-1.08-7.41-1.05c-.44,.01-.44,.01-2.68,.02c-1.11,.02-2.22,.04-3.37,.06c-1.79,.02-1.79,.02-10.75,.12Z" fill="#FFFFFF"/>
+          <path d="M277.94,355.81c.91-.01,1.82-.02,2.77-.03c15.87-.04,15.87-.04,21.79,4.53c4.44,4.78,4.96,8.88,4.81,15.26c-.55,4.31-2.53,7.04-5.91,9.68c-1.43,.97-2.91,1.87-4.4,2.75c.37,.31,.37,.31,2.26,1.87c3.71,3.71,4.96,8.36,6.55,13.26c.16,.45,.16,.45,.95,2.74C309,412.53,309,412.53,309,416c-2.64,0-5.28,0-8,0c-1.15-3.25-2.29-6.5-3.44-9.75c-.32-.92-.65-1.84-.98-2.79c-.32-.89-.63-1.78-.95-2.69c-.29-.82-.58-1.64-.87-2.48c-.69-2.08-1.26-4.15-1.76-6.29c-3.71-1.12-7.39-1.31-11.25-1.56c-2.23-.15-4.45-.29-6.75-.44c0,8.67,0,17.33,0,26c-2.64,0-5.28,0-8,0c-.02-7.68-.04-15.35-.05-23.03c-.01-3.56-.01-7.12-.03-10.69c-.01-4.09-.01-8.18-.02-12.28c0-1.28-.01-2.57-.01-3.89c0-1.18,0-2.36,0-3.58c-.01-1.05-.01-2.09-.01-3.17c.28-5.47,6.8-3.54,11.06-3.55ZM275,363c0,6.67,0,13.33,0,20c1.44,.02,1.44,.02,8.75,.13c.9,.01,1.81,.03,2.74,.05c.72,.01,1.44,.01,2.18,.02c.37,0,.37,0,2.22,.03c2.44-.27,4.02-.97,6.11-2.23c2.32-3.02,2.41-6.29,2.32-10.03c-.51-3.15-2.05-4.83-4.32-6.97c-2.71-.9-4.24-1.12-7.01-1.1c-.68,0-1.37,.01-2.07,.01c-.86,.01-1.72,.02-2.61,.03c-2.74,.02-5.48,.04-8.31,.06Z" fill="#FFFFFF"/>
+          <path d="M245,373c5.74,5.01,8.58,9.89,9.21,17.57c.28,7.66-.8,14.54-5.46,20.81c-4.97,4.74-8.98,5.8-15.69,6.06c-6.32-.18-10.88-1.55-15.59-5.83c-5.81-6.4-5.97-13.59-5.85-21.83c.67-6.68,3.18-11.46,7.76-16.28c7.97-4.56,17.62-5.29,25.62-.5Zm-22,7c-4.02,6.04-4.62,12.74-3.31,19.75c1.05,3.91,2.14,6.57,5.31,9.25c4.21,1.67,7.79,2.21,12.25,1.44c3.64-1.91,6.96-4.19,8.37-8.21c1.06-6.25,1.23-12.88-.93-18.85c-2.42-3.41-3.68-5.04-7.69-6.38c-5.3-.52-9.82-.69-14,3Z" fill="#FFFFFF"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo-link" href="#home" data-route="home" aria-label="Project WoRB Home">
+        <svg class="nav-logo-svg" viewBox="0 0 300 390" role="img" aria-label="WoRB">
+          <use href="#worb-logo" x="0" y="0" width="300" height="390"/>
+        </svg>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#home" data-route="home" aria-current="page">Home</a></li>
+          <li><a href="#about" data-route="about">About</a></li>
+          <li><a href="#roadmap" data-route="roadmap">Roadmap</a></li>
+          <li><a href="#committee" data-route="committee">Committee</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <!-- VIEW 1: HOME -->
+      <section class="view active" id="view-home" data-view="home">
+        <div class="hero">
+          <div class="hero-left">
+            <svg class="hero-logo-svg" viewBox="0 0 300 390" role="img" aria-label="Project WoRB Logo">
+              <use href="#worb-logo" x="0" y="0" width="300" height="390"/>
+            </svg>
+            <h1>Project WoRB</h1>
+            <div class="hero-sub">World of Rohan Baldua Cartoon Universe (WoRB-CU)</div>
+            <p>The overarching organization dedicated to creating, expanding, and consolidating WoRB-CU across webcomics, written stories, animations (“toons”), and experimental media.</p>
+            <div class="btns">
+              <a class="btn" href="#about" data-route="about">Meet the creator</a>
+              <a class="btn outline" href="#committee" data-route="committee">Join the committee</a>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <span class="tag">WoRB-CU • Operational Overview</span>
+
+            <div>
+              <div class="bubble-box">“An ordinary person with an extraordinary obsession.”</div>
+              <p class="credit">— Rohan Baldua (“The Master Himself”)</p>
+            </div>
+
+            <div class="inner-card">
+              <h3>Living creative experiment</h3>
+              <p>Not a static, pre-packaged canon presented fully formed—core ideas, character arcs, and world mechanics stay fluid through continuous refinement and iterative enhancement.</p>
+            </div>
+
+            <div class="pill-row">
+              <span class="pill">Webcomics</span>
+              <span class="pill">Written Stories</span>
+              <span class="pill">Toons</span>
+              <span class="pill">Community-Driven Lore</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>Project Profile &amp; Fundamental Identity</h2>
+        <p>Evaluating an emerging intellectual property at its inception reveals how creative concepts transition from individual passion projects into scalable, multi-platform franchises. Project WoRB establishes a flexible operational baseline built to bridge solo creative drive with collaborative worldbuilding and long-term commercial ambition.</p>
+
+        <div class="grid2">
+          <div class="panel">
+            <h3>Current Operational Status</h3>
+            <ul class="plain">
+              <li>Solo passion project and ongoing creative experiment</li>
+              <li>Digitally produced webcomics, written stories, and toons</li>
+              <li>Self-built digital infrastructure (Wix website, Discord hub)</li>
+              <li>Creator-led execution utilizing personal tools and AI support</li>
+            </ul>
+          </div>
+          <div class="panel cobalt">
+            <h3>Long-Term Strategic Aims</h3>
+            <ul class="plain">
+              <li>Multi-platform interconnected megafranchise</li>
+              <li>Adaptations across TV series, feature films, and 2D animation</li>
+              <li>Widespread merchandise lines and interactive gaming franchises</li>
+              <li>Fully democratized, community-driven lore and content ecosystem</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Explore the app</h2>
+        <div class="grid2 pair">
+          <div class="panel cobalt">
+            <h3><a href="#about" data-route="about">About</a></h3>
+            <p>Creator Rohan Baldua’s origin story, AI-assisted workflow, narrative DNA, and the Atary Niatzon flagship case study.</p>
+          </div>
+          <div class="panel">
+            <h3><a href="#roadmap" data-route="roadmap">Roadmap</a></h3>
+            <p>The three-stage multi-platform expansion plan and the community democratization model.</p>
+          </div>
+          <div class="panel">
+            <h3><a href="#committee" data-route="committee">Committee</a></h3>
+            <p>Interactive role explorer across marketing, lore, and creative production, plus requirements.</p>
+          </div>
+          <div class="panel deep">
+            <h3><a href="#contact" data-route="contact">Contact</a></h3>
+            <p>Direct creator email, the official Discord hub, and the interactive inquiry form.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ABOUT -->
+      <section class="view" id="view-about" data-view="about">
+        <h1>Creator Profile, Evolution &amp; Narrative DNA</h1>
+        <p>The narrative architecture of Project WoRB is deeply entwined with the personal trajectory of its founder, reflecting a multi-year transition from childhood imagination to structured digital publishing.</p>
+
+        <h2>Rohan Baldua, “The Master Himself”</h2>
+        <p>Project WoRB is conceptualized, written, and executed by <strong>Rohan Baldua (“The Master Himself”)</strong>. Far from presenting a polished corporate persona, Baldua explicitly characterizes himself as an “ordinary person with an extraordinary obsession”—acknowledging that he was “not exceptionally talented or a high achiever” nor “the popular kid,” but someone who simply “refused to let go of a childhood dream.”</p>
+        <p>The project originated during Baldua’s childhood as a collaborative hobby among close friends who contributed foundational concepts and character designs. As those friends matured and moved on to other pursuits, Baldua retained and expanded the core vision, integrating personal experiences, relationships, and societal observations into its worldbuilding framework.</p>
+
+        <h2>What one person handles</h2>
+        <div class="grid2">
+          <div class="panel cobalt">
+            <h3>Solo Multimedia Execution</h3>
+            <p>Today, WoRB exists as a solo multimedia project where Baldua personally handles every core production pillar:</p>
+            <ul class="plain">
+              <li>Writing and universe lore</li>
+              <li>Illustration and character art</li>
+              <li>Wix website development</li>
+              <li>Discord community infrastructure</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>AI Operational Force Multiplier</h3>
+            <p>From an intellectual property strategy perspective, Baldua’s explicit integration of <strong>ChatGPT</strong> serves as a vital operational force multiplier.</p>
+            <p>By leveraging generative AI for creative brainstorming and technical workflow support, one independent creator can manage cross-functional duties—from script drafting to web maintenance—that historically required full studio production teams.</p>
+          </div>
+        </div>
+
+        <h2>Distinct Narrative DNA</h2>
+        <div class="grid3">
+          <div class="panel deep">
+            <h3>Genre Dynamics</h3>
+            <p>The universe weaves together grounded, real-world dynamics with high-concept fantastical elements, spanning a flexible range of themes and genres across different story arcs.</p>
+          </div>
+          <div class="panel deep">
+            <h3>Plot Complexity</h3>
+            <p>Narrative arcs incorporate intricate global conspiracies, complex international geopolitics, and interwoven timelines that demand active reader engagement.</p>
+          </div>
+          <div class="panel deep">
+            <h3>Tone &amp; Style</h3>
+            <p>Storytelling balances deep, complex narrative arcs with pervasive humor, deliberate absurdity, meta-awareness, and highly distinct, memorable character designs.</p>
+          </div>
+        </div>
+
+        <h2>Flagship Case Study: Atary Niatzon</h2>
+        <div class="panel cobalt">
+          <p><strong>Atary Niatzon</strong> is introduced as the infamous teenage Chief Executive Officer of <strong>Synworld Incorporations</strong>. She finds herself at the epicenter of international conflict when global leaders level intense geopolitical threats against her following her creation of a politically incorrect artificial intelligence chatbot.</p>
+          <p>This story serves as an ideal case study for WoRB’s satirical narrative approach—demonstrating how the IP converts contemporary technology anxieties, corporate absurdity, and high-stakes international diplomacy into dark, engaging political satire.</p>
+        </div>
+
+        <div class="btns">
+          <a class="btn" href="#roadmap" data-route="roadmap">See the expansion roadmap</a>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ROADMAP -->
+      <section class="view" id="view-roadmap" data-view="roadmap">
+        <h1>Expansion Roadmap &amp; Democratization Model</h1>
+        <p>For an independent intellectual property to achieve sustained growth, it must transition from isolated content releases into a structured, multi-platform rollout across expanding media tiers.</p>
+
+        <h2>Phased Multi-Platform Rollout</h2>
+        <ol class="tiers">
+          <li>
+            <div class="panel cobalt">
+              <h3>Foundational Platform</h3>
+              <p>Digitally produced webcomics, written text, and online stories serving as the baseline entry point into the WoRB universe.</p>
+            </div>
+          </li>
+          <li>
+            <div class="panel">
+              <h3>Mid-Tier Adaptations</h3>
+              <p>Animated television series, narrative feature films, and digital 2D animation projects.</p>
+            </div>
+          </li>
+          <li>
+            <div class="panel deep">
+              <h3>Global Multi-Platform Scale</h3>
+              <p>Physical merchandise lines, expansive fanfiction ecosystems, and interactive gaming franchises.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>The Democratization Model</h2>
+        <div class="panel">
+          <p>Central to WoRB’s expansion is <strong>democratization</strong>—shifting the IP from a vulnerable single-creator bottleneck to a resilient, community-assisted ecosystem. Strategically, this serves as an innovative risk-mitigation model for indie properties without traditional studio backing: decentralizing lore generation and inviting community input protects against creative stagnation while building built-in audience investment.</p>
+          <p>Baldua’s long-term vision explicitly prioritizes <strong>universe longevity over personal fame</strong>, framing WoRB as an unfinished, evolving world where fan feedback, lore critiques, and co-creative contributions are structural necessities for achieving its intended cultural influence and multi-platform scale.</p>
+        </div>
+
+        <div class="btns">
+          <a class="btn" href="#committee" data-route="committee">See how to join the committee</a>
+        </div>
+      </section>
+
+      <!-- VIEW 4: COMMITTEE -->
+      <section class="view" id="view-committee" data-view="committee">
+        <h1>Community Architecture: The WoRB Committee</h1>
+        <p>To support its operational pipeline and manage community contributions effectively, the project has established the <strong>WoRB Committee</strong>—a voluntary body designed for individuals interested in worldbuilding, creative experimentation, and community management. Participation is entirely uncompensated and voluntary, operating without commercial or employment contracts.</p>
+
+        <h2>Open Functional Domains &amp; Roles</h2>
+        <p>Tap any role below to select it and pre-fill an application message.</p>
+        <div class="grid3">
+          <div class="panel cobalt">
+            <h3>Marketing &amp; Campaigns</h3>
+            <div class="role-list">
+              <button type="button" class="role-btn" data-role="Senior Director of Advertisement"><span>Senior Director of Advertisement</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Chief Head of Campaigns"><span>Chief Head of Campaigns</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Head Manager of Digital Marketing"><span>Head Manager of Digital Marketing</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Head Manager of the WoRB Newsletter"><span>Head Manager of the WoRB Newsletter</span><span>Select</span></button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Lore &amp; Platform Management</h3>
+            <div class="role-list">
+              <button type="button" class="role-btn" data-role="Enthusiastic Lorekeeper"><span>Enthusiastic Lorekeeper</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Wiki Managers"><span>Wiki Managers</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Website Managers"><span>Website Managers</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Discord Moderator(s)"><span>Discord Moderator(s)</span><span>Select</span></button>
+            </div>
+          </div>
+          <div class="panel deep">
+            <h3>Creative Production</h3>
+            <div class="role-list">
+              <button type="button" class="role-btn" data-role="Hobby Artists"><span>Hobby Artists</span><span>Select</span></button>
+              <button type="button" class="role-btn" data-role="Fanfic Writers"><span>Fanfic Writers</span><span>Select</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel cobalt role-action-bar" id="role-bar" hidden>
+          <div>
+            <strong id="selected-role-text">Selected role:</strong>
+            <div class="note" style="color:var(--soft);">Click Draft Application to pre-fill the Contact form for this role.</div>
+          </div>
+          <button type="button" class="btn" id="apply-role-btn">Draft Application</button>
+        </div>
+
+        <h2>Mandatory Criteria &amp; Desirable Skills</h2>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Mandatory Requirements</h3>
+            <ul class="plain">
+              <li>Minimum age of 13 and tolerance for mature content</li>
+              <li>Fluent English communication skills</li>
+              <li>High level of literacy</li>
+              <li>Proficiency in navigating basic digital tools</li>
+              <li>Demonstrated ability to respect and cooperate with others</li>
+              <li>Passion for the WoRB universe and its ongoing development</li>
+              <li>Mandatory membership in the official Discord server</li>
+            </ul>
+          </div>
+          <div class="panel cobalt">
+            <h3>Optional / Desirable Skills</h3>
+            <ul class="plain">
+              <li>Proficiency in Procreate, Adobe Fresco, or Photoshop</li>
+              <li>Digital 2D animation capabilities</li>
+              <li>Experience using AI tools for creative workflows</li>
+              <li>Theoretical expertise in webcomics or indie animation</li>
+              <li>Strong background in creative story writing</li>
+              <li>Web editing familiarity using the Wix platform</li>
+              <li>Design competency using Canva</li>
+              <li>Ability to build and operate Discord applications</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>How to apply</h2>
+        <p>Applications go through the official Discord server, so join it first. Questions are also welcome directly by email or through the contact screen.</p>
+        <div class="btns">
+          <a class="btn" href="#contact" data-route="contact">Contact &amp; apply</a>
+        </div>
+      </section>
+
+      <!-- VIEW 5: CONTACT -->
+      <section class="view" id="view-contact" data-view="contact">
+        <h1>Access Touchpoints &amp; Onboarding</h1>
+        <p>Project WoRB maintains three primary external engagement channels to welcome interested participants, gather public feedback, and onboard new talent.</p>
+
+        <div class="grid2">
+          <div class="panel cobalt">
+            <h3>1. Direct Creator Contact</h3>
+            <p>Stakeholders and interested contributors can reach creator Rohan Baldua directly via email for direct communications and inquiries.</p>
+            <p><a href="mailto:rohan.baldua2@gmail.com"><strong>rohan.baldua2@gmail.com</strong></a></p>
+          </div>
+          <div class="panel">
+            <h3>2. Community Hub (Discord)</h3>
+            <p>The official Discord server serves as the central operational hub—providing direct access to “The Master Himself,” community discussions, frequent newsletter updates, community announcements, and the formal application point for joining the WoRB Committee.</p>
+            <!-- TODO: Replace #contact-form below with your official Discord invite URL -->
+            <p><a class="btn" href="#contact-form">Join via Discord (Invite Link Pending)</a></p>
+          </div>
+        </div>
+
+        <h2>3. Web Interface — Send a Message</h2>
+        <div class="panel deep" id="contact-form">
+          <p>Use the query form below to send public feedback, questions, or creative pitches.</p>
+          <form id="worb-form" action="mailto:rohan.baldua2@gmail.com" method="post" enctype="text/plain">
+            <div class="row">
+              <div class="field">
+                <label for="first">First name</label>
+                <input id="first" name="First name" required autocomplete="given-name" placeholder="First name">
+              </div>
+              <div class="field">
+                <label for="last">Last name</label>
+                <input id="last" name="Last name" required autocomplete="family-name" placeholder="Last name">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="Email" type="email" required autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="phone">Phone (optional)</label>
+                <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="Optional">
+              </div>
+            </div>
+            <div class="field">
+              <label for="msg">Message</label>
+              <textarea id="msg" name="Message" rows="6" required placeholder="Share your feedback, inquiry, or pitch..."></textarea>
+            </div>
+            <button class="btn" type="submit">Send message</button>
+            <p class="note" style="margin-top:0.9rem">Sending opens your email app with your message pre-filled to <strong>rohan.baldua2@gmail.com</strong>.</p>
+            <div id="form-status" class="status-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <svg class="footer-logo-svg" viewBox="0 0 300 390" role="img" aria-label="Project WoRB">
+        <use href="#worb-logo" x="0" y="0" width="300" height="390"/>
+      </svg>
+      <div>
+        <p><strong>Project WoRB</strong> is the home of the World of Rohan Baldua Cartoon Universe (WoRB-CU)—transforming a solo creative endeavor into a collaborative, community-driven enterprise.</p>
+        <p>Headings are set in Amaranth (Regular) and body text in ABeeZee, both under the SIL Open Font License 1.1.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const views = document.querySelectorAll(".view");
+    const navLinks = document.querySelectorAll("nav a[data-route]");
+    const validRoutes = ["home", "about", "roadmap", "committee", "contact"];
+
+    function showRoute(route, pushHash) {
+      if (!validRoutes.includes(route)) route = "home";
+
+      views.forEach((v) => {
+        v.classList.toggle("active", v.dataset.view === route);
+      });
+
+      navLinks.forEach((link) => {
+        if (link.dataset.route === route) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      if (pushHash && window.location.hash !== "#" + route) {
+        history.pushState(null, "", "#" + route);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("click", function (e) {
+      const trigger = e.target.closest("[data-route]");
+      if (trigger) {
+        e.preventDefault();
+        showRoute(trigger.dataset.route, true);
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      const hashRoute = window.location.hash.replace("#", "") || "home";
+      showRoute(hashRoute, false);
+    });
+
+    if (window.location.hash) {
+      showRoute(window.location.hash.replace("#", ""), false);
+    }
+
+    // Interactive Committee Role Selector
+    const roleButtons = document.querySelectorAll(".role-btn");
+    const roleBar = document.getElementById("role-bar");
+    const roleText = document.getElementById("selected-role-text");
+    const applyRoleBtn = document.getElementById("apply-role-btn");
+    let chosenRole = "";
+
+    roleButtons.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        roleButtons.forEach((b) => {
+          b.classList.remove("selected");
+          b.lastElementChild.textContent = "Select";
+        });
+        btn.classList.add("selected");
+        btn.lastElementChild.textContent = "Selected";
+        chosenRole = btn.dataset.role;
+        roleText.textContent = "Selected role: " + chosenRole;
+        roleBar.hidden = false;
+      });
+    });
+
+    applyRoleBtn.addEventListener("click", function () {
+      const msgBox = document.getElementById("msg");
+      if (chosenRole) {
+        msgBox.value = "Hi Rohan,\n\nI would like to apply for the \"" + chosenRole + "\" role on the WoRB Committee.\n\nA bit about me & my Discord username:\n";
+      }
+      showRoute("contact", true);
+      setTimeout(() => msgBox.focus(), 300);
+    });
+
+    // Format email draft on Contact form submit
+    const form = document.getElementById("worb-form");
+    const statusBox = document.getElementById("form-status");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const first = document.getElementById("first").value.trim();
+      const last = document.getElementById("last").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+
+      const subject = encodeURIComponent("Project WoRB Inquiry from " + first + " " + last);
+      const bodyLines = [
+        "Name: " + first + " " + last,
+        "Email: " + email,
+        phone ? "Phone: " + phone : null,
+        "",
+        "Message:",
+        msg
+      ].filter(Boolean).join("\n");
+
+      statusBox.textContent = "Opening your email app to send this message to rohan.baldua2@gmail.com...";
+      statusBox.classList.add("show");
+
+      window.location.href = "mailto:rohan.baldua2@gmail.com?subject=" + subject + "&body=" + encodeURIComponent(bodyLines);
+    });
+  </script>
+
+</body>
+</html>
