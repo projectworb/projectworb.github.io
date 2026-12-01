@@ -199,6 +199,15 @@ async function startServer() {
     }
   });
 
+  app.get('/download-html', (_req: Request, res: Response) => {
+    const exportPath = path.resolve(__dirname, 'public', 'project-worb-full.html');
+    if (!fs.existsSync(exportPath)) {
+      res.status(404).send('Standalone HTML export not generated yet. Run npm run build:html.');
+      return;
+    }
+    res.download(exportPath, 'index.html');
+  });
+
   const distDir = path.resolve(__dirname, 'dist');
   const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distDir);
 
