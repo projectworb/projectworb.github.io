@@ -6,9 +6,11 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="border-t-2 border-white bg-[#041138] py-9 text-[0.95rem]">
-      <div className="max-w-[1140px] mx-auto px-5 flex flex-wrap items-center justify-between gap-6">
+    <footer className="border-t-2 border-white bg-[#041138] text-[0.95rem]">
+      <div className="max-w-[1140px] mx-auto px-5 py-9 flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-5 max-w-3xl">
           <WorbLogo className="w-[46px] h-[60px] shrink-0 block" label="Project WoRB" />
           <div className="space-y-1.5">
@@ -93,6 +95,19 @@ export function Footer({ onNavigate }: FooterProps) {
           >
             Contact
           </a>
+        </div>
+      </div>
+
+      <div className="border-t border-[#3868d6]/40 bg-[#020922] py-3.5 text-[0.84rem] text-[#a9c7ff]">
+        <div className="max-w-[1140px] mx-auto px-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
+          <p className="m-0">
+            &copy; {currentYear}{' '}
+            <strong className="font-normal text-white">Rohan Baldua</strong> &middot; Project WoRB
+            &amp; World of Rohan Baldua Cartoon Universe (WoRB-CU). All rights reserved.
+          </p>
+          <p className="m-0 text-[#a9c7ff]/85">
+            Created by Rohan Baldua
+          </p>
         </div>
       </div>
     </footer>

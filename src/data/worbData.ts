@@ -432,6 +432,14 @@ export interface GalleryItem {
 
 export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: 'gallery-worb-universe-collage',
+    src: '/assets/aistudio/image_207fe95b.png',
+    alt: 'WoRB Cartoon Universe multi-panel showcase collage centered around the WoRB globe emblem',
+    width: 3840,
+    height: 2160,
+    atarySpot: { x: 29, y: 73 },
+  },
+  {
     id: 'gallery-worb-poster-table',
     src: '/assets/aistudio/unnamed_27cdde86.jpg',
     alt: 'WoRB wall poster above a four-leaf clover emblem and geometric prop on a tabletop',
@@ -724,15 +732,6 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     alt: 'The Product — Story and Illustrations by The Master Himself key visual',
     width: 2732,
     height: 2048,
-  },
-  {
-    id: 'gallery-synworld-chase',
-    src: '/assets/aistudio/unnamed_dd4b4dbf.png',
-    alt: 'Atary Niatzon sprinting forward with the Synworld cast',
-    width: 1517,
-    height: 1037,
-    transparentBackdrop: true,
-    atarySpot: { x: 24, y: 58 },
   },
   {
     id: 'gallery-the-product-poster',
