@@ -3,6 +3,7 @@ export type RouteId = 'home' | 'about' | 'projects' | 'gallery' | 'roadmap' | 'd
 export const VALID_ROUTES: RouteId[] = ['home', 'about', 'projects', 'gallery', 'roadmap', 'donate', 'contact'];
 
 export const PATREON_URL = 'https://www.patreon.com/cw/projectworb';
+export const DISCORD_INVITE_URL = 'https://discord.gg/H6sXzBCQst';
 
 export const WORB_LORE_ABRIDGED_URL =
   'https://www.patreon.com/projectworb/posts/worb-abridged-176337040?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link';

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Reveal } from './Reveal';
-import { PATREON_URL } from '../data/worbData';
+import { DISCORD_INVITE_URL, PATREON_URL } from '../data/worbData';
 
 interface JoinCommunitySectionProps {
   placement?: 'top' | 'bottom';
@@ -63,7 +63,7 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
           <Reveal direction="up" distance={18} delay={0.26} mode={revealMode}>
             <div className="flex flex-wrap items-center md:justify-end gap-3.5">
               <a
-                href="https://discord.gg/WfQGEpbGCW"
+                href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 font-display text-[1.25rem] bg-white text-[#06184c] border-[3px] border-white rounded-[12px] shadow-[5px_5px_0_#020922] px-7 py-3 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#dce6ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#020922]"

@@ -6,6 +6,7 @@ import { Panel, PlainList } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
 import {
+  DISCORD_INVITE_URL,
   PROJECT_CATEGORIES,
   ProjectCategory,
   RouteId,
@@ -18,7 +19,6 @@ interface ProjectsViewProps {
   onNavigate: (route: RouteId) => void;
 }
 
-const DISCORD_INVITE_URL = 'https://discord.gg/WfQGEpbGCW';
 const PREVIEW_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ProjectsView({ onNavigate }: ProjectsViewProps) {

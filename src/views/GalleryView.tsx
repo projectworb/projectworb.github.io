@@ -4,13 +4,12 @@ import { AtaryInfoDot } from '../components/AtaryProfile';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { GalleryItem, RouteId, WORB_GALLERY_ITEMS } from '../data/worbData';
+import { DISCORD_INVITE_URL, GalleryItem, RouteId, WORB_GALLERY_ITEMS } from '../data/worbData';
 
 interface GalleryViewProps {
   onNavigate: (route: RouteId) => void;
 }
 
-const DISCORD_INVITE_URL = 'https://discord.gg/WfQGEpbGCW';
 const GALLERY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function GalleryView({ onNavigate }: GalleryViewProps) {
