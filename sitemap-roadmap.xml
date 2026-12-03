@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://projectworb.com/roadmap</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/1_176c6b1a.png</image:loc>
+      <image:title>Project WoRB Roadmap</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/The_Consolidation_of_WoRB___The_Consolidation_of_WoRB_bf966d75.png</image:loc>
+      <image:title>The Consolidation of WoRB</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-01.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-02.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-03.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-04.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-05.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-06.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-07.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 7</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-08.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 8</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-09.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 9</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-10.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 10</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-11.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 11</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-12.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 12</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-13.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 13</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-consolidation/page-14.jpg</image:loc>
+      <image:title>The Consolidation of WoRB — Page 14</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/operation_brightstorm_cover.png</image:loc>
+      <image:title>Operation Brightstorm</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-01.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-02.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-03.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-04.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-05.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-06.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-07.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 7</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-08.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 8</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-09.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 9</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-10.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 10</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-11.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 11</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/operation-brightstorm/page-12.jpg</image:loc>
+      <image:title>Operation Brightstorm — Page 12</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Phase_1.5___Preparing_for_Something_Bigger_060c7860.png</image:loc>
+      <image:title>Preparing for Something Bigger</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-01.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-02.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-03.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-04.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-05.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-06.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-07.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 7</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-08.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 8</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-09.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 9</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-10.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 10</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-11.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 11</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-12.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 12</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-13.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 13</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-14.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 14</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-15.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 15</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-16.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 16</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-17.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 17</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/phase-1-5-preparing/page-18.jpg</image:loc>
+      <image:title>Preparing for Something Bigger — Page 18</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Copy_of_Copy_of_The_Consolidation_of_WoRB___The_Consolidation_of_WoRB_9cf1a4ab.png</image:loc>
+      <image:title>Project WoRB Prospects</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-01.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-02.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-03.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-04.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-05.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-06.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-07.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 7</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-08.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 8</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-09.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 9</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-10.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 10</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-11.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 11</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-12.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 12</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-13.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 13</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-14.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 14</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-15.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 15</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-16.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 16</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-17.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 17</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-18.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 18</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-19.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 19</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-20.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 20</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-21.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 21</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-22.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 22</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-23.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 23</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/dossiers/prospects-phases-2-3-4/page-24.jpg</image:loc>
+      <image:title>Project WoRB Prospects — Page 24</image:title>
+    </image:image>
+  </url>
+</urlset>

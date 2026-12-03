@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-home.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-about.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-projects.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-gallery.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-roadmap.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-donate.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://projectworb.com/sitemap-contact.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+</sitemapindex>

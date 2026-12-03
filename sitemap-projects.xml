@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://projectworb.com/projects</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png</image:loc>
+      <image:title>The Product</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png</image:loc>
+      <image:title>The Product Poster</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Untitled_Design_-_1_e7ba4fc4.png</image:loc>
+      <image:title>Project WoRB Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/unnamed_dd4b4dbf.png</image:loc>
+      <image:title>Project WoRB Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Untitled_-_25_January_2026_22.37_dc296c26.jpg</image:loc>
+      <image:title>Project WoRB Showcase</image:title>
+    </image:image>
+  </url>
+</urlset>
