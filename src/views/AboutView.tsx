@@ -3,7 +3,7 @@ import { MouseEvent, useEffect, useRef, useState } from 'react';
 import { InvestSlideshow } from '../components/InvestSlideshow';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { RouteId, WORB_LORE_ABRIDGED_URL } from '../data/worbData';
+import { getRoutePath, handleSpaClick, RouteId, WORB_LORE_ABRIDGED_URL } from '../data/worbData';
 import { getModalCardMotion } from '../components/CardMotion';
 
 interface AboutViewProps {
@@ -250,11 +250,8 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             </div>
 
             <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('contact');
-              }}
+              href={getRoutePath('contact')}
+              onClick={(e) => handleSpaClick(e, 'contact', onNavigate)}
               className="inline-block font-display text-[1.08rem] text-white/95 hover:text-white underline decoration-white/60 hover:decoration-white underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Or Enquire Now! &rarr;
@@ -332,27 +329,26 @@ export function AboutView({ onNavigate }: AboutViewProps) {
       <PageBand tone="navy" isLast>
         <Reveal direction="up" distance={20}>
           <h2 className="text-[clamp(2rem,4.8vw,3.15rem)] text-[#06184c] mt-0 mb-4">
-            The Master Himself
+            Rohan Baldua - The Master Himself
           </h2>
         </Reveal>
         <div className="space-y-4 max-w-[68ch] text-[#1e356d]">
           <Reveal direction="left" distance={24} delay={0.08}>
             <p className="m-0">
-              Project WoRB is conceptualized, written, and executed by{' '}
-              <strong className="text-[#06184c]">The Master Himself</strong> (Rohan Baldua). Far
-              from presenting a polished corporate persona, he explicitly characterizes himself
-              as an “ordinary person with an extraordinary obsession”—acknowledging that he was “not
-              exceptionally talented or a high achiever” nor “the popular kid,” but someone who
-              simply “refused to let go of a childhood dream.”
+              As of currently, Rohan Baldua sits as the sole creator and architect of this fictional
+              universe, hence the namesake of WoRB (World of Rohan Baldua). The origins of WoRB have
+              been derived from an imaginative project with the foundations of this legacy to take
+              its earliest shape in late 2019. These imaginative ideas had evolved into concepts.
             </p>
           </Reveal>
           <Reveal direction="right" distance={24} delay={0.16}>
             <p className="m-0">
-              The project originated during The Master Himself’s childhood as a collaborative hobby among close
-              friends who contributed foundational concepts and character designs. As those friends
-              matured and moved on to other pursuits, The Master Himself retained and expanded the core vision,
-              integrating personal experiences, relationships, and societal observations into its
-              worldbuilding framework.
+              By late 2024 till mid 2026, an extensive document which drafted an overarching
+              storyline was completed to serve as the underlying blueprints for WoRB as an
+              ambitious, interconnected fictional universe and prospective multimedia franchise.
+              Today WoRB represents the culmination of years of creative experimentation, conceptual
+              development, and worldbuilding, with Project WoRB serving as the organisation
+              dedicated to its continued consolidation.
             </p>
           </Reveal>
         </div>

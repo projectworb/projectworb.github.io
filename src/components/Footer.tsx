@@ -1,5 +1,5 @@
 import { WorbLogo } from './WorbLogo';
-import { PATREON_URL, RouteId } from '../data/worbData';
+import { getRoutePath, handleSpaClick, PATREON_URL, RouteId } from '../data/worbData';
 
 interface FooterProps {
   onNavigate: (route: RouteId) => void;
@@ -36,41 +36,28 @@ export function Footer({ onNavigate }: FooterProps) {
                 project.worb@gmail.com
               </a>
             </p>
-            <p className="text-[#a9c7ff] m-0">
-              Headings are set in Amaranth (Regular) and body text in ABeeZee, both under the SIL Open
-              Font License 1.1.
-            </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-lg">
           <a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('projects');
-            }}
+            href={getRoutePath('projects')}
+            onClick={(e) => handleSpaClick(e, 'projects', onNavigate)}
             className="text-[#a9c7ff] hover:text-white no-underline whitespace-nowrap"
           >
             Projects
           </a>
           <span className="text-[#3868d6]" aria-hidden="true">·</span>
           <a
-            href="#gallery"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('gallery');
-            }}
+            href={getRoutePath('gallery')}
+            onClick={(e) => handleSpaClick(e, 'gallery', onNavigate)}
             className="text-[#a9c7ff] hover:text-white no-underline whitespace-nowrap"
           >
             WoRB Gallery
           </a>
           <span className="text-[#3868d6]" aria-hidden="true">·</span>
           <a
-            href="#donate"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('donate');
-            }}
+            href={getRoutePath('donate')}
+            onClick={(e) => handleSpaClick(e, 'donate', onNavigate)}
             className="text-[#a9c7ff] hover:text-white no-underline whitespace-nowrap"
           >
             Donate to WoRB
@@ -86,11 +73,8 @@ export function Footer({ onNavigate }: FooterProps) {
           </a>
           <span className="text-[#3868d6]" aria-hidden="true">·</span>
           <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('contact');
-            }}
+            href={getRoutePath('contact')}
+            onClick={(e) => handleSpaClick(e, 'contact', onNavigate)}
             className="text-[#a9c7ff] hover:text-white no-underline whitespace-nowrap"
           >
             Contact

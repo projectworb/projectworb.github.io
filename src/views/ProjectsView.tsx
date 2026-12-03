@@ -7,6 +7,8 @@ import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
 import {
   DISCORD_INVITE_URL,
+  getRoutePath,
+  handleSpaClick,
   PROJECT_CATEGORIES,
   ProjectCategory,
   RouteId,
@@ -277,11 +279,8 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   <div className="relative aspect-[2732/2048] bg-black border-b-2 border-[#3868d6] flex items-center justify-center overflow-hidden">
                     <div className="relative w-full">
                       <a
-                        href="#gallery"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate('gallery');
-                        }}
+                        href={getRoutePath('gallery')}
+                        onClick={(e) => handleSpaClick(e, 'gallery', onNavigate)}
                         className="group relative block w-full overflow-hidden cursor-pointer text-left p-0 bg-black"
                         aria-label="Open the WoRB Gallery page"
                       >
@@ -320,11 +319,8 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
 
                 <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-center justify-between gap-3">
                   <a
-                    href="#gallery"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('gallery');
-                    }}
+                    href={getRoutePath('gallery')}
+                    onClick={(e) => handleSpaClick(e, 'gallery', onNavigate)}
                     className="inline-block font-display text-base bg-white text-[#06184c] border-2 border-[#a9c7ff] rounded-[9px] px-4 py-2 no-underline whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#dce6ff] hover:border-white"
                   >
                     Open WoRB Gallery &rarr;
@@ -392,11 +388,8 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
               </div>
               <div>
                 <a
-                  href="#about"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('about');
-                  }}
+                  href={getRoutePath('about')}
+                  onClick={(e) => handleSpaClick(e, 'about', onNavigate)}
                   className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 hover:text-[#06184c] whitespace-nowrap"
                 >
                   Read the Atary case study
@@ -419,11 +412,8 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
               </div>
               <div>
                 <a
-                  href="#roadmap"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('roadmap');
-                  }}
+                  href={getRoutePath('roadmap')}
+                  onClick={(e) => handleSpaClick(e, 'roadmap', onNavigate)}
                   className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 hover:text-[#06184c] whitespace-nowrap"
                 >
                   See where the universe goes
@@ -465,11 +455,8 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   Join the Discord Hub
                 </a>
                 <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('contact');
-                  }}
+                  href={getRoutePath('contact')}
+                  onClick={(e) => handleSpaClick(e, 'contact', onNavigate)}
                   className="inline-block font-display text-[1.15rem] bg-white text-[#06184c] border-[3px] border-[#002e8b] rounded-[10px] shadow-[4px_4px_0_#06184c] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#eef3ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#06184c]"
                 >
                   Create With Us
@@ -579,8 +566,11 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#3868d6]/25">
                 <a
-                  href={`#${inspectedProject.actionRoute}`}
+                  href={getRoutePath(inspectedProject.actionRoute)}
                   onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                      return;
+                    }
                     e.preventDefault();
                     const targetRoute = inspectedProject.actionRoute;
                     setInspectedProject(null);

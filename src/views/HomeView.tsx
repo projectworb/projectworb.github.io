@@ -5,7 +5,7 @@ import { getModalCardMotion } from '../components/CardMotion';
 import { JoinCommunitySection } from '../components/JoinCommunitySection';
 import { Reveal } from '../components/Reveal';
 import { WorbLogo } from '../components/WorbLogo';
-import { RouteId } from '../data/worbData';
+import { getRoutePath, handleSpaClick, RouteId } from '../data/worbData';
 
 interface HomeViewProps {
   onNavigate: (route: RouteId) => void;
@@ -419,11 +419,8 @@ export function HomeView({ onNavigate }: HomeViewProps) {
           </div>
           <Reveal direction="up" distance={18} delay={0.34} className="mt-9">
             <a
-              href="#about"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('about');
-              }}
+              href={getRoutePath('about')}
+              onClick={(e) => handleSpaClick(e, 'about', onNavigate)}
               className="inline-block font-display text-[1.25rem] bg-white text-[#06184c] border-[3px] border-white rounded-[12px] shadow-[5px_5px_0_#3868d6] px-7 py-2.5 no-underline whitespace-nowrap transition-all duration-150 hover:bg-[#dce6ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#3868d6]"
             >
               Find out more
@@ -487,11 +484,8 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               <Reveal direction="up" distance={18} delay={0.26}>
                 <div>
                   <a
-                    href="#projects"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('projects');
-                    }}
+                    href={getRoutePath('projects')}
+                    onClick={(e) => handleSpaClick(e, 'projects', onNavigate)}
                     className="inline-block font-display text-[1.25rem] bg-white text-[#06184c] border-[3px] border-white rounded-[12px] shadow-[5px_5px_0_#020922] px-7 py-2.5 no-underline whitespace-nowrap transition-all duration-150 hover:bg-[#dce6ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#020922]"
                   >
                     Explore Projects
@@ -538,11 +532,8 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               <Reveal direction="up" distance={18} delay={0.22}>
                 <div className="flex flex-wrap items-center gap-4">
                   <a
-                    href="#roadmap"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('roadmap');
-                    }}
+                    href={getRoutePath('roadmap')}
+                    onClick={(e) => handleSpaClick(e, 'roadmap', onNavigate)}
                     className="inline-block font-display text-[1.25rem] bg-white text-[#06184c] border-[3px] border-white rounded-[12px] shadow-[5px_5px_0_#140330] px-7 py-2.5 no-underline whitespace-nowrap transition-all duration-150 hover:bg-[#efe6ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#140330]"
                   >
                     Read the Roadmap
@@ -664,11 +655,8 @@ export function HomeView({ onNavigate }: HomeViewProps) {
                 className="h-full"
               >
                 <a
-                  href={`#${card.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(card.id);
-                  }}
+                  href={getRoutePath(card.id)}
+                  onClick={(e) => handleSpaClick(e, card.id, onNavigate)}
                   className={`group border-2 rounded-[20px] shadow-[7px_7px_0_#002e8b] p-7 text-[#06184c] h-full flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-[10px_10px_0_#002e8b] no-underline ${card.surfaceClass}`}
                 >
                   <div>

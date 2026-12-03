@@ -30,6 +30,13 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
           }
+          for (const routeDir of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact']) {
+            const srcRouteDir = path.resolve(__dirname, routeDir);
+            const distRouteDir = path.resolve(distDir, routeDir);
+            if (fs.existsSync(distDir) && fs.existsSync(srcRouteDir)) {
+              fs.cpSync(srcRouteDir, distRouteDir, {recursive: true, force: true});
+            }
+          }
         },
       },
     ],

@@ -5,7 +5,7 @@ import { getModalCardMotion } from '../components/CardMotion';
 import { Panel, PlainList } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { ROADMAP_DOSSIERS, RoadmapDossier, RouteId } from '../data/worbData';
+import { getRoutePath, handleSpaClick, ROADMAP_DOSSIERS, RoadmapDossier, RouteId } from '../data/worbData';
 
 interface RoadmapViewProps {
   onNavigate: (route: RouteId) => void;
@@ -597,21 +597,15 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
         <Reveal direction="up" distance={16} delay={0.12}>
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('contact');
-              }}
+              href={getRoutePath('contact')}
+              onClick={(e) => handleSpaClick(e, 'contact', onNavigate)}
               className="inline-block font-display text-[1.2rem] bg-[#002e8b] text-white border-[3px] border-[#06184c] rounded-[10px] shadow-[4px_4px_0_#06184c] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#0a3ea8] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#06184c]"
             >
               Contact Project WoRB
             </a>
             <a
-              href="#gallery"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('gallery');
-              }}
+              href={getRoutePath('gallery')}
+              onClick={(e) => handleSpaClick(e, 'gallery', onNavigate)}
               className="inline-block font-display text-[1.15rem] bg-white text-[#06184c] border-[3px] border-[#002e8b] rounded-[10px] shadow-[4px_4px_0_#06184c] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#eef3ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#06184c]"
             >
               Browse WoRB Gallery

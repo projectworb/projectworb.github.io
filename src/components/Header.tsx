@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RouteId } from '../data/worbData';
+import { getRoutePath, handleSpaClick, RouteId } from '../data/worbData';
 import { WorbLogo } from './WorbLogo';
 
 interface HeaderProps {
@@ -138,11 +138,8 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
 
       <div className="relative z-[1] max-w-[1140px] mx-auto px-5 py-3 flex items-center justify-between gap-4">
         <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('home');
-          }}
+          href={getRoutePath('home')}
+          onClick={(e) => handleSpaClick(e, 'home', handleNavClick)}
           className={`inline-flex items-center gap-3 no-underline rounded-lg py-0.5 transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 ${
             isSolid ? '' : heroTheme.foregroundShadow
           }`}
@@ -163,12 +160,9 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={getRoutePath(item.id)}
                 aria-current={isCurrent ? 'page' : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(item.id);
-                }}
+                onClick={(e) => handleSpaClick(e, item.id, handleNavClick)}
                 className={`font-display text-base lg:text-xl py-1 border-b-2 transition-colors duration-200 whitespace-nowrap shrink-0 no-underline ${
                   isSolid ? '' : heroTheme.foregroundShadow
                 } ${
@@ -187,12 +181,9 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
+            href={getRoutePath('contact')}
             aria-current={activeRoute === 'contact' ? 'page' : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('contact');
-            }}
+            onClick={(e) => handleSpaClick(e, 'contact', handleNavClick)}
             className={`inline-block font-display text-lg px-4 py-1.5 rounded-[10px] border-2 transition-all duration-200 whitespace-nowrap shrink-0 no-underline ${
               isSolid
                 ? activeRoute === 'contact'
@@ -246,12 +237,9 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={getRoutePath(item.id)}
                   aria-current={isCurrent ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.id);
-                  }}
+                  onClick={(e) => handleSpaClick(e, item.id, handleNavClick)}
                   className={`font-display text-xl py-1 no-underline ${
                     isCurrent ? 'text-white' : 'text-[#dce6ff] hover:text-white'
                   }`}

@@ -9,7 +9,7 @@ import { AtaryProfileProvider } from './components/AtaryProfile';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { WorbLoader } from './components/WorbLoader';
-import { RouteId, VALID_ROUTES } from './data/worbData';
+import { getRoutePath, ROUTE_META, RouteId, VALID_ROUTES } from './data/worbData';
 import { AboutView } from './views/AboutView';
 import { ContactView } from './views/ContactView';
 import { DonateView } from './views/DonateView';
@@ -18,9 +18,29 @@ import { HomeView } from './views/HomeView';
 import { ProjectsView } from './views/ProjectsView';
 import { RoadmapView } from './views/RoadmapView';
 
-function parseHashRoute(): RouteId {
-  const raw = window.location.hash.replace('#', '').toLowerCase() as RouteId;
-  if (VALID_ROUTES.includes(raw)) return raw;
+function isFileProtocol(): boolean {
+  return window.location.protocol === 'file:';
+}
+
+function parseRouteFromLocation(): RouteId {
+  const hashRaw = window.location.hash.replace('#', '').toLowerCase() as RouteId;
+
+  if (!isFileProtocol()) {
+    const cleanPath = window.location.pathname
+      .replace(/\/index\.html$/i, '')
+      .replace(/^\/+|\/+$/g, '')
+      .toLowerCase();
+
+    if (cleanPath && VALID_ROUTES.includes(cleanPath as RouteId)) {
+      return cleanPath as RouteId;
+    }
+
+    if (!cleanPath && VALID_ROUTES.includes(hashRaw)) {
+      return hashRaw;
+    }
+  } else if (VALID_ROUTES.includes(hashRaw)) {
+    return hashRaw;
+  }
 
   const params = new URLSearchParams(window.location.search);
   if (params.has('donate_status')) return 'donate';
@@ -29,20 +49,49 @@ function parseHashRoute(): RouteId {
 }
 
 export default function App() {
-  const [activeRoute, setActiveRoute] = useState<RouteId>(() => parseHashRoute());
+  const [activeRoute, setActiveRoute] = useState<RouteId>(() => parseRouteFromLocation());
   const [messageDraft, setMessageDraft] = useState<string>('');
   const [focusMessageTrigger, setFocusMessageTrigger] = useState<number>(0);
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
 
-  const navigateTo = useCallback((route: RouteId, pushHash = true) => {
+  useEffect(() => {
+    document.title = ROUTE_META[activeRoute].title;
+  }, [activeRoute]);
+
+  useEffect(() => {
+    if (isFileProtocol()) return;
+    const hashRaw = window.location.hash.replace('#', '').toLowerCase() as RouteId;
+    const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '').replace(/^\/+|\/+$/g, '');
+    if (!cleanPath && VALID_ROUTES.includes(hashRaw)) {
+      const target = `${getRoutePath(hashRaw)}${window.location.search}`;
+      try {
+        window.history.replaceState(null, '', target);
+      } catch {
+        // Ignore history restriction
+      }
+    }
+  }, []);
+
+  const navigateTo = useCallback((route: RouteId, pushHistory = true) => {
     const nextRoute = VALID_ROUTES.includes(route) ? route : 'home';
     setActiveRoute(nextRoute);
 
-    if (pushHash && window.location.hash !== `#${nextRoute}`) {
-      try {
-        window.history.pushState(null, '', `#${nextRoute}`);
-      } catch {
-        window.location.hash = nextRoute;
+    if (pushHistory) {
+      if (isFileProtocol()) {
+        if (window.location.hash !== `#${nextRoute}`) {
+          window.location.hash = nextRoute;
+        }
+      } else {
+        const nextPath = getRoutePath(nextRoute);
+        const normalizedCurrent =
+          window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
+        if (normalizedCurrent !== nextPath || window.location.hash) {
+          try {
+            window.history.pushState(null, '', nextPath);
+          } catch {
+            window.location.assign(nextPath);
+          }
+        }
       }
     }
 
@@ -54,11 +103,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    function handleHashChange() {
-      setActiveRoute(parseHashRoute());
+    function handleLocationChange() {
+      setActiveRoute(parseRouteFromLocation());
     }
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
   }, []);
 
   useEffect(() => {

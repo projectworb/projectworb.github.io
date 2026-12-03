@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { KeyboardEvent, useEffect, useState } from 'react';
-import { RouteId } from '../data/worbData';
+import { getRoutePath, handleSpaClick, RouteId } from '../data/worbData';
 
 type SlideVariant = 'opening' | 'cadence' | 'ecosystem' | 'stance' | 'identity';
 
@@ -478,11 +478,10 @@ export function InvestSlideshow({ onNavigate }: InvestSlideshowProps) {
                   className="shrink-0 flex flex-col items-center md:items-end justify-center w-full md:w-auto gap-3"
                 >
                   <a
-                    href="#roadmap"
+                    href={getRoutePath('roadmap')}
                     onClick={(e) => {
                       if (onNavigate) {
-                        e.preventDefault();
-                        onNavigate('roadmap');
+                        handleSpaClick(e, 'roadmap', onNavigate);
                       }
                     }}
                     className="group block w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[460px] rounded-[14px] overflow-hidden border border-white/25 drop-shadow-[0_14px_34px_rgba(0,0,0,0.5)] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -580,21 +579,15 @@ export function InvestSlideshow({ onNavigate }: InvestSlideshowProps) {
             {onNavigate && (
               <>
                 <a
-                  href="#roadmap"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('roadmap');
-                  }}
+                  href={getRoutePath('roadmap')}
+                  onClick={(e) => handleSpaClick(e, 'roadmap', onNavigate)}
                   className="font-display text-xs sm:text-sm text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 no-underline whitespace-nowrap shrink-0 transition-colors duration-150"
                 >
                   Roadmap
                 </a>
                 <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('contact');
-                  }}
+                  href={getRoutePath('contact')}
+                  onClick={(e) => handleSpaClick(e, 'contact', onNavigate)}
                   className="font-display text-xs sm:text-sm bg-white text-[#06184c] border border-white rounded-lg px-3.5 py-2 no-underline whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#dce6ff]"
                 >
                   Discuss Partnership &rarr;

@@ -2,6 +2,91 @@ export type RouteId = 'home' | 'about' | 'projects' | 'gallery' | 'roadmap' | 'd
 
 export const VALID_ROUTES: RouteId[] = ['home', 'about', 'projects', 'gallery', 'roadmap', 'donate', 'contact'];
 
+export interface RouteMeta {
+  id: RouteId;
+  path: string;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+}
+
+export const SITE_ORIGIN = 'https://projectworb.com';
+
+export const ROUTE_META: Record<RouteId, RouteMeta> = {
+  home: {
+    id: 'home',
+    path: '/',
+    title: 'Project WoRB — World of Rohan Baldua Cartoon Universe',
+    description:
+      'Project WoRB: official home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
+    canonicalUrl: `${SITE_ORIGIN}/`,
+  },
+  about: {
+    id: 'about',
+    path: '/about',
+    title: 'About — Project WoRB (World of Rohan Baldua)',
+    description:
+      'Discover the origins of Project WoRB, Roahnland satire, Rohan Baldua (The Master Himself), and the Atary Niatzon story.',
+    canonicalUrl: `${SITE_ORIGIN}/about`,
+  },
+  projects: {
+    id: 'projects',
+    path: '/projects',
+    title: 'Projects — Project WoRB (WoRB-CU)',
+    description:
+      'Explore Project WoRB webcomics, characters, and animated universe projects including The Product and Synworld.',
+    canonicalUrl: `${SITE_ORIGIN}/projects`,
+  },
+  gallery: {
+    id: 'gallery',
+    path: '/gallery',
+    title: 'WoRB Gallery — Project WoRB',
+    description:
+      'Browse official artwork, character sheets, concept sketches, and illustrations from the World of Rohan Baldua Cartoon Universe.',
+    canonicalUrl: `${SITE_ORIGIN}/gallery`,
+  },
+  roadmap: {
+    id: 'roadmap',
+    path: '/roadmap',
+    title: 'Roadmap — Project WoRB',
+    description:
+      'Follow Project WoRB’s multi-phase strategy dossiers, milestones, and expansion roadmap across comics, animation, and media.',
+    canonicalUrl: `${SITE_ORIGIN}/roadmap`,
+  },
+  donate: {
+    id: 'donate',
+    path: '/donate',
+    title: 'Donate — Project WoRB',
+    description:
+      'Support independent creative production for Project WoRB and the World of Rohan Baldua Cartoon Universe.',
+    canonicalUrl: `${SITE_ORIGIN}/donate`,
+  },
+  contact: {
+    id: 'contact',
+    path: '/contact',
+    title: 'Contact — Project WoRB',
+    description:
+      'Get in touch directly with Rohan Baldua (The Master Himself) or the Project WoRB team for inquiries and collaborations.',
+    canonicalUrl: `${SITE_ORIGIN}/contact`,
+  },
+};
+
+export function getRoutePath(route: RouteId): string {
+  return ROUTE_META[route]?.path ?? '/';
+}
+
+export function handleSpaClick(
+  e: { metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean; button: number; preventDefault: () => void },
+  route: RouteId,
+  onNavigate: (route: RouteId) => void
+): void {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+    return;
+  }
+  e.preventDefault();
+  onNavigate(route);
+}
+
 export const PATREON_URL = 'https://www.patreon.com/cw/projectworb';
 export const DISCORD_INVITE_URL = 'https://discord.gg/H6sXzBCQst';
 

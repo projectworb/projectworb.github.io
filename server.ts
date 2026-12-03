@@ -154,8 +154,8 @@ async function startServer() {
           supporterName,
           note,
         },
-        success_url: `${baseUrl}/?donate_status=success&session_id={CHECKOUT_SESSION_ID}#donate`,
-        cancel_url: `${baseUrl}/?donate_status=cancelled#donate`,
+        success_url: `${baseUrl}/donate?donate_status=success&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}/donate?donate_status=cancelled`,
       });
 
       if (!session.url) {
@@ -217,6 +217,17 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+    app.use('/assets', express.static(path.resolve(__dirname, 'assets')));
+    for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact']) {
+      app.get([`/${routeName}`, `/${routeName}/`], (_req: Request, res: Response, next) => {
+        const pageHtmlPath = path.resolve(__dirname, routeName, 'index.html');
+        if (fs.existsSync(pageHtmlPath)) {
+          res.sendFile(pageHtmlPath);
+          return;
+        }
+        next();
+      });
+    }
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },

@@ -4,7 +4,7 @@ import { AtaryInfoDot } from '../components/AtaryProfile';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { DISCORD_INVITE_URL, GalleryItem, RouteId, WORB_GALLERY_ITEMS } from '../data/worbData';
+import { DISCORD_INVITE_URL, GalleryItem, getRoutePath, handleSpaClick, RouteId, WORB_GALLERY_ITEMS } from '../data/worbData';
 
 interface GalleryViewProps {
   onNavigate: (route: RouteId) => void;
@@ -105,11 +105,8 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                 Explore the Gallery
               </button>
               <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('projects');
-                }}
+                href={getRoutePath('projects')}
+                onClick={(e) => handleSpaClick(e, 'projects', onNavigate)}
                 className="font-display text-[1.12rem] bg-black/80 text-white border-2 border-white rounded-[10px] shadow-[4px_4px_0_#000000] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000000]"
               >
                 Check Out Projects
@@ -187,11 +184,8 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                   Join the Discord Hub
                 </a>
                 <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('contact');
-                  }}
+                  href={getRoutePath('contact')}
+                  onClick={(e) => handleSpaClick(e, 'contact', onNavigate)}
                   className="inline-block font-display text-[1.15rem] bg-white text-[#06184c] border-[3px] border-[#002e8b] rounded-[10px] shadow-[4px_4px_0_#06184c] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#eef3ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#06184c]"
                 >
                   Contact The Master Himself
