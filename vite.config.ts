@@ -37,6 +37,23 @@ export default defineConfig(() => {
               fs.cpSync(srcRouteDir, distRouteDir, {recursive: true, force: true});
             }
           }
+          for (const rootFile of [
+            'sitemap.xml',
+            'sitemap-home.xml',
+            'sitemap-about.xml',
+            'sitemap-projects.xml',
+            'sitemap-gallery.xml',
+            'sitemap-roadmap.xml',
+            'sitemap-donate.xml',
+            'sitemap-contact.xml',
+            'robots.txt',
+          ]) {
+            const srcRootFile = path.resolve(__dirname, rootFile);
+            const distRootFile = path.resolve(distDir, rootFile);
+            if (fs.existsSync(distDir) && fs.existsSync(srcRootFile)) {
+              fs.copyFileSync(srcRootFile, distRootFile);
+            }
+          }
         },
       },
     ],

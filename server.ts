@@ -218,6 +218,27 @@ async function startServer() {
     });
   } else {
     app.use('/assets', express.static(path.resolve(__dirname, 'assets')));
+    app.get(['/sitemap.xml', '/sitemap-:page.xml'], (req: Request, res: Response, next) => {
+      const requestedName = path.basename(req.path);
+      if (!/^sitemap(?:-[a-z]+)?\.xml$/.test(requestedName)) {
+        next();
+        return;
+      }
+      const xmlPath = path.resolve(__dirname, requestedName);
+      if (fs.existsSync(xmlPath)) {
+        res.type('application/xml').sendFile(xmlPath);
+        return;
+      }
+      next();
+    });
+    app.get('/robots.txt', (_req: Request, res: Response, next) => {
+      const robotsPath = path.resolve(__dirname, 'robots.txt');
+      if (fs.existsSync(robotsPath)) {
+        res.type('text/plain').sendFile(robotsPath);
+        return;
+      }
+      next();
+    });
     for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact']) {
       app.get([`/${routeName}`, `/${routeName}/`], (_req: Request, res: Response, next) => {
         const pageHtmlPath = path.resolve(__dirname, routeName, 'index.html');
