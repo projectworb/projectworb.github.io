@@ -19,7 +19,7 @@ const PAGES = [
     id: 'home',
     outRelPath: 'index.html',
     path: '/',
-    title: 'Project WoRB — World of Rohan Baldua Cartoon Universe',
+    title: 'Project WoRB — The Home of WoRB',
     description:
       'Project WoRB: official home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
   },
