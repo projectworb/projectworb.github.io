@@ -271,21 +271,22 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             <div className="space-y-4">
               <Reveal direction="left" distance={24} delay={0.06}>
                 <p className="m-0">
-                  Project WoRB is the organization dedicated to the creation and consolidation of
-                  the{' '}
+                  <strong className="text-[#06184c]">Project WoRB</strong> is the organisation
+                  behind the <strong className="text-[#06184c]">WoRB</strong> brand—dedicated to
+                  building and consolidating the{' '}
                   <strong className="text-[#06184c]">
                     World of Rohan Baldua Cartoon Universe
-                  </strong>
-                  , also known as <strong className="text-[#06184c]">WoRB-CU</strong>, or simply{' '}
-                  <strong className="text-[#06184c]">WoRB</strong>—a new and emerging fictional
-                  universe told through webcomics, stories, toons, and experimental media projects.
+                  </strong>{' '}
+                  (formally called <strong className="text-[#06184c]">WoRB-CU</strong>), a new and
+                  emerging fictional universe told through webcomics, stories, toons, and
+                  experimental media projects.
                 </p>
               </Reveal>
               <Reveal direction="right" distance={24} delay={0.12}>
                 <p className="m-0">
-                  As of now, WoRB stands as a long-term creative experiment and passion project,
-                  rather than a completed canon upfront. Ideas are always in the making and are
-                  continuously refined!
+                  As of now, WoRB stands as a long-term creative brand and passion project, rather
+                  than a completed canon upfront. Ideas across WoRB-CU are always in the making and
+                  are continuously refined!
                 </p>
               </Reveal>
             </div>
@@ -344,11 +345,11 @@ export function AboutView({ onNavigate }: AboutViewProps) {
           <Reveal direction="right" distance={24} delay={0.16}>
             <p className="m-0">
               By late 2024 till mid 2026, an extensive document which drafted an overarching
-              storyline was completed to serve as the underlying blueprints for WoRB as an
+              storyline was completed to serve as the underlying blueprints for WoRB-CU as an
               ambitious, interconnected fictional universe and prospective multimedia franchise.
-              Today WoRB represents the culmination of years of creative experimentation, conceptual
-              development, and worldbuilding, with Project WoRB serving as the organisation
-              dedicated to its continued consolidation.
+              Today, the WoRB brand represents the culmination of years of creative experimentation,
+              conceptual development, and worldbuilding, with Project WoRB serving as the
+              organisation behind it.
             </p>
           </Reveal>
         </div>

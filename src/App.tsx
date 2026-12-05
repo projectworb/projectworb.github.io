@@ -15,6 +15,7 @@ import { ContactView } from './views/ContactView';
 import { DonateView } from './views/DonateView';
 import { GalleryView } from './views/GalleryView';
 import { HomeView } from './views/HomeView';
+import { PrivacyView } from './views/PrivacyView';
 import { ProjectsView } from './views/ProjectsView';
 import { RoadmapView } from './views/RoadmapView';
 
@@ -170,14 +171,16 @@ export default function App() {
             {activeRoute === 'projects' && <ProjectsView onNavigate={(route) => navigateTo(route)} />}
             {activeRoute === 'gallery' && <GalleryView onNavigate={(route) => navigateTo(route)} />}
             {activeRoute === 'roadmap' && <RoadmapView onNavigate={(route) => navigateTo(route)} />}
-            {activeRoute === 'donate' && <DonateView />}
+            {activeRoute === 'donate' && <DonateView onNavigate={(route) => navigateTo(route)} />}
             {activeRoute === 'contact' && (
               <ContactView
                 messageDraft={messageDraft}
                 onMessageDraftChange={setMessageDraft}
                 focusMessageTrigger={focusMessageTrigger}
+                onNavigate={(route) => navigateTo(route)}
               />
             )}
+            {activeRoute === 'privacy' && <PrivacyView onNavigate={(route) => navigateTo(route)} />}
           </main>
 
           <Footer onNavigate={(route) => navigateTo(route)} />

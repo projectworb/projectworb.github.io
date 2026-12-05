@@ -390,7 +390,9 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               transition={{ duration: 0.55, delay: 0.16, ease: HERO_EASE }}
               className="m-0 border-[#ffffff]"
             >
-              We&apos;re building something wild, colorful, and completely new: the{' '}
+              <strong className="text-white">Project WoRB</strong> is the organisation behind the{' '}
+              <strong className="text-white">WoRB</strong> brand—where we&apos;re building something
+              wild, colorful, and completely new: the{' '}
               <em className="italic font-semibold text-white underline decoration-[#3868d6] decoration-2 underline-offset-4">
                 World of Rohan Baldua Cartoon Universe
               </em>{' '}

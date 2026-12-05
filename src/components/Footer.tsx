@@ -15,7 +15,8 @@ export function Footer({ onNavigate }: FooterProps) {
           <WorbLogo className="w-[46px] h-[60px] shrink-0 block" label="Project WoRB" />
           <div className="space-y-1.5">
             <p className="text-[#a9c7ff] m-0">
-              <strong className="text-white">Project WoRB</strong> is the home of the World of Rohan Baldua
+              <strong className="text-white">Project WoRB</strong> is the organisation behind the{' '}
+              <strong className="text-white">WoRB</strong> brand and the World of Rohan Baldua
               Cartoon Universe (WoRB-CU)—transforming a solo creative endeavor into a collaborative,
               community-driven enterprise.
             </p>
@@ -79,6 +80,14 @@ export function Footer({ onNavigate }: FooterProps) {
           >
             Contact
           </a>
+          <span className="text-[#3868d6]" aria-hidden="true">·</span>
+          <a
+            href={getRoutePath('privacy')}
+            onClick={(e) => handleSpaClick(e, 'privacy', onNavigate)}
+            className="text-[#a9c7ff] hover:text-white no-underline whitespace-nowrap"
+          >
+            Privacy Policy
+          </a>
         </div>
       </div>
 
@@ -86,11 +95,19 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="max-w-[1140px] mx-auto px-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
           <p className="m-0">
             &copy; {currentYear}{' '}
-            <strong className="font-normal text-white">Rohan Baldua</strong> &middot; Project WoRB
-            &amp; World of Rohan Baldua Cartoon Universe (WoRB-CU). All rights reserved.
+            <strong className="font-normal text-white">Rohan Baldua</strong>, Project WoRB &amp;
+            WoRB
           </p>
-          <p className="m-0 text-[#a9c7ff]/85">
-            Created by Rohan Baldua
+          <p className="m-0 text-[#a9c7ff]/85 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <a
+              href={getRoutePath('privacy')}
+              onClick={(e) => handleSpaClick(e, 'privacy', onNavigate)}
+              className="text-[#dce6ff] hover:text-white underline underline-offset-2"
+            >
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <span>Created by Rohan Baldua</span>
           </p>
         </div>
       </div>

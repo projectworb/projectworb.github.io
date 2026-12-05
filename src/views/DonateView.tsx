@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Reveal } from '../components/Reveal';
-import { PATREON_URL } from '../data/worbData';
+import { getRoutePath, handleSpaClick, PATREON_URL, RouteId } from '../data/worbData';
 
 interface AllocationItem {
   id: string;
@@ -100,7 +100,11 @@ function buildPieSlices(items: AllocationItem[]): AllocationSlice[] {
 const ALLOCATION_SLICES = buildPieSlices(ALLOCATION_ITEMS);
 const CINEMA_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export function DonateView() {
+interface DonateViewProps {
+  onNavigate?: (route: RouteId) => void;
+}
+
+export function DonateView({ onNavigate }: DonateViewProps) {
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement | null>(null);
   const allocationRef = useRef<HTMLElement | null>(null);
@@ -489,6 +493,20 @@ export function DonateView() {
                 >
                   Join Project WoRB on Patreon &rarr;
                 </a>
+                <p className="text-[0.9rem] text-[#ffe4cc] mt-4 mb-0 max-w-[46ch]">
+                  Contributions via Patreon are processed under Patreon&apos;s privacy terms. See
+                  our{' '}
+                  <a
+                    href={getRoutePath('privacy')}
+                    onClick={(e) => {
+                      if (onNavigate) handleSpaClick(e, 'privacy', onNavigate);
+                    }}
+                    className="text-white font-bold underline underline-offset-2 hover:text-[#ffe4cc]"
+                  >
+                    Privacy Policy
+                  </a>{' '}
+                  for full details.
+                </p>
               </motion.div>
             </div>
 

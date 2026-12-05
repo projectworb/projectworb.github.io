@@ -1,6 +1,6 @@
-export type RouteId = 'home' | 'about' | 'projects' | 'gallery' | 'roadmap' | 'donate' | 'contact';
+export type RouteId = 'home' | 'about' | 'projects' | 'gallery' | 'roadmap' | 'donate' | 'contact' | 'privacy';
 
-export const VALID_ROUTES: RouteId[] = ['home', 'about', 'projects', 'gallery', 'roadmap', 'donate', 'contact'];
+export const VALID_ROUTES: RouteId[] = ['home', 'about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy'];
 
 export interface RouteMeta {
   id: RouteId;
@@ -18,7 +18,7 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
     path: '/',
     title: 'Project WoRB — The Home of WoRB',
     description:
-      'Project WoRB: official home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
+      'Project WoRB: official website of the WoRB brand and home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
     canonicalUrl: `${SITE_ORIGIN}/`,
   },
   about: {
@@ -68,6 +68,14 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
     description:
       'Get in touch directly with Rohan Baldua (The Master Himself) or the Project WoRB team for inquiries and collaborations.',
     canonicalUrl: `${SITE_ORIGIN}/contact`,
+  },
+  privacy: {
+    id: 'privacy',
+    path: '/privacy',
+    title: 'Privacy Policy — Project WoRB',
+    description:
+      'Full Privacy Policy disclosure for Project WoRB and the WoRB brand, covering direct email contact, GitHub Pages hosting, fonts, donations, and third-party links.',
+    canonicalUrl: `${SITE_ORIGIN}/privacy`,
   },
 };
 

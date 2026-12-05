@@ -21,7 +21,7 @@ const PAGES = [
     path: '/',
     title: 'Project WoRB — The Home of WoRB',
     description:
-      'Project WoRB: official home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
+      'Project WoRB: official website of the WoRB brand and home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
   },
   {
     id: 'about',
@@ -70,6 +70,14 @@ const PAGES = [
     title: 'Contact — Project WoRB',
     description:
       'Get in touch directly with Rohan Baldua (The Master Himself) or the Project WoRB team for inquiries and collaborations.',
+  },
+  {
+    id: 'privacy',
+    outRelPath: path.join('privacy', 'index.html'),
+    path: '/privacy',
+    title: 'Privacy Policy — Project WoRB',
+    description:
+      'Full Privacy Policy disclosure for Project WoRB and the WoRB brand, covering direct email contact, GitHub Pages hosting, fonts, donations, and third-party links.',
   },
 ];
 
@@ -337,6 +345,7 @@ const pageImageMap = {
   ],
   donate: collectImagesFromFile('src/views/DonateView.tsx').map((loc) => ({ loc, title: 'Support Project WoRB' })),
   contact: [{ loc: '/assets/aistudio/unnamed_00f5a853.png', title: 'Contact Project WoRB' }],
+  privacy: [],
 };
 
 const pagePriorityMap = {
@@ -347,6 +356,7 @@ const pagePriorityMap = {
   roadmap: { changefreq: 'weekly', priority: '0.9' },
   donate: { changefreq: 'monthly', priority: '0.7' },
   contact: { changefreq: 'monthly', priority: '0.8' },
+  privacy: { changefreq: 'monthly', priority: '0.6' },
 };
 
 const generatedXmlFiles = [];

@@ -3,11 +3,13 @@ import { JoinCommunitySection } from '../components/JoinCommunitySection';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand } from '../components/SectionDivider';
+import { getRoutePath, handleSpaClick, RouteId } from '../data/worbData';
 
 interface ContactViewProps {
   messageDraft: string;
   onMessageDraftChange: (value: string) => void;
   focusMessageTrigger: number;
+  onNavigate?: (route: RouteId) => void;
 }
 
 type RecipientKey = 'project' | 'master';
@@ -42,6 +44,7 @@ export function ContactView({
   messageDraft,
   onMessageDraftChange,
   focusMessageTrigger,
+  onNavigate,
 }: ContactViewProps) {
   const [recipient, setRecipient] = useState<RecipientKey>('project');
   const [firstName, setFirstName] = useState('');
@@ -341,6 +344,20 @@ export function ContactView({
                   <strong className="text-[#06184c]">{activeRecipient.email}</strong>.
                 </p>
               </div>
+              <p className="text-[0.88rem] text-[#1e356d] m-0">
+                Your form details are not stored in a website database—only received if you choose
+                to send the email. Read the full{' '}
+                <a
+                  href={getRoutePath('privacy')}
+                  onClick={(e) => {
+                    if (onNavigate) handleSpaClick(e, 'privacy', onNavigate);
+                  }}
+                  className="text-[#002e8b] font-bold underline underline-offset-2"
+                >
+                  Privacy Policy
+                </a>
+                .
+              </p>
 
               {statusMessage && (
                 <div

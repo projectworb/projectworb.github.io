@@ -89,6 +89,15 @@ const HERO_HEADER_THEMES: Record<RouteId, HeroHeaderTheme> = {
       'bg-white/14 text-white border-white/50 backdrop-blur-sm shadow-none hover:bg-white/25 hover:border-white',
     mobileButton: 'border-white/50 text-white bg-white/14 backdrop-blur-sm hover:border-white',
   },
+  privacy: {
+    topFade: 'from-[#020922]/58 via-[#020922]/22 to-transparent',
+    foregroundShadow: 'drop-shadow-[0_2px_8px_rgba(2,9,34,0.75)]',
+    inactiveLink: 'text-[#dce6ff] border-transparent hover:text-white hover:border-[#a9c7ff]/85',
+    activeButton: 'bg-white/26 text-white border-white/85 backdrop-blur-sm shadow-none',
+    idleButton:
+      'bg-white/14 text-white border-white/50 backdrop-blur-sm shadow-none hover:bg-white/25 hover:border-white',
+    mobileButton: 'border-white/50 text-white bg-white/14 backdrop-blur-sm hover:border-white',
+  },
 };
 
 export function Header({ activeRoute, onNavigate }: HeaderProps) {
@@ -136,11 +145,11 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
         }`}
       />
 
-      <div className="relative z-[1] max-w-[1140px] mx-auto px-5 py-3 flex items-center justify-between gap-4">
+      <div className="relative z-[1] max-w-[1140px] mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3 lg:gap-4">
         <a
           href={getRoutePath('home')}
           onClick={(e) => handleSpaClick(e, 'home', handleNavClick)}
-          className={`inline-flex items-center gap-3 no-underline rounded-lg py-0.5 transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 ${
+          className={`inline-flex items-center gap-2.5 sm:gap-3 no-underline rounded-lg py-0.5 transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 ${
             isSolid ? '' : heroTheme.foregroundShadow
           }`}
           aria-label="Project WoRB Home"
@@ -149,12 +158,12 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
             className="w-9 h-12 block shrink-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
             label="WoRB"
           />
-          <span className="font-display text-2xl sm:text-[1.6rem] text-white tracking-wide whitespace-nowrap shrink-0">
+          <span className="font-display text-xl sm:text-2xl lg:text-[1.6rem] text-white tracking-wide whitespace-nowrap shrink-0">
             Project WoRB
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden md:flex items-center gap-3.5 lg:gap-6">
+        <nav aria-label="Main" className="hidden md:flex items-center gap-3 lg:gap-5">
           {NAV_ITEMS.map((item) => {
             const isCurrent = activeRoute === item.id;
             return (
@@ -163,7 +172,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
                 href={getRoutePath(item.id)}
                 aria-current={isCurrent ? 'page' : undefined}
                 onClick={(e) => handleSpaClick(e, item.id, handleNavClick)}
-                className={`font-display text-base lg:text-xl py-1 border-b-2 transition-colors duration-200 whitespace-nowrap shrink-0 no-underline ${
+                className={`font-display text-[1.02rem] lg:text-xl py-1 border-b-2 transition-colors duration-200 whitespace-nowrap shrink-0 no-underline ${
                   isSolid ? '' : heroTheme.foregroundShadow
                 } ${
                   isCurrent
@@ -179,12 +188,12 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <a
             href={getRoutePath('contact')}
             aria-current={activeRoute === 'contact' ? 'page' : undefined}
             onClick={(e) => handleSpaClick(e, 'contact', handleNavClick)}
-            className={`inline-block font-display text-lg px-4 py-1.5 rounded-[10px] border-2 transition-all duration-200 whitespace-nowrap shrink-0 no-underline ${
+            className={`inline-block font-display text-base lg:text-lg px-3.5 lg:px-4 py-1.5 rounded-[10px] border-2 transition-all duration-200 whitespace-nowrap shrink-0 no-underline ${
               isSolid
                 ? activeRoute === 'contact'
                   ? 'border-white bg-[#a9c7ff] text-[#06184c] translate-x-[1px] translate-y-[1px] shadow-[2px_2px_0_#020922]'
@@ -248,6 +257,20 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
                 </a>
               );
             })}
+            <div className="pt-2">
+              <a
+                href={getRoutePath('contact')}
+                aria-current={activeRoute === 'contact' ? 'page' : undefined}
+                onClick={(e) => handleSpaClick(e, 'contact', handleNavClick)}
+                className={`inline-block font-display text-lg px-4 py-1.5 rounded-[10px] border-2 no-underline ${
+                  activeRoute === 'contact'
+                    ? 'border-white bg-[#a9c7ff] text-[#06184c]'
+                    : 'border-white bg-white text-[#06184c]'
+                }`}
+              >
+                Contact
+              </a>
+            </div>
           </nav>
         </div>
       )}

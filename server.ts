@@ -239,7 +239,7 @@ async function startServer() {
       }
       next();
     });
-    for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact']) {
+    for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
       app.get([`/${routeName}`, `/${routeName}/`], (_req: Request, res: Response, next) => {
         const pageHtmlPath = path.resolve(__dirname, routeName, 'index.html');
         if (fs.existsSync(pageHtmlPath)) {

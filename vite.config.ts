@@ -30,7 +30,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
           }
-          for (const routeDir of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact']) {
+          for (const routeDir of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
             const srcRouteDir = path.resolve(__dirname, routeDir);
             const distRouteDir = path.resolve(distDir, routeDir);
             if (fs.existsSync(distDir) && fs.existsSync(srcRouteDir)) {
@@ -46,6 +46,7 @@ export default defineConfig(() => {
             'sitemap-roadmap.xml',
             'sitemap-donate.xml',
             'sitemap-contact.xml',
+            'sitemap-privacy.xml',
             'robots.txt',
           ]) {
             const srcRootFile = path.resolve(__dirname, rootFile);
