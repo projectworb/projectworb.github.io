@@ -21,7 +21,7 @@ const PAGES = [
     path: '/',
     title: 'Project WoRB — The Home of WoRB',
     description:
-      'Project WoRB: official website of the WoRB brand and home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
+      'Project WoRB is the organisation behind the WoRB brand and the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
   },
   {
     id: 'about',
@@ -330,7 +330,7 @@ const pageImageMap = {
     ...collectImagesFromFile('src/views/ProjectsView.tsx').map((loc) => ({ loc, title: 'Project WoRB Showcase' })),
   ],
   gallery: [
-    ...worbData.WORB_GALLERY_ITEMS.map((item) => ({ loc: item.src, title: item.alt })),
+    ...worbData.WORB_GALLERY_ITEMS.map((item) => ({ loc: item.src, title: item.title || item.alt })),
     ...collectImagesFromFile('src/views/GalleryView.tsx').map((loc) => ({ loc, title: 'WoRB Gallery Hero' })),
   ],
   roadmap: [

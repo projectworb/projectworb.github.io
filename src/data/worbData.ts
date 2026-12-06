@@ -18,7 +18,7 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
     path: '/',
     title: 'Project WoRB — The Home of WoRB',
     description:
-      'Project WoRB: official website of the WoRB brand and home of the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
+      'Project WoRB is the organisation behind the WoRB brand and the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
     canonicalUrl: `${SITE_ORIGIN}/`,
   },
   about: {
@@ -514,8 +514,61 @@ export const WORB_PROJECTS: WorbProject[] = [
   },
 ];
 
+export type WorbCharacterId =
+  | 'atary-niatzon'
+  | 'charley'
+  | 'rajesh'
+  | 'rosemary-sunshine'
+  | 'johannes'
+  | 'clover';
+
+interface WorbCharacterDefinition {
+  id: WorbCharacterId;
+  name: string;
+  patterns: RegExp[];
+}
+
+export const WORB_CHARACTERS: WorbCharacterDefinition[] = [
+  {
+    id: 'atary-niatzon',
+    name: 'Atary Niatzon',
+    patterns: [/\batary\b/i, /\batariana\b/i],
+  },
+  {
+    id: 'charley',
+    name: "Charley B'wincha",
+    patterns: [/charley\s+b['’]wincha/i, /\bcharley\b/i],
+  },
+  {
+    id: 'rajesh',
+    name: 'Rajesh',
+    patterns: [/\brajesh\b/i],
+  },
+  {
+    id: 'rosemary-sunshine',
+    name: 'Rosemary Sunshine',
+    patterns: [/rosemary\s+sunshine/i, /\brosemary\b/i],
+  },
+  {
+    id: 'johannes',
+    name: 'Johannes Eisenhower',
+    patterns: [/johannes\s+eisenhower/i, /\bjohannes\b/i],
+  },
+  {
+    id: 'clover',
+    name: 'Clover',
+    patterns: [/\bclover\b/i],
+  },
+];
+
 export interface GalleryItem {
   id: string;
+  title?: string;
+  characters?: string;
+  detectedCharacters?: WorbCharacterId[];
+  hasUnnamedCharacters?: boolean;
+  creator?: string;
+  date?: string;
   src: string;
   alt: string;
   width: number;
@@ -524,9 +577,43 @@ export interface GalleryItem {
   atarySpot?: AtarySpot;
 }
 
+export function getDetectedCharacters(item: GalleryItem): string[] {
+  const detectedIds = new Set<WorbCharacterId>(item.detectedCharacters ?? []);
+
+  // Automatically detect Atary Niatzon whenever an Atary hotspot is pinned in the artwork
+  if (item.atarySpot) {
+    detectedIds.add('atary-niatzon');
+  }
+
+  // Automatically detect characters referenced in artwork metadata or asset filename
+  const searchableText = [item.title, item.alt, item.src].filter(Boolean).join(' ');
+  for (const character of WORB_CHARACTERS) {
+    if (character.patterns.some((pattern) => pattern.test(searchableText))) {
+      detectedIds.add(character.id);
+    }
+  }
+
+  return WORB_CHARACTERS.filter((character) => detectedIds.has(character.id)).map(
+    (character) => character.name
+  );
+}
+
+export function getDetectedCharactersLabel(item: GalleryItem): string {
+  if (item.characters) {
+    return item.characters;
+  }
+  const detected = getDetectedCharacters(item);
+  if (detected.length > 0) {
+    return detected.join(', ');
+  }
+  return item.hasUnnamedCharacters ? 'Unnamed character(s)' : 'None';
+}
+
 export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gallery-worb-universe-collage',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/image_207fe95b.png',
     alt: 'WoRB Cartoon Universe multi-panel showcase collage centered around the WoRB globe emblem',
     width: 3840,
@@ -535,6 +622,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-worb-poster-table',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/unnamed_27cdde86.jpg',
     alt: 'WoRB wall poster above a four-leaf clover emblem and geometric prop on a tabletop',
     width: 2732,
@@ -543,6 +632,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-charley-rocket-extended',
+    detectedCharacters: ['charley', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/Charley_rides_the_bomb__extended__99aa384c.png',
     alt: 'Charley riding an airborne rocket across a bright blue sky',
     width: 2732,
@@ -550,6 +641,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-character-ensemble',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/Character_Ensemble_2bb3929e.png',
     alt: 'Wide multi-panel character ensemble across colorful diagonal bands',
     width: 8192,
@@ -558,14 +651,18 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-become-a-part-of-worb',
+    detectedCharacters: ['atary-niatzon', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/Become_a_part_of_WoRB_3be9ce75.png',
-    alt: 'Become a part of WoRB studio illustration with Atary at her desk and EO drone',
+    alt: 'Become a part of WoRB studio illustration with Atary at her desk and Clover',
     width: 4000,
     height: 2500,
     atarySpot: { x: 37, y: 58 },
   },
   {
     id: 'gallery-atary-dossier',
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/Full_name_Atariana_Niatzon_Common_Name_Atary_Niatzon__frequency_95___Date_of_Birth_29062008_Pronouns_SheHer_Nationality_Roahnland_Heritage_Swiss_AmericanAshkenazi_5d934d6c.png',
     alt: 'Atary Niatzon character profile sheet',
     width: 3000,
@@ -574,6 +671,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-four-heroes-triangles',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine'],
+    creator: 'Rohan Baldua',
+    date: '17 July 2026',
     src: '/assets/aistudio/Untitled_-_17_July_2026_20.48.29_30c17cb1.png',
     alt: 'Four WoRB characters framed inside colorful geometric triangles',
     width: 2560,
@@ -582,6 +682,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-bench-friends',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/download_7176ae7b.jpg',
     alt: 'Four WoRB characters sitting together on a park bench overlooking the city skyline',
     width: 1703,
@@ -590,6 +692,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-cafe-headphones',
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/EDVVE6573_47a6b89d.JPG',
     alt: 'Atary wearing headphones at a cafe table with coffee and a cupcake at night',
     width: 1457,
@@ -598,6 +702,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-narrative-fuel',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/NARRATIVE_FUEL_dce32d9c.jpg',
     alt: 'WoRB characters working in the studio beside a sketch easel and Narrative Fuel beaker',
     width: 2732,
@@ -606,6 +712,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-office-interior',
+    detectedCharacters: [],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/Office_Interior_331b05ec.jpg',
     alt: 'Synworld office interior artwork',
     width: 2732,
@@ -613,6 +721,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-purple-bucket-skyline',
+    detectedCharacters: [],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/0_78394302.jpg',
     alt: 'Giant purple bucket looming over a city skyline',
     width: 923,
@@ -620,13 +730,18 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-unnamed-99e49d98',
+    detectedCharacters: ['clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/unnamed_99e49d98.jpg',
-    alt: 'WoRB Universe illustration',
+    alt: 'Clover flying over a grassy field surrounded by four-leaf clovers and wildflowers',
     width: 3000,
     height: 2048,
   },
   {
     id: 'gallery-oct-1-2024',
+    detectedCharacters: [],
+    creator: 'Rohan Baldua',
+    date: '1 October 2024',
     src: '/assets/aistudio/Untitled_-_1_October_2024_21.28.27_98418ab0.png',
     alt: 'WoRB illustration from October 2024',
     width: 2732,
@@ -634,13 +749,20 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-jan-2-2024',
+    title: 'PUFFERFISH',
+    detectedCharacters: [],
+    creator: 'Rohan Baldua',
+    date: '2 January 2024',
     src: '/assets/aistudio/Untitled_-_2_January_2024_14.41_81b2d2bb.jpg',
-    alt: 'WoRB illustration from January 2024',
+    alt: 'PUFFERFISH — spiky yellow-and-white pufferfish illustration on a bright blue background',
     width: 2732,
     height: 2048,
   },
   {
     id: 'gallery-oct-3-2024',
+    detectedCharacters: [],
+    creator: 'Rohan Baldua',
+    date: '3 October 2024',
     src: '/assets/aistudio/Untitled_-_3_October_2024_19.53_895c1842.jpg',
     alt: 'WoRB square illustration from October 2024',
     width: 2100,
@@ -648,6 +770,10 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-aug-8-2025',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '8 August 2025',
     src: '/assets/aistudio/Untitled_-_8_August_2025_20.53_41eb6118.jpg',
     alt: 'WoRB illustration from August 2025',
     width: 2732,
@@ -655,6 +781,10 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-jan-21-2026',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '21 January 2026',
     src: '/assets/aistudio/Untitled_-_21_January_2026_22.59_f91bd09a.jpg',
     alt: 'WoRB illustration from January 2026',
     width: 2732,
@@ -662,22 +792,34 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-dec-8-2024',
+    title: 'Atary and Friends - Christmas Ensemble',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
+    date: '8 December 2024',
     src: '/assets/aistudio/Untitled_-_8_December_2024_14.31.48_copy_04f5de71.jpg',
-    alt: 'WoRB illustration from December 2024',
+    alt: 'Atary and Friends — Christmas Ensemble holiday illustration',
     width: 2732,
     height: 1750,
     atarySpot: { x: 21, y: 74 },
   },
   {
     id: 'gallery-jun-8-2026',
+    title: 'Johannes and Atary - Honeymoon',
+    detectedCharacters: ['atary-niatzon', 'johannes'],
+    creator: 'Rohan Baldua',
+    date: '8 June 2026',
     src: '/assets/aistudio/Untitled_-_8_June_2026_21.11.51_c601cb68.png',
-    alt: 'WoRB square artwork from June 2026',
+    alt: 'Johannes and Atary — Honeymoon illustration under a glowing full moon at night',
     width: 1254,
     height: 1254,
     atarySpot: { x: 42, y: 80 },
   },
   {
     id: 'gallery-nov-23-2024',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '23 November 2024',
     src: '/assets/aistudio/Untitled_-_23_November_2024_17.44_a11b9116.jpg',
     alt: 'WoRB illustration from November 2024',
     width: 2732,
@@ -685,6 +827,10 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-feb-22-2026',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '22 February 2026',
     src: '/assets/aistudio/Untitled_-_22_February_2026_21.57.40_copy_53631478.png',
     alt: 'WoRB illustration from February 2026',
     width: 2732,
@@ -692,6 +838,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-jan-19-2025',
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
+    date: '19 January 2025',
     src: '/assets/aistudio/Untitled_-_19_January_2025_00.29.14_copy_935f33f0.jpg',
     alt: 'WoRB illustration from January 2025',
     width: 2732,
@@ -700,6 +849,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-mar-31-2026-portrait',
+    detectedCharacters: ['charley', 'rosemary-sunshine'],
+    creator: 'Rohan Baldua',
+    date: '31 March 2026',
     src: '/assets/aistudio/Untitled_-_31_March_2026_20.50.31_0cef95dc.jpg',
     alt: 'WoRB portrait illustration from March 2026',
     width: 2048,
@@ -707,6 +859,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-dec-17-2024',
+    detectedCharacters: ['charley'],
+    creator: 'Rohan Baldua',
+    date: '17 December 2024',
     src: '/assets/aistudio/Untitled_-_17_December_2024_07.24_16544240.jpg',
     alt: 'WoRB square artwork from December 2024',
     width: 4200,
@@ -714,6 +869,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-sep-29-2026',
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
+    date: '29 September 2026',
     src: '/assets/aistudio/Untitled_-_29_September_2026_23.01.03_780f222b.png',
     alt: 'WoRB illustration from September 2026',
     width: 2732,
@@ -722,6 +880,10 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-mar-31-2026-landscape',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '31 March 2026',
     src: '/assets/aistudio/Untitled_-_31_March_2026_19.24.14_81179fbf.jpg',
     alt: 'WoRB illustration from March 2026',
     width: 2732,
@@ -729,30 +891,45 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-dec-2-2024',
+    title: "Atary's Summer Stare",
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
+    date: '2 December 2024',
     src: '/assets/aistudio/Untitled_-_2_December_2024_14.31.50_copy_9e56731b.jpg',
-    alt: 'WoRB poster illustration from December 2024',
+    alt: "Atary's Summer Stare portrait illustration",
     width: 2480,
     height: 3508,
     atarySpot: { x: 51, y: 70 },
   },
   {
     id: 'gallery-oct-11-2026',
+    title: 'Johannes and Atary - Remake',
+    detectedCharacters: ['atary-niatzon', 'johannes'],
+    creator: 'Rohan Baldua',
+    date: '11 October 2026',
     src: '/assets/aistudio/Untitled_-_11_October_2026_22.07_ce4e559c.jpg',
-    alt: 'WoRB illustration from October 2026',
+    alt: 'Johannes and Atary — Remake illustration of Johannes and Atary holding hands by a mountain lake at sunset',
     width: 3170,
     height: 1984,
     atarySpot: { x: 31, y: 63 },
   },
   {
     id: 'gallery-nov-2-2025',
+    title: 'Johannes and Atary - Original',
+    detectedCharacters: ['atary-niatzon', 'johannes'],
+    creator: 'Rohan Baldua',
+    date: '2 November 2025',
     src: '/assets/aistudio/Untitled_-_2_November_2025_21.33_14a2729b.jpg',
-    alt: 'WoRB illustration from November 2025',
+    alt: 'Johannes and Atary — Original illustration of Johannes and Atary holding hands while flying a pink kite over green hills',
     width: 4000,
     height: 2500,
     atarySpot: { x: 41, y: 67 },
   },
   {
     id: 'gallery-nov-1-2026',
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
+    date: '1 November 2026',
     src: '/assets/aistudio/Untitled_-_1_November_2026_23.03.53_bd46b7e7.png',
     alt: 'WoRB portrait artwork from November 2026',
     width: 2000,
@@ -761,6 +938,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-jul-3-2026',
+    detectedCharacters: ['atary-niatzon'],
+    creator: 'Rohan Baldua',
+    date: '3 July 2026',
     src: '/assets/aistudio/Untitled_-_3_July_2026_22.39.21_dc3fcc8f.png',
     alt: 'WoRB portrait artwork from July 2026',
     width: 2000,
@@ -769,6 +949,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-apr-25-2026',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
+    date: '25 April 2026',
     src: '/assets/aistudio/Untitled_-_25_April_2026_20.17.05_conflict__1__dd8184cf.jpg',
     alt: 'WoRB illustration from April 2026',
     width: 6000,
@@ -777,6 +960,10 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-oct-10-2025',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '10 October 2025',
     src: '/assets/aistudio/Untitled_-_10_October_2025_20.15.52__1__92b4935a.png',
     alt: 'WoRB illustration from October 2025',
     width: 2732,
@@ -784,6 +971,10 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-apr-11-2026',
+    detectedCharacters: [],
+    hasUnnamedCharacters: true,
+    creator: 'Rohan Baldua',
+    date: '11 April 2026',
     src: '/assets/aistudio/Untitled_-_11_April_2026_22.35.40_6a618a72.png',
     alt: 'WoRB illustration from April 2026',
     width: 3000,
@@ -791,6 +982,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-mar-1-2025',
+    detectedCharacters: ['atary-niatzon', 'charley'],
+    creator: 'Rohan Baldua',
+    date: '1 March 2025',
     src: '/assets/aistudio/Untitled_-_1_March_2025_18.15.37_ce36e12b.png',
     alt: 'WoRB illustration from March 2025',
     width: 3000,
@@ -799,14 +993,21 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-apr-5-2026',
+    title: 'WoRB Ensemble',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
+    date: '5 April 2026',
     src: '/assets/aistudio/Untitled_-_5_April_2026_23.56.41_19242d2a.png',
-    alt: 'WoRB portrait illustration from April 2026',
+    alt: 'WoRB Ensemble portrait illustration',
     width: 2480,
     height: 3508,
     atarySpot: { x: 51, y: 76 },
   },
   {
     id: 'gallery-jan-25-2026',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
+    date: '25 January 2026',
     src: '/assets/aistudio/Untitled_-_25_January_2026_22.37_dc296c26.jpg',
     alt: 'WoRB wide illustration from January 2026',
     width: 7000,
@@ -815,6 +1016,9 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-jul-4-2026',
+    detectedCharacters: [],
+    creator: 'Rohan Baldua',
+    date: '4 July 2026',
     src: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png',
     alt: 'WoRB high-resolution illustration from July 2026',
     width: 6140,
@@ -822,6 +1026,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-the-product-banner',
+    detectedCharacters: ['charley', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png',
     alt: 'The Product — Story and Illustrations by The Master Himself key visual',
     width: 2732,
@@ -829,6 +1035,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-the-product-poster',
+    detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine', 'johannes', 'clover'],
+    creator: 'Rohan Baldua',
     src: '/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png',
     alt: 'Official vertical cover poster for The Product webcomic',
     width: 1080,

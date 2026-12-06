@@ -141,7 +141,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                       height={1037}
                       fetchPriority="high"
                       referrerPolicy="no-referrer"
-                      alt="Atary Niatzon sprinting forward with the Synworld emblem as Prof. Rosemary Sunshine, Rajesh, Charley, EO drone, and the WoRB cast chase behind him"
+                      alt="Atary Niatzon sprinting forward with the Synworld emblem as Prof. Rosemary Sunshine, Rajesh, Charley, Clover, and the WoRB cast chase behind him"
                       className="block w-full h-auto"
                     />
                     <AtaryInfoDot x={24} y={58} />

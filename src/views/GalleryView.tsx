@@ -4,7 +4,15 @@ import { AtaryInfoDot } from '../components/AtaryProfile';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { DISCORD_INVITE_URL, GalleryItem, getRoutePath, handleSpaClick, RouteId, WORB_GALLERY_ITEMS } from '../data/worbData';
+import {
+  DISCORD_INVITE_URL,
+  GalleryItem,
+  getDetectedCharactersLabel,
+  getRoutePath,
+  handleSpaClick,
+  RouteId,
+  WORB_GALLERY_ITEMS,
+} from '../data/worbData';
 
 interface GalleryViewProps {
   onNavigate: (route: RouteId) => void;
@@ -203,7 +211,7 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
             key={inspectedItem.id}
             role="dialog"
             aria-modal="true"
-            aria-label={inspectedItem.alt}
+            aria-labelledby="gallery-lightbox-title"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -233,7 +241,7 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                     width={inspectedItem.width}
                     height={inspectedItem.height}
                     referrerPolicy="no-referrer"
-                    className="block max-h-[78svh] w-auto max-w-full h-auto"
+                    className="block max-h-[62svh] sm:max-h-[68svh] w-auto max-w-full h-auto"
                   />
                   {inspectedItem.atarySpot && (
                     <AtaryInfoDot x={inspectedItem.atarySpot.x} y={inspectedItem.atarySpot.y} />
@@ -249,7 +257,43 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                 </button>
               </div>
 
-              <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-white">
+              <div className="px-5 sm:px-6 py-4 bg-white">
+                <h2
+                  id="gallery-lightbox-title"
+                  className="font-display text-[1.35rem] sm:text-[1.6rem] leading-tight text-[#06184c] text-balance m-0"
+                >
+                  {inspectedItem.title ?? `Artwork #${inspectedIndex + 1}`}
+                </h2>
+
+                <dl className="m-0 mt-3 grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-sm">
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.03em] text-[#0a3ea8]">
+                      Character(s) Featured
+                    </dt>
+                    <dd className="m-0 mt-0.5 text-[#06184c] font-medium">
+                      {getDetectedCharactersLabel(inspectedItem)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.03em] text-[#0a3ea8]">
+                      Creator
+                    </dt>
+                    <dd className="m-0 mt-0.5 text-[#06184c] font-medium">
+                      {inspectedItem.creator ?? 'To be added'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.03em] text-[#0a3ea8]">
+                      Date Made
+                    </dt>
+                    <dd className="m-0 mt-0.5 text-[#06184c] font-medium tabular-nums">
+                      {inspectedItem.date ?? 'To be added'}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#f7f9ff] border-t border-[#dce6ff]">
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"

@@ -334,7 +334,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
             className="absolute z-[3] bottom-5 left-1/2 -translate-x-1/2 inline-flex flex-col items-center gap-1.5 bg-transparent border-0 p-2 text-[#dce6ff] hover:text-white transition-colors duration-150 cursor-pointer"
           >
             <span className="font-display text-sm sm:text-base tracking-[0.05em] whitespace-nowrap drop-shadow-[0_2px_8px_rgba(2,9,34,0.9)]">
-              Scroll to Enter WoRB-CU
+              Scroll to Enter WoRB
             </span>
             <svg
               className="w-5 h-5 drop-shadow-[0_2px_8px_rgba(2,9,34,0.9)]"
