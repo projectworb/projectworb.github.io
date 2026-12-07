@@ -108,9 +108,10 @@ export default function App() {
         const nextPath = getRoutePath(nextRoute);
         const normalizedCurrent =
           window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
-        if (normalizedCurrent !== nextPath || window.location.hash) {
+        if (normalizedCurrent !== nextPath || window.location.search || window.location.hash) {
           try {
             window.history.pushState(null, '', nextPath);
+            window.dispatchEvent(new PopStateEvent('popstate'));
           } catch {
             window.location.assign(nextPath);
           }

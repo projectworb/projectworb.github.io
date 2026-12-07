@@ -212,12 +212,30 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distDir);
 
   if (isProd) {
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.get('*', (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
-    app.use('/assets', express.static(path.resolve(__dirname, 'assets')));
+    app.use(
+      '/assets',
+      express.static(path.resolve(__dirname, 'assets'), {
+        setHeaders: (res, filePath) => {
+          if (filePath.includes(`${path.sep}site${path.sep}`)) {
+            res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+          }
+        },
+      })
+    );
     app.get(['/sitemap.xml', '/sitemap-:page.xml'], (req: Request, res: Response, next) => {
       const requestedName = path.basename(req.path);
       if (!/^sitemap(?:-[a-z]+)?\.xml$/.test(requestedName)) {
@@ -242,20 +260,38 @@ async function startServer() {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
 
     const serveDevHtml = async (req: Request, res: Response, htmlPath: string) => {
       try {
         const rawHtml = fs.readFileSync(htmlPath, 'utf8');
-        const devHtml = rawHtml
+        let devHtml = rawHtml
           .replace(/<link\s+rel="stylesheet"\s+href="\/assets\/site\/app\.css"\s*\/?>/i, '')
           .replace(
             /<script\s+defer\s+src="\/assets\/site\/app\.js"\s*><\/script>/i,
             '<script type="module" src="/src/main.tsx"></script>'
           );
+        const projectQuery =
+          typeof req.query.project === 'string' ? req.query.project.toLowerCase() : '';
+        if (projectQuery === 'the-product') {
+          devHtml = devHtml
+            .replace(/<title>[\s\S]*?<\/title>/i, '<title>The Product - Webcomic</title>')
+            .replace(
+              /(<meta\s+property="og:title"\s+content=")[^"]*(")/i,
+              '$1The Product - Webcomic$2'
+            );
+        }
         const transformed = await vite.transformIndexHtml(req.originalUrl, devHtml);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(transformed);
+        res
+          .status(200)
+          .set({
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+            Pragma: 'no-cache',
+            Expires: '0',
+          })
+          .end(transformed);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         res.status(500).end((err as Error).message);
@@ -272,7 +308,7 @@ async function startServer() {
     });
 
     for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
-      app.get([`/${routeName}`, `/${routeName}/`], (req: Request, res: Response, next) => {
+      app.get([`/${routeName}`, `/${routeName}/`, `/${routeName}/index.html`], (req: Request, res: Response, next) => {
         const pageHtmlPath = path.resolve(__dirname, routeName, 'index.html');
         if (fs.existsSync(pageHtmlPath)) {
           void serveDevHtml(req, res, pageHtmlPath);
@@ -283,6 +319,26 @@ async function startServer() {
     }
 
     app.use(vite.middlewares);
+
+    app.get('*', (req: Request, res: Response, next) => {
+      const reqPath = req.path || '/';
+      if (
+        reqPath.startsWith('/api/') ||
+        reqPath.startsWith('/@') ||
+        reqPath.startsWith('/src/') ||
+        reqPath.startsWith('/node_modules/') ||
+        path.extname(reqPath) !== ''
+      ) {
+        next();
+        return;
+      }
+      const rootHtmlPath = path.resolve(__dirname, 'index.html');
+      if (fs.existsSync(rootHtmlPath)) {
+        void serveDevHtml(req, res, rootHtmlPath);
+        return;
+      }
+      next();
+    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
