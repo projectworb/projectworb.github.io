@@ -11,6 +11,7 @@ import {
   handleSpaClick,
   PROJECT_CATEGORIES,
   ProjectCategory,
+  ROUTE_META,
   RouteId,
   WORB_GALLERY_ITEMS,
   WORB_PROJECTS,
@@ -23,9 +24,37 @@ interface ProjectsViewProps {
 
 const PREVIEW_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+function syncUrlProjectParam(projectId: string | null) {
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+  try {
+    const url = new URL(window.location.href);
+    if (projectId) {
+      url.searchParams.set('project', projectId);
+    } else {
+      url.searchParams.delete('project');
+    }
+    const nextHref = `${url.pathname}${url.search}${url.hash}`;
+    const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextHref !== currentHref) {
+      window.history.replaceState(null, '', nextHref);
+    }
+  } catch {
+    // Ignore restricted history environments
+  }
+}
+
+function readInitialProjectFromLocation(): WorbProject | null {
+  if (typeof window === 'undefined') return null;
+  const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
+  if (!projectParam) return null;
+  return WORB_PROJECTS.find((project) => project.id === projectParam) ?? null;
+}
+
 export function ProjectsView({ onNavigate }: ProjectsViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
-  const [inspectedProject, setInspectedProject] = useState<WorbProject | null>(null);
+  const [inspectedProject, setInspectedProject] = useState<WorbProject | null>(() =>
+    readInitialProjectFromLocation()
+  );
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement | null>(null);
 
@@ -42,15 +71,44 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
       ? WORB_PROJECTS
       : WORB_PROJECTS.filter((project) => project.category === selectedCategory);
 
+  function openProjectModal(project: WorbProject) {
+    setInspectedProject(project);
+    syncUrlProjectParam(project.id);
+  }
+
+  function closeProjectModal() {
+    setInspectedProject(null);
+    syncUrlProjectParam(null);
+  }
+
+  useEffect(() => {
+    function handlePopState() {
+      setInspectedProject(readInitialProjectFromLocation());
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   useEffect(() => {
     if (!inspectedProject) return;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
-        setInspectedProject(null);
+        closeProjectModal();
       }
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [inspectedProject]);
+
+  useEffect(() => {
+    if (inspectedProject) {
+      document.title =
+        inspectedProject.id === 'the-product'
+          ? 'The Product - Webcomic'
+          : `${inspectedProject.title} — Project WoRB`;
+    } else {
+      document.title = ROUTE_META.projects.title;
+    }
   }, [inspectedProject]);
 
   function scrollToCreations() {
@@ -115,7 +173,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <button
                     type="button"
-                    onClick={() => setInspectedProject(WORB_PROJECTS[0])}
+                    onClick={() => openProjectModal(WORB_PROJECTS[0])}
                     className="font-display text-[1.2rem] bg-[#0a3ea8] text-[#eef3ff] border-2 border-[#3868d6] rounded-[10px] shadow-[4px_4px_0_#020922] px-6 py-3 cursor-pointer whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#154ec4] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#020922]"
                   >
                     Preview The Product
@@ -224,7 +282,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   <div>
                     <button
                       type="button"
-                      onClick={() => setInspectedProject(project)}
+                      onClick={() => openProjectModal(project)}
                       className="group relative block w-full overflow-hidden border-b-2 border-[#002e8b] cursor-pointer text-left p-0 bg-transparent"
                       aria-label={`Preview story and artwork for ${project.title}`}
                     >
@@ -260,7 +318,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-center justify-between gap-3">
                     <button
                       type="button"
-                      onClick={() => setInspectedProject(project)}
+                      onClick={() => openProjectModal(project)}
                       className="font-display text-base bg-[#eef3ff] text-[#002e8b] border-2 border-[#3868d6] rounded-[9px] px-4 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#002e8b] hover:text-white hover:border-[#06184c]"
                     >
                       Preview Story &amp; Art
@@ -365,7 +423,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
               <div>
                 <button
                   type="button"
-                  onClick={() => setInspectedProject(WORB_PROJECTS[0])}
+                  onClick={() => openProjectModal(WORB_PROJECTS[0])}
                   className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 bg-transparent border-0 p-0 cursor-pointer hover:text-[#06184c] whitespace-nowrap"
                 >
                   Open The Product preview
@@ -480,7 +538,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: PREVIEW_EASE }}
             className="fixed inset-0 z-50 bg-[#020922]/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-y-auto [perspective:1400px]"
-            onClick={() => setInspectedProject(null)}
+            onClick={closeProjectModal}
           >
             <motion.div
               {...getModalCardMotion(prefersReducedMotion)}
@@ -498,7 +556,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
               />
               <button
                 type="button"
-                onClick={() => setInspectedProject(null)}
+                onClick={closeProjectModal}
                 aria-label="Close creation preview"
                 className="absolute top-3 right-3 z-10 font-display text-sm sm:text-base bg-white text-[#06184c] border-2 border-[#06184c] rounded-[8px] px-3.5 py-1.5 cursor-pointer whitespace-nowrap shadow-[2px_2px_0_#06184c] hover:bg-[#dce6ff] transition-colors"
               >
@@ -573,7 +631,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                     }
                     e.preventDefault();
                     const targetRoute = inspectedProject.actionRoute;
-                    setInspectedProject(null);
+                    closeProjectModal();
                     onNavigate(targetRoute);
                   }}
                   className="inline-block font-display text-[1.1rem] bg-[#002e8b] text-white border-2 border-[#06184c] rounded-[10px] shadow-[3px_3px_0_#06184c] px-5 py-2 no-underline whitespace-nowrap shrink-0 hover:bg-[#0a3ea8] transition-colors"
@@ -582,7 +640,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setInspectedProject(null)}
+                  onClick={closeProjectModal}
                   className="font-display text-base bg-[#eef3ff] text-[#06184c] border-2 border-[#3868d6] rounded-[10px] px-4 py-2 cursor-pointer whitespace-nowrap shrink-0 hover:bg-white transition-colors"
                 >
                   Back to Gallery

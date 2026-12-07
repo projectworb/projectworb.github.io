@@ -1,10 +1,10 @@
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { MouseEvent, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { MouseEvent, useRef, useState } from 'react';
+import { useWorbPortals } from '../components/AtaryProfile';
 import { InvestSlideshow } from '../components/InvestSlideshow';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { getRoutePath, handleSpaClick, RouteId, WORB_LORE_ABRIDGED_URL } from '../data/worbData';
-import { getModalCardMotion } from '../components/CardMotion';
+import { getRoutePath, handleSpaClick, RouteId } from '../data/worbData';
 
 interface AboutViewProps {
   onNavigate: (route: RouteId) => void;
@@ -21,7 +21,7 @@ const MAGIC_STARS = [
 export function AboutView({ onNavigate }: AboutViewProps) {
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement | null>(null);
-  const [isLoreCardOpen, setIsLoreCardOpen] = useState(false);
+  const { isLoreCardOpen, openLoreCard } = useWorbPortals();
   const [pointerGlow, setPointerGlow] = useState<{ x: number; y: number; active: boolean }>({
     x: 180,
     y: 44,
@@ -34,17 +34,6 @@ export function AboutView({ onNavigate }: AboutViewProps) {
   });
   const heroBgY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const heroContentY = useTransform(scrollYProgress, [0, 1], [0, 36]);
-
-  useEffect(() => {
-    if (!isLoreCardOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsLoreCardOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isLoreCardOpen]);
 
   function handleMagicMouseMove(e: MouseEvent<HTMLButtonElement>) {
     if (prefersReducedMotion) return;
@@ -158,7 +147,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
                 aria-expanded={isLoreCardOpen}
                 aria-haspopup="dialog"
                 aria-label="Open WoRB Lore preview card for direct access to WoRB Abridged"
-                onClick={() => setIsLoreCardOpen(true)}
+                onClick={openLoreCard}
                 onMouseMove={handleMagicMouseMove}
                 onMouseLeave={() => setPointerGlow((prev) => ({ ...prev, active: false }))}
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -3 }}
@@ -265,28 +254,26 @@ export function AboutView({ onNavigate }: AboutViewProps) {
           <div>
             <Reveal direction="up" distance={20}>
               <h2 className="text-[clamp(2rem,4.8vw,3.15rem)] text-[#06184c] mt-0 mb-4">
-                What is WoRB
+                What is WoRB?
               </h2>
             </Reveal>
             <div className="space-y-4">
               <Reveal direction="left" distance={24} delay={0.06}>
                 <p className="m-0">
-                  <strong className="text-[#06184c]">Project WoRB</strong> is the organisation
-                  behind the <strong className="text-[#06184c]">WoRB</strong> brand—dedicated to
-                  building and consolidating the{' '}
+                  <strong className="text-[#06184c]">WoRB</strong> (formally the{' '}
                   <strong className="text-[#06184c]">
                     World of Rohan Baldua Cartoon Universe
-                  </strong>{' '}
-                  (formally called <strong className="text-[#06184c]">WoRB-CU</strong>), a new and
-                  emerging fictional universe told through webcomics, stories, toons, and
-                  experimental media projects.
+                  </strong>
+                  , or <strong className="text-[#06184c]">WoRB-CU</strong>) is an emerging
+                  fictional universe primarily told through webcomics, with plans to expand into
+                  other forms of media over time.
                 </p>
               </Reveal>
               <Reveal direction="right" distance={24} delay={0.12}>
                 <p className="m-0">
-                  As of now, WoRB stands as a long-term creative brand and passion project, rather
-                  than a completed canon upfront. Ideas across WoRB-CU are always in the making and
-                  are continuously refined!
+                  Rather than being a fully established canon from the outset, WoRB is a long-term
+                  creative venture and evolving brand. Its stories, characters, settings, and ideas
+                  are continuously developed, refined, and expanded as the project grows.
                 </p>
               </Reveal>
             </div>
@@ -301,23 +288,22 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             <div className="space-y-4">
               <Reveal direction="left" distance={24} delay={0.08}>
                 <p className="m-0">
-                  Our ongoing megafranchise is crafted to build an interconnected framework that
-                  offers limitless storytelling possibilities, with franchises delving across a wide
-                  variety of genres and themes.
+                  As outlined in our roadmap, Project WoRB progresses through a series of phases. As
+                  these phases evolve, so too do our objectives.
                 </p>
               </Reveal>
               <Reveal direction="right" distance={24} delay={0.14}>
                 <p className="m-0">
-                  Through the eventual democratization of WoRB, we aim to cultivate a diverse and
-                  engaged fanbase that connects with its themes—valuing its humor, absurdity, and
-                  deep storytelling.
+                  Our immediate priority is to establish WoRB, expand its creative foundations, and
+                  build a community around its humour, absurdity, storytelling, and themes.
                 </p>
               </Reveal>
               <Reveal direction="left" distance={24} delay={0.18}>
                 <p className="m-0">
-                  Beginning with digitally produced comics, WoRB will expand across multiple
-                  platforms into a phenomenon featuring WoRB-inspired adaptations across TV series,
-                  films, animation, fanfics, and gaming franchises.
+                  In later phases, our ambition is to see WoRB grow across a wide range of platforms
+                  and media. Through original productions, adaptations, and fan-created works, we
+                  envision WoRB developing into a recognised multimedia franchise spanning
+                  animation, television, film, video games, literature, and other creative works.
                 </p>
               </Reveal>
             </div>
@@ -356,117 +342,6 @@ export function AboutView({ onNavigate }: AboutViewProps) {
       </PageBand>
 
       <InvestSlideshow onNavigate={onNavigate} />
-
-      {/* WoRB Lore Portal Card */}
-      <AnimatePresence>
-        {isLoreCardOpen && (
-          <motion.div
-            key="worb-lore-card-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="lore-card-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-            onClick={() => setIsLoreCardOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#060318]/85 backdrop-blur-md p-4 sm:p-6 [perspective:1400px]"
-          >
-            <motion.div
-              {...getModalCardMotion(prefersReducedMotion)}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[680px] rounded-[24px] p-[3px] overflow-hidden shadow-[0_26px_80px_rgba(6,3,24,0.88),0_0_40px_rgba(168,85,247,0.42)] will-change-transform [transform-style:preserve-3d]"
-            >
-              {/* Subtle Prismatic Edge */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-[120%] worb-magic-spin bg-[conic-gradient(from_0deg,#38bdf8,#6366f1,#c084fc,#fde68a,#818cf8,#38bdf8)]"
-              />
-
-              <div className="relative z-10 rounded-[21px] overflow-hidden bg-[linear-gradient(145deg,#0d1b6b_0%,#241272_52%,#46116e_100%)] text-white p-6 sm:p-8">
-                {/* Ensemble Cast Atmospheric Backdrop */}
-                <img
-                  src="/assets/aistudio/Untitled_-_5_April_2026_23.56.41_19242d2a.png"
-                  alt=""
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none absolute right-0 bottom-0 h-full w-[52%] object-cover object-[50%_20%] opacity-22 mix-blend-screen [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.8)_65%,black_100%)]"
-                />
-
-                <div className="relative z-10">
-                  <div className="flex items-start justify-between gap-4 pb-5 border-b border-white/15">
-                    <div className="flex items-center gap-4">
-                      <img
-                        src="/assets/aistudio/Indigo_pass_ca514c3d.png"
-                        alt="WoRB Lore Archive emblem"
-                        width={2048}
-                        height={2048}
-                        referrerPolicy="no-referrer"
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] object-cover border-2 border-[#c4b5fd]/85 shadow-[0_8px_22px_rgba(8,4,34,0.65)] shrink-0"
-                      />
-                      <div>
-                        <p className="font-display text-xs sm:text-sm uppercase tracking-[0.14em] text-[#fde68a] m-0 mb-1">
-                          Direct Lore Portal · WoRB Universe
-                        </p>
-                        <h2
-                          id="lore-card-title"
-                          className="text-[clamp(1.6rem,3.4vw,2.35rem)] leading-[1.06] text-white text-balance m-0"
-                        >
-                          WoRB Abridged — Universe Lore
-                        </h2>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsLoreCardOpen(false)}
-                      aria-label="Close lore preview card"
-                      className="font-display text-sm sm:text-base bg-white/12 hover:bg-white/22 text-white border border-white/30 rounded-[10px] px-3.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                    >
-                      Close
-                    </button>
-                  </div>
-
-                  <div className="mt-5 space-y-4 text-[1rem] sm:text-[1.06rem] leading-[1.68] text-[#eef2ff]">
-                    <p className="m-0">
-                      Before the full <strong className="text-white">WoRcyGloBedia Database</strong>{' '}
-                      beta launches right here on Project WoRB, you can dive straight into{' '}
-                      <strong className="text-[#fde68a]">WoRB Abridged</strong>—an accessible entry
-                      archive covering the core timeline, institutions, nations, and key figures of
-                      the World of Rohan Baldua Cartoon Universe (WoRB-CU).
-                    </p>
-                    <p className="m-0">
-                      Inside, you will find essential canon notes, cast backgrounds, and lore
-                      connections spanning <em className="italic text-white">The Product</em> and
-                      the wider WoRB universe, giving newcomers and longtime readers a clear guide to
-                      how every story fits together.
-                    </p>
-                  </div>
-
-                  <div className="mt-7 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                    <a
-                      href={WORB_LORE_ABRIDGED_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-display text-[1.15rem] sm:text-[1.25rem] bg-[#fde68a] text-[#170b47] border-2 border-[#fde68a] rounded-[12px] shadow-[4px_4px_0_#0b0529] px-6 py-3 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-white hover:border-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0b0529]"
-                    >
-                      Open WoRB Abridged Lore &rarr;
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsLoreCardOpen(false)}
-                      className="font-display text-sm sm:text-base text-[#e0e7ff] hover:text-white bg-transparent border-0 px-2 py-1.5 cursor-pointer underline underline-offset-4 whitespace-nowrap"
-                    >
-                      Back to About Page
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

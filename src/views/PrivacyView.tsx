@@ -2,9 +2,11 @@ import { Panel, PlainList } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
 import {
+  DEVIANTART_URL,
   DISCORD_INVITE_URL,
   getRoutePath,
   handleSpaClick,
+  INSTAGRAM_URL,
   PATREON_URL,
   RouteId,
 } from '../data/worbData';
@@ -32,7 +34,7 @@ const QUICK_FACTS = [
   {
     label: 'Third-Party Links',
     value: 'External Terms Apply',
-    detail: 'Patreon, Discord, Google Fonts, and GitHub Pages operate under their own respective privacy policies.',
+    detail: 'Patreon, Discord, Instagram, DeviantArt, Google Fonts, and GitHub Pages operate under their own respective privacy policies.',
   },
 ];
 
@@ -250,8 +252,17 @@ export function PrivacyView({ onNavigate }: PrivacyViewProps) {
                   className="text-[#002e8b] font-bold underline underline-offset-2"
                 >
                   WoRB Discord Community
-                </a>{' '}
-                and{' '}
+                </a>
+                ,{' '}
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002e8b] font-bold underline underline-offset-2"
+                >
+                  Instagram
+                </a>
+                ,{' '}
                 <a
                   href={PATREON_URL}
                   target="_blank"
@@ -259,6 +270,15 @@ export function PrivacyView({ onNavigate }: PrivacyViewProps) {
                   className="text-[#002e8b] font-bold underline underline-offset-2"
                 >
                   Patreon
+                </a>
+                , and{' '}
+                <a
+                  href={DEVIANTART_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002e8b] font-bold underline underline-offset-2"
+                >
+                  DeviantArt
                 </a>
                 , as well as any external reference links included in our pages or dossiers.
               </p>

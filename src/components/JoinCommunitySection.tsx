@@ -1,7 +1,12 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Reveal } from './Reveal';
-import { DISCORD_INVITE_URL, PATREON_URL } from '../data/worbData';
+import {
+  DEVIANTART_URL,
+  DISCORD_INVITE_URL,
+  INSTAGRAM_URL,
+  PATREON_URL,
+} from '../data/worbData';
 
 interface JoinCommunitySectionProps {
   placement?: 'top' | 'bottom';
@@ -85,6 +90,49 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
                 className="inline-flex items-center font-display text-[1.15rem] bg-[#011839]/70 text-white border-[3px] border-white/85 rounded-[12px] px-6 py-3 no-underline whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-white/15 hover:border-white"
               >
                 Support on Patreon &rarr;
+              </a>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center md:justify-end gap-x-5 gap-y-2 text-sm sm:text-[0.95rem]">
+              <span className="text-[#a9c7ff]/90 font-display tracking-[0.04em]">
+                Follow WoRB:
+              </span>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-4 h-4 shrink-0"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                Instagram (@project.worb)
+              </a>
+              <a
+                href={DEVIANTART_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-4 h-4 shrink-0"
+                >
+                  <path d="M19.207 4.794l.23-.43V0H15.07l-.436.44-2.058 3.925-.646.436H4.58v5.993h4.04l.36.436-4.175 7.98-.24.43V24H8.93l.436-.44 2.07-3.925.644-.436h7.35v-5.993h-4.05l-.36-.438 4.187-7.974z" />
+                </svg>
+                DeviantArt Gallery
               </a>
             </div>
           </Reveal>

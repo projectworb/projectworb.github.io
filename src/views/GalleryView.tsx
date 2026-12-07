@@ -5,6 +5,7 @@ import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
 import {
+  DEVIANTART_URL,
   DISCORD_INVITE_URL,
   GalleryItem,
   getDetectedCharactersLabel,
@@ -190,6 +191,14 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                   className="inline-block font-display text-[1.15rem] bg-[#002e8b] text-white border-[3px] border-[#06184c] rounded-[10px] shadow-[4px_4px_0_#06184c] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#0a3ea8] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#06184c]"
                 >
                   Join the Discord Hub
+                </a>
+                <a
+                  href={DEVIANTART_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-display text-[1.15rem] bg-[#eef3ff] text-[#06184c] border-[3px] border-[#002e8b] rounded-[10px] shadow-[4px_4px_0_#06184c] px-5 py-2.5 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#06184c]"
+                >
+                  DeviantArt Gallery &rarr;
                 </a>
                 <a
                   href={getRoutePath('contact')}

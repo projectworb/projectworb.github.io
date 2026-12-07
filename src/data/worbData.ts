@@ -96,7 +96,9 @@ export function handleSpaClick(
 }
 
 export const PATREON_URL = 'https://www.patreon.com/cw/projectworb';
-export const DISCORD_INVITE_URL = 'https://discord.gg/H6sXzBCQst';
+export const DISCORD_INVITE_URL = 'https://discord.com/invite/J5gNesaHVZ';
+export const INSTAGRAM_URL = 'https://www.instagram.com/project.worb';
+export const DEVIANTART_URL = 'https://www.deviantart.com/projectworb/gallery';
 
 export const WORB_LORE_ABRIDGED_URL =
   'https://www.patreon.com/projectworb/posts/worb-abridged-176337040?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link';
@@ -522,44 +524,196 @@ export type WorbCharacterId =
   | 'johannes'
   | 'clover';
 
-interface WorbCharacterDefinition {
+export interface WorbCharacterField {
+  label: string;
+  value: string;
+}
+
+export interface WorbCharacterDefinition {
   id: WorbCharacterId;
+  fileCode: string;
   name: string;
+  fullName: string;
+  shortName: string;
+  roleBadge: string;
+  tagline: string;
+  bio: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageFit?: 'contain' | 'cover';
+  imagePositionClass?: string;
+  fields: WorbCharacterField[];
+  primaryRoute?: RouteId;
+  primaryRouteLabel?: string;
   patterns: RegExp[];
 }
 
 export const WORB_CHARACTERS: WorbCharacterDefinition[] = [
   {
     id: 'atary-niatzon',
+    fileCode: 'File 01',
     name: 'Atary Niatzon',
+    fullName: 'Atariana (Atary) Niatzon',
+    shortName: 'Atary',
+    roleBadge: 'Protagonist · Synworld CEO (Former)',
+    tagline: '14-year-old Synworld CEO at the centre of The Product',
+    bio: 'The central protagonist of The Product and a flagship figure across the WoRB Cartoon Universe. A resident of Rotopia, Roahnland and former 14-year-old CEO of Synworld Incorporations, Atary stands at the storm center of an international scandal sparked by a hijacked experimental AI chatbot.',
+    image:
+      '/assets/aistudio/Full_name_Atariana_Niatzon_Common_Name_Atary_Niatzon__frequency_95___Date_of_Birth_29062008_Pronouns_SheHer_Nationality_Roahnland_Heritage_Swiss_AmericanAshkenazi_5d934d6c.png',
+    imageAlt: 'Official WoRB Character Profile sheet for Atariana (Atary) Niatzon',
+    imageWidth: 3000,
+    imageHeight: 1600,
+    imageFit: 'contain',
+    fields: [
+      { label: 'Full Name', value: 'Atariana Niatzon' },
+      { label: 'Common Name', value: 'Atary Niatzon (frequency: 95%)' },
+      { label: 'Date of Birth', value: '29/06/2008' },
+      { label: 'Pronouns', value: 'She/Her' },
+      { label: 'Nationality', value: 'Roahnland' },
+      { label: 'Heritage', value: 'Swiss American / Ashkenazi' },
+      { label: 'Languages', value: 'English, Dreamish, French, German' },
+      { label: 'Occupation(s)', value: 'Synworld Incorporations CEO (former)' },
+      { label: 'Places of Residence', value: 'Rotopia, Roahnland' },
+    ],
+    primaryRoute: 'projects',
+    primaryRouteLabel: 'Explore The Product Webcomic →',
     patterns: [/\batary\b/i, /\batariana\b/i],
   },
   {
     id: 'charley',
+    fileCode: 'File 02',
     name: "Charley B'wincha",
+    fullName: "Charley B'wincha",
+    shortName: 'Charley',
+    roleBadge: 'Core Cast · WoRB-CU',
+    tagline: 'Signature WoRB character featured across The Product and ensemble art',
+    bio: "A prominent cast member across the World of Rohan Baldua Cartoon Universe and The Product. Instantly recognizable by her red hair, orange headband, and high-energy escapades alongside Atary Niatzon and Clover, Charley features in key illustrations from solo portraits to rocket-riding set pieces.",
+    image: '/assets/aistudio/Untitled_-_17_December_2024_07.24_16544240.jpg',
+    imageAlt: "Character illustration of Charley B'wincha",
+    imageWidth: 4200,
+    imageHeight: 4200,
+    imageFit: 'contain',
+    fields: [
+      { label: 'Name', value: "Charley B'wincha" },
+      { label: 'Universe', value: 'WoRB Cartoon Universe (WoRB-CU)' },
+      { label: 'Featured In', value: 'The Product & WoRB Gallery' },
+      { label: 'Created By', value: 'Rohan Baldua' },
+      { label: 'Dossier Status', value: 'WoRB Abridged · Full entry coming to WoRcyGloBedia' },
+    ],
+    primaryRoute: 'projects',
+    primaryRouteLabel: 'Explore The Product Webcomic →',
     patterns: [/charley\s+b['’]wincha/i, /\bcharley\b/i],
   },
   {
     id: 'rajesh',
+    fileCode: 'File 03',
     name: 'Rajesh',
+    fullName: 'Rajesh',
+    shortName: 'Rajesh',
+    roleBadge: 'Synworld Colleague · The Product',
+    tagline: 'Co-creator behind Synworld’s experimental AI chatbot in The Product',
+    bio: 'A colleague of Atary Niatzon and Prof. Rosemary Sunshine at Synworld Incorporation in Roahnland. Alongside them in The Product, Rajesh helps launch an experimental AI chatbot to rival mainstream platforms—only to be swept into a worldwide scandal and international manhunt when the system is hacked.',
+    image: '/assets/aistudio/Untitled_-_17_July_2026_20.48.29_30c17cb1.png',
+    imageAlt: 'Four WoRB characters inside geometric triangles featuring Rajesh alongside Atary, Charley, and Rosemary Sunshine',
+    imageWidth: 2560,
+    imageHeight: 1440,
+    imageFit: 'contain',
+    fields: [
+      { label: 'Name', value: 'Rajesh' },
+      { label: 'Affiliation', value: 'Synworld Incorporation (Roahnland)' },
+      { label: 'Featured In', value: 'The Product & WoRB Ensemble' },
+      { label: 'Created By', value: 'Rohan Baldua' },
+      { label: 'Dossier Status', value: 'WoRB Abridged · Full entry coming to WoRcyGloBedia' },
+    ],
+    primaryRoute: 'projects',
+    primaryRouteLabel: 'Explore The Product Webcomic →',
     patterns: [/\brajesh\b/i],
   },
   {
     id: 'rosemary-sunshine',
+    fileCode: 'File 04',
     name: 'Rosemary Sunshine',
+    fullName: 'Prof. Rosemary Sunshine',
+    shortName: 'Rosemary',
+    roleBadge: 'Synworld Colleague · The Product',
+    tagline: 'Synworld colleague and recurring cast figure in Roahnland',
+    bio: 'A colleague of Atary Niatzon and Rajesh at Synworld Incorporation in Roahnland, also known as Prof. Rosemary Sunshine. Together they launch the experimental AI chatbot in The Product, triggering a global crisis and high-stakes international chase when the system is compromised.',
+    image: '/assets/aistudio/Untitled_-_31_March_2026_20.50.31_0cef95dc.jpg',
+    imageAlt: "Portrait illustration featuring Rosemary Sunshine and Charley B'wincha in a city street",
+    imageWidth: 2048,
+    imageHeight: 2732,
+    imageFit: 'contain',
+    fields: [
+      { label: 'Name', value: 'Rosemary Sunshine' },
+      { label: 'Title / Role', value: 'Prof. Rosemary Sunshine · Synworld Colleague' },
+      { label: 'Affiliation', value: 'Synworld Incorporation (Roahnland)' },
+      { label: 'Featured In', value: 'The Product & WoRB Ensemble' },
+      { label: 'Created By', value: 'Rohan Baldua' },
+    ],
+    primaryRoute: 'projects',
+    primaryRouteLabel: 'Explore The Product Webcomic →',
     patterns: [/rosemary\s+sunshine/i, /\brosemary\b/i],
   },
   {
     id: 'johannes',
+    fileCode: 'File 05',
     name: 'Johannes Eisenhower',
+    fullName: 'Johannes Eisenhower',
+    shortName: 'Johannes',
+    roleBadge: 'Core Cast · WoRB-CU',
+    tagline: 'Recurring WoRB figure featured alongside Atary across signature illustrations',
+    bio: 'A recurring character across the World of Rohan Baldua Cartoon Universe, prominently featured alongside Atary Niatzon in fan-favourite illustrations including Johannes and Atary (Original & Remake), Honeymoon, Christmas Ensemble, Narrative Fuel, and the WoRB Ensemble.',
+    image: '/assets/aistudio/Untitled_-_11_October_2026_22.07_ce4e559c.jpg',
+    imageAlt: 'Johannes and Atary — Remake illustration by a mountain lake at sunset',
+    imageWidth: 3170,
+    imageHeight: 1984,
+    imageFit: 'contain',
+    fields: [
+      { label: 'Name', value: 'Johannes Eisenhower' },
+      { label: 'Universe', value: 'WoRB Cartoon Universe (WoRB-CU)' },
+      { label: 'Key Artworks', value: 'Johannes and Atary (Original, Remake, Honeymoon)' },
+      { label: 'Created By', value: 'Rohan Baldua' },
+      { label: 'Dossier Status', value: 'WoRB Abridged · Full entry coming to WoRcyGloBedia' },
+    ],
+    primaryRoute: 'gallery',
+    primaryRouteLabel: 'Browse Johannes in Gallery →',
     patterns: [/johannes\s+eisenhower/i, /\bjohannes\b/i],
   },
   {
     id: 'clover',
+    fileCode: 'File 06',
     name: 'Clover',
+    fullName: 'Clover',
+    shortName: 'Clover',
+    roleBadge: 'Robot Companion · Core Cast',
+    tagline: 'Green-winged flying robot sporting the signature four-leaf clover emblem',
+    bio: 'The signature flying robot character of the World of Rohan Baldua Cartoon Universe, marked by a green four-leaf clover emblem and glowing green visor eyes. Clover appears across studio scenes, wild adventures with Charley, and core WoRB ensemble illustrations.',
+    image: '/assets/aistudio/unnamed_99e49d98.jpg',
+    imageAlt: 'Clover flying over a grassy field surrounded by four-leaf clovers and wildflowers',
+    imageWidth: 3000,
+    imageHeight: 2048,
+    imageFit: 'contain',
+    fields: [
+      { label: 'Name', value: 'Clover' },
+      { label: 'Classification', value: 'Flying Robot Character · Four-Leaf Clover Emblem' },
+      { label: 'Universe', value: 'WoRB Cartoon Universe (WoRB-CU)' },
+      { label: 'Featured In', value: 'The Product, Studio Scenes & Ensemble Art' },
+      { label: 'Created By', value: 'Rohan Baldua' },
+    ],
+    primaryRoute: 'gallery',
+    primaryRouteLabel: 'Browse Clover in Gallery →',
     patterns: [/\bclover\b/i],
   },
 ];
+
+export const VALID_CHARACTER_IDS: WorbCharacterId[] = WORB_CHARACTERS.map((c) => c.id);
+
+export function getCharacterById(id: string | null | undefined): WorbCharacterDefinition | undefined {
+  if (!id) return undefined;
+  return WORB_CHARACTERS.find((character) => character.id === id);
+}
 
 export interface GalleryItem {
   id: string;
@@ -577,7 +731,7 @@ export interface GalleryItem {
   atarySpot?: AtarySpot;
 }
 
-export function getDetectedCharacters(item: GalleryItem): string[] {
+export function getDetectedCharacterDefinitions(item: GalleryItem): WorbCharacterDefinition[] {
   const detectedIds = new Set<WorbCharacterId>(item.detectedCharacters ?? []);
 
   // Automatically detect Atary Niatzon whenever an Atary hotspot is pinned in the artwork
@@ -593,9 +747,11 @@ export function getDetectedCharacters(item: GalleryItem): string[] {
     }
   }
 
-  return WORB_CHARACTERS.filter((character) => detectedIds.has(character.id)).map(
-    (character) => character.name
-  );
+  return WORB_CHARACTERS.filter((character) => detectedIds.has(character.id));
+}
+
+export function getDetectedCharacters(item: GalleryItem): string[] {
+  return getDetectedCharacterDefinitions(item).map((character) => character.name);
 }
 
 export function getDetectedCharactersLabel(item: GalleryItem): string {
@@ -607,6 +763,12 @@ export function getDetectedCharactersLabel(item: GalleryItem): string {
     return detected.join(', ');
   }
   return item.hasUnnamedCharacters ? 'Unnamed character(s)' : 'None';
+}
+
+export function getGalleryItemsForCharacter(characterId: WorbCharacterId): GalleryItem[] {
+  return WORB_GALLERY_ITEMS.filter((item) =>
+    getDetectedCharacterDefinitions(item).some((character) => character.id === characterId)
+  );
 }
 
 export const WORB_GALLERY_ITEMS: GalleryItem[] = [

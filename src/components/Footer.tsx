@@ -1,5 +1,13 @@
 import { WorbLogo } from './WorbLogo';
-import { getRoutePath, handleSpaClick, PATREON_URL, RouteId } from '../data/worbData';
+import {
+  DEVIANTART_URL,
+  DISCORD_INVITE_URL,
+  getRoutePath,
+  handleSpaClick,
+  INSTAGRAM_URL,
+  PATREON_URL,
+  RouteId,
+} from '../data/worbData';
 
 interface FooterProps {
   onNavigate: (route: RouteId) => void;
@@ -35,6 +43,44 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="text-white hover:text-[#dce6ff] underline underline-offset-2"
               >
                 project.worb@gmail.com
+              </a>
+            </p>
+            <p className="text-[#a9c7ff] m-0">
+              Official Channels:{' '}
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#dce6ff] underline underline-offset-2"
+              >
+                Instagram
+              </a>
+              {' · '}
+              <a
+                href={DISCORD_INVITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#dce6ff] underline underline-offset-2"
+              >
+                Discord
+              </a>
+              {' · '}
+              <a
+                href={PATREON_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#dce6ff] underline underline-offset-2"
+              >
+                Patreon
+              </a>
+              {' · '}
+              <a
+                href={DEVIANTART_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#dce6ff] underline underline-offset-2"
+              >
+                DeviantArt
               </a>
             </p>
           </div>

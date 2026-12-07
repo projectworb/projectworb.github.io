@@ -8,8 +8,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { AtaryProfileProvider } from './components/AtaryProfile';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { SocialSideRail } from './components/SocialSideRail';
 import { WorbLoader } from './components/WorbLoader';
-import { getRoutePath, ROUTE_META, RouteId, VALID_ROUTES } from './data/worbData';
+import { getRoutePath, ROUTE_META, RouteId, VALID_ROUTES, WORB_PROJECTS } from './data/worbData';
 import { AboutView } from './views/AboutView';
 import { ContactView } from './views/ContactView';
 import { DonateView } from './views/DonateView';
@@ -46,6 +47,11 @@ function parseRouteFromLocation(): RouteId {
   const params = new URLSearchParams(window.location.search);
   if (params.has('donate_status')) return 'donate';
 
+  const projectParam = params.get('project')?.toLowerCase();
+  if (projectParam && WORB_PROJECTS.some((project) => project.id === projectParam)) {
+    return 'projects';
+  }
+
   return 'home';
 }
 
@@ -57,7 +63,12 @@ export default function App() {
 
   useEffect(() => {
     const meta = ROUTE_META[activeRoute];
-    document.title = meta.title;
+    const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
+    if (activeRoute === 'projects' && projectParam === 'the-product') {
+      document.title = 'The Product - Webcomic';
+    } else {
+      document.title = meta.title;
+    }
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', meta.description);
     const ogTitleEl = document.querySelector('meta[property="og:title"]');
@@ -195,6 +206,7 @@ export default function App() {
           </main>
 
           <Footer onNavigate={(route) => navigateTo(route)} />
+          <SocialSideRail />
         </div>
       </AtaryProfileProvider>
     </MotionConfig>
