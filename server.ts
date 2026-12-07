@@ -239,21 +239,49 @@ async function startServer() {
       }
       next();
     });
-    for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
-      app.get([`/${routeName}`, `/${routeName}/`], (_req: Request, res: Response, next) => {
-        const pageHtmlPath = path.resolve(__dirname, routeName, 'index.html');
-        if (fs.existsSync(pageHtmlPath)) {
-          res.sendFile(pageHtmlPath);
-          return;
-        }
-        next();
-      });
-    }
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
+    const serveDevHtml = async (req: Request, res: Response, htmlPath: string) => {
+      try {
+        const rawHtml = fs.readFileSync(htmlPath, 'utf8');
+        const devHtml = rawHtml
+          .replace(/<link\s+rel="stylesheet"\s+href="\/assets\/site\/app\.css"\s*\/?>/i, '')
+          .replace(
+            /<script\s+defer\s+src="\/assets\/site\/app\.js"\s*><\/script>/i,
+            '<script type="module" src="/src/main.tsx"></script>'
+          );
+        const transformed = await vite.transformIndexHtml(req.originalUrl, devHtml);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(transformed);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        res.status(500).end((err as Error).message);
+      }
+    };
+
+    app.get(['/', '/index.html'], (req: Request, res: Response, next) => {
+      const rootHtmlPath = path.resolve(__dirname, 'index.html');
+      if (fs.existsSync(rootHtmlPath)) {
+        void serveDevHtml(req, res, rootHtmlPath);
+        return;
+      }
+      next();
+    });
+
+    for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
+      app.get([`/${routeName}`, `/${routeName}/`], (req: Request, res: Response, next) => {
+        const pageHtmlPath = path.resolve(__dirname, routeName, 'index.html');
+        if (fs.existsSync(pageHtmlPath)) {
+          void serveDevHtml(req, res, pageHtmlPath);
+          return;
+        }
+        next();
+      });
+    }
+
     app.use(vite.middlewares);
   }
 
