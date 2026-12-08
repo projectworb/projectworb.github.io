@@ -82,22 +82,92 @@ const PAGES = [
 ];
 
 function escapeAttr(value) {
-  return value
+  return String(value)
     .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
 }
 
-function buildHeadTags(page) {
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function escapeJsonLd(obj) {
+  return JSON.stringify(obj).replaceAll('</script', '<\\/script');
+}
+
+function buildPageJsonLd(page, worbData) {
+  const canonicalUrl = `${SITE_ORIGIN}${page.path}`;
+
+  if (page.id === 'gallery') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: page.title,
+      url: canonicalUrl,
+      description: page.description,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Project WoRB',
+        url: SITE_ORIGIN,
+      },
+      mainEntity: {
+        '@type': 'ImageGallery',
+        name: 'WoRB Gallery',
+        description: page.description,
+        url: canonicalUrl,
+        associatedMedia: worbData.WORB_GALLERY_ITEMS.map((item, idx) => ({
+          '@type': 'ImageObject',
+          position: idx + 1,
+          name: item.title ?? `WoRB Artwork #${idx + 1}`,
+          caption: item.alt,
+          description: item.alt,
+          contentUrl: `${SITE_ORIGIN}${item.src}`,
+          url: `${SITE_ORIGIN}${item.src}`,
+          width: item.width,
+          height: item.height,
+          creator: {
+            '@type': 'Person',
+            name: item.creator ?? 'Rohan Baldua',
+          },
+          ...(item.date ? { datePublished: item.date } : {}),
+        })),
+      },
+    };
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    url: canonicalUrl,
+    description: page.description,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Project WoRB',
+      url: SITE_ORIGIN,
+    },
+  };
+}
+
+function buildHeadTags(page, worbData) {
   const canonicalUrl = `${SITE_ORIGIN}${page.path}`;
   const title = escapeAttr(page.title);
   const description = escapeAttr(page.description);
+  const jsonLdScript = worbData
+    ? `\n    <script type="application/ld+json">${escapeJsonLd(buildPageJsonLd(page, worbData))}</script>`
+    : '';
 
   return `    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
     <meta name="description" content="${description}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${canonicalUrl}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
@@ -117,18 +187,97 @@ function buildHeadTags(page) {
     <link
       href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Amaranth:ital,wght@0,400;1,400&family=Figtree:wght@400;500&family=Signika:wght@400;500&display=swap"
       rel="stylesheet"
-    />`;
+    />${jsonLdScript}`;
 }
 
-function buildMultiPageHtml(page) {
+function buildStaticNavHtml() {
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/gallery', label: 'WoRB Gallery' },
+    { href: '/roadmap', label: 'Roadmap' },
+    { href: '/donate', label: 'Donate' },
+    { href: '/contact', label: 'Contact' },
+    { href: '/privacy', label: 'Privacy' },
+  ];
+  return `<header class="bg-[#06184c] text-white border-b-2 border-[#002e8b]">
+      <nav aria-label="Primary" class="max-w-[1140px] mx-auto px-5 py-4 flex flex-wrap items-center gap-4">
+        <a href="/" class="font-display text-white font-bold no-underline">Project WoRB</a>
+        ${navLinks
+          .map(
+            (link) =>
+              `<a href="${escapeAttr(link.href)}" class="text-white no-underline text-sm">${escapeHtml(link.label)}</a>`
+          )
+          .join(' ')}
+      </nav>
+    </header>`;
+}
+
+function buildStaticGalleryMainHtml(worbData) {
+  const figuresHtml = worbData.WORB_GALLERY_ITEMS.map((item, idx) => {
+    const characters = worbData.getDetectedCharactersLabel(item);
+    const titlePrefix = item.title ? `${item.title}: ` : '';
+    const dateSuffix = item.date ? ` (${item.date})` : '';
+    const characterSuffix =
+      characters && characters !== 'None' ? `. Characters featured: ${characters}.` : '.';
+    const caption = `${titlePrefix}${item.alt} — Illustrated by ${item.creator ?? 'Rohan Baldua'}${dateSuffix}${characterSuffix}`;
+
+    return `        <figure class="m-0 break-inside-avoid mb-5">
+          <a href="${escapeAttr(item.src)}" class="block overflow-hidden border-2 border-[#002e8b] rounded-[16px] bg-[#dce6ff]">
+            <img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.alt)}" width="${item.width}" height="${item.height}" loading="${idx < 6 ? 'eager' : 'lazy'}" decoding="async" class="block w-full h-auto" />
+          </a>
+          <figcaption class="sr-only">${escapeHtml(caption)}</figcaption>
+        </figure>`;
+  }).join('\n');
+
+  return `<main class="flex-1 bg-[#041138] text-white">
+      <section aria-labelledby="gallery-title" class="max-w-[1140px] mx-auto px-5 py-12">
+        <h1 id="gallery-title" class="text-white mt-0 mb-4">WoRB Gallery</h1>
+        <p class="text-neutral-100 max-w-[66ch] mt-0 mb-8">
+          Official Visual Archive of the World of Rohan Baldua Cartoon Universe (WoRB-CU). Explore
+          characters, world-building landmarks, comic covers, and concept illustrations created by Rohan Baldua.
+        </p>
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-5">
+${figuresHtml}
+        </div>
+      </section>
+    </main>`;
+}
+
+function buildStaticPageShell(page, worbData) {
+  const mainContent =
+    page.id === 'gallery'
+      ? buildStaticGalleryMainHtml(worbData)
+      : `<main class="flex-1 bg-[#041138] text-white">
+      <section class="max-w-[1140px] mx-auto px-5 py-12">
+        <h1 class="text-white mt-0 mb-4">${escapeHtml(page.title)}</h1>
+        <p class="text-neutral-100 max-w-[66ch] mt-0 mb-6">${escapeHtml(page.description)}</p>
+        <p class="m-0">
+          <a href="/gallery" class="text-white underline">Explore the WoRB Gallery</a>
+          &middot;
+          <a href="/projects" class="text-white underline">Browse Projects</a>
+          &middot;
+          <a href="/about" class="text-white underline">About WoRB</a>
+        </p>
+      </section>
+    </main>`;
+
+  return `<div class="min-h-screen flex flex-col bg-[#041138] text-white">
+      ${buildStaticNavHtml()}
+      ${mainContent}
+    </div>`;
+}
+
+function buildMultiPageHtml(page, worbData) {
   return `<!doctype html>
 <html lang="en">
   <head>
-${buildHeadTags(page)}
+${buildHeadTags(page, worbData)}
     <link rel="stylesheet" href="/assets/site/app.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">${buildStaticPageShell(page, worbData)}</div>
     <script defer src="/assets/site/app.js"></script>
   </body>
 </html>
@@ -224,7 +373,29 @@ async function compileJs() {
   return result.outputFiles[0].text;
 }
 
-const [compiledCss, compiledJs] = await Promise.all([compileCss(), compileJs()]);
+async function loadWorbData() {
+  const tempDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'worb-data-'));
+  const outJs = path.join(tempDataDir, 'worbData.mjs');
+  try {
+    await esbuild.build({
+      entryPoints: [path.join(rootDir, 'src', 'data', 'worbData.ts')],
+      bundle: true,
+      format: 'esm',
+      platform: 'node',
+      outfile: outJs,
+    });
+    const mod = await import(`file://${outJs}`);
+    return mod;
+  } finally {
+    fs.rmSync(tempDataDir, { recursive: true, force: true });
+  }
+}
+
+const [compiledCss, compiledJs, worbData] = await Promise.all([
+  compileCss(),
+  compileJs(),
+  loadWorbData(),
+]);
 
 const siteAssetsDir = path.join(rootDir, 'assets', 'site');
 fs.mkdirSync(siteAssetsDir, { recursive: true });
@@ -234,7 +405,7 @@ fs.writeFileSync(path.join(siteAssetsDir, 'app.js'), compiledJs, 'utf8');
 for (const page of PAGES) {
   const outFile = path.join(rootDir, page.outRelPath);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, buildMultiPageHtml(page), 'utf8');
+  fs.writeFileSync(outFile, buildMultiPageHtml(page, worbData), 'utf8');
 }
 
 const standaloneCss = compiledCss
@@ -247,13 +418,13 @@ const standaloneJs = compiledJs
 const standaloneHtml = `<!doctype html>
 <html lang="en">
   <head>
-${buildHeadTags(PAGES[0])}
+${buildHeadTags(PAGES[0], worbData)}
     <style>
 ${standaloneCss}
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">${buildStaticPageShell(PAGES[0], worbData)}</div>
     <script>
 ${standaloneJs}
     </script>
@@ -274,24 +445,6 @@ function escapeXml(value) {
     .replaceAll("'", '&apos;');
 }
 
-async function loadWorbData() {
-  const tempDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'worb-data-'));
-  const outJs = path.join(tempDataDir, 'worbData.mjs');
-  try {
-    await esbuild.build({
-      entryPoints: [path.join(rootDir, 'src', 'data', 'worbData.ts')],
-      bundle: true,
-      format: 'esm',
-      platform: 'node',
-      outfile: outJs,
-    });
-    const mod = await import(`file://${outJs}`);
-    return mod;
-  } finally {
-    fs.rmSync(tempDataDir, { recursive: true, force: true });
-  }
-}
-
 function collectImagesFromFile(relFilePath) {
   const full = path.join(rootDir, relFilePath);
   if (!fs.existsSync(full)) return [];
@@ -304,7 +457,6 @@ function collectImagesFromFile(relFilePath) {
   );
 }
 
-const worbData = await loadWorbData();
 const lastModDate = new Date().toISOString().slice(0, 10);
 
 const pageImageMap = {
@@ -330,7 +482,7 @@ const pageImageMap = {
     ...collectImagesFromFile('src/views/ProjectsView.tsx').map((loc) => ({ loc, title: 'Project WoRB Showcase' })),
   ],
   gallery: [
-    ...worbData.WORB_GALLERY_ITEMS.map((item) => ({ loc: item.src, title: item.title || item.alt })),
+    ...worbData.WORB_GALLERY_ITEMS.map((item) => ({ loc: item.src, title: item.alt })),
     ...collectImagesFromFile('src/views/GalleryView.tsx').map((loc) => ({ loc, title: 'WoRB Gallery Hero' })),
   ],
   roadmap: [

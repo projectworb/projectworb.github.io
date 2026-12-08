@@ -45,6 +45,60 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
   }
 
   useEffect(() => {
+    const schemaScriptId = 'worb-gallery-jsonld';
+    const existing = document.getElementById(schemaScriptId);
+    if (existing) existing.remove();
+
+    const origin = 'https://projectworb.com';
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'WoRB Gallery — Project WoRB',
+      url: `${origin}/gallery`,
+      description:
+        'Official artwork, character sheets, concept sketches, and illustrations from the World of Rohan Baldua Cartoon Universe (WoRB-CU).',
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Project WoRB',
+        url: origin,
+      },
+      mainEntity: {
+        '@type': 'ImageGallery',
+        name: 'WoRB Gallery',
+        description:
+          'Curated collection of 41 official illustrations, character designs, and world-building artworks from Project WoRB.',
+        url: `${origin}/gallery`,
+        associatedMedia: WORB_GALLERY_ITEMS.map((item, idx) => ({
+          '@type': 'ImageObject',
+          position: idx + 1,
+          name: item.title ?? `WoRB Artwork #${idx + 1}`,
+          caption: item.alt,
+          description: item.alt,
+          contentUrl: `${origin}${item.src}`,
+          url: `${origin}${item.src}`,
+          width: item.width,
+          height: item.height,
+          creator: {
+            '@type': 'Person',
+            name: item.creator ?? 'Rohan Baldua',
+          },
+          ...(item.date ? { datePublished: item.date } : {}),
+        })),
+      },
+    };
+
+    const script = document.createElement('script');
+    script.id = schemaScriptId;
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+
+    return () => {
+      document.getElementById(schemaScriptId)?.remove();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!inspectedItem) return;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -129,12 +183,12 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
       <PageBand tone="deep">
         <div id="gallery-collection" className="scroll-mt-24">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-5">
-            {WORB_GALLERY_ITEMS.map((item) => (
-              <div key={item.id} className="break-inside-avoid mb-5">
+            {WORB_GALLERY_ITEMS.map((item, index) => (
+              <figure key={item.id} className="m-0 break-inside-avoid mb-5">
                 <button
                   type="button"
                   onClick={() => setInspectedItem(item)}
-                  aria-label={`View ${item.alt}`}
+                  aria-label={`View ${item.title ?? item.alt}`}
                   className={`group relative block w-full overflow-hidden border-2 border-[#002e8b] rounded-[16px] shadow-[5px_5px_0_#002e8b] cursor-pointer p-0 text-left transition-transform duration-150 hover:-translate-y-0.5 ${
                     item.transparentBackdrop
                       ? "bg-[#0b1c6d] bg-[url('/assets/aistudio/Untitled_Design_-_1_e7ba4fc4.png')] bg-cover bg-center"
@@ -146,7 +200,8 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                     alt={item.alt}
                     width={item.width}
                     height={item.height}
-                    loading="lazy"
+                    loading={index < 6 ? 'eager' : 'lazy'}
+                    fetchPriority={index < 2 ? 'high' : undefined}
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.02]"
@@ -156,7 +211,15 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
                     className="pointer-events-none absolute inset-0 bg-[#020922]/0 group-hover:bg-[#020922]/10 transition-colors duration-150"
                   />
                 </button>
-              </div>
+                <figcaption className="sr-only">
+                  {item.title ? `${item.title}: ` : ''}
+                  {item.alt} — Illustrated by {item.creator ?? 'Rohan Baldua'}
+                  {item.date ? ` (${item.date})` : ''}
+                  {getDetectedCharactersLabel(item) !== 'None'
+                    ? `. Characters featured: ${getDetectedCharactersLabel(item)}.`
+                    : '.'}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
