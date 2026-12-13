@@ -16,7 +16,7 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
   home: {
     id: 'home',
     path: '/',
-    title: 'Project WoRB — The Home of WoRB',
+    title: 'Project WoRB - The Home of WoRB',
     description:
       'Project WoRB is the organisation behind the WoRB brand and the World of Rohan Baldua Cartoon Universe (WoRB-CU) — stories, webcomics, gallery, and roadmap.',
     canonicalUrl: `${SITE_ORIGIN}/`,

@@ -116,7 +116,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const heroParallaxRef = useRef<HTMLDivElement | null>(null);
-  const heroTitleRef = useRef<HTMLHeadingElement | null>(null);
+  const heroTitleRef = useRef<HTMLSpanElement | null>(null);
   const welcomeTitleRef = useRef<HTMLHeadingElement | null>(null);
   const flyTitleRef = useRef<HTMLDivElement | null>(null);
 
@@ -315,13 +315,20 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               label="Project WoRB logo"
             />
             <h1
-              ref={heroTitleRef}
               id="home-title"
-              className={`m-0 text-[clamp(2.4rem,6.8vw,5.4rem)] leading-none tracking-[0.01em] whitespace-nowrap text-white drop-shadow-[0_6px_18px_rgba(2,9,34,0.92)] transition-opacity duration-200 ${
-                isMorphActive ? 'opacity-0' : 'opacity-100'
-              }`}
+              className="m-0 leading-none text-white"
             >
-              Project WoRB
+              <span
+                ref={heroTitleRef}
+                className={`inline-block text-[clamp(2.4rem,6.8vw,5.4rem)] leading-none tracking-[0.01em] whitespace-nowrap text-white drop-shadow-[0_6px_18px_rgba(2,9,34,0.92)] transition-opacity duration-200 ${
+                  isMorphActive ? 'opacity-0' : 'opacity-100'
+                }`}
+              >
+                Project WoRB
+              </span>{' '}
+              <span className="block text-[clamp(0.95rem,2vw,1.4rem)] leading-tight tracking-[0.03em] text-[#dce6ff] mt-1.5 drop-shadow-[0_3px_12px_rgba(2,9,34,0.92)]">
+                - The Home of WoRB
+              </span>
             </h1>
           </div>
 
