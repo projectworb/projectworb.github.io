@@ -326,9 +326,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               >
                 Project WoRB
               </span>{' '}
-              <span className="block text-[clamp(0.95rem,2vw,1.4rem)] leading-tight tracking-[0.03em] text-[#dce6ff] mt-1.5 drop-shadow-[0_3px_12px_rgba(2,9,34,0.92)]">
-                - The Home of WoRB
-              </span>
+              <span className="sr-only">- The Home of WoRB</span>
             </h1>
           </div>
 

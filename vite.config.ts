@@ -42,6 +42,7 @@ export default defineConfig(() => {
             'sitemap-home.xml',
             'sitemap-about.xml',
             'sitemap-projects.xml',
+            'sitemap-the-product.xml',
             'sitemap-gallery.xml',
             'sitemap-roadmap.xml',
             'sitemap-donate.xml',

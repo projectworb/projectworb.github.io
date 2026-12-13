@@ -40,6 +40,14 @@ const PAGES = [
       'Explore Project WoRB webcomics, characters, and animated universe projects including The Product and Synworld.',
   },
   {
+    id: 'the-product',
+    outRelPath: path.join('projects', 'the-product', 'index.html'),
+    path: '/projects/the-product',
+    title: 'The Product - Webcomic',
+    description:
+      'Atary Niatzon, a 14-year-old CEO in Roahnland, launches an experimental AI chatbot — sparking a cyber-hijack, global scandal, and an international manhunt.',
+  },
+  {
     id: 'gallery',
     outRelPath: path.join('gallery', 'index.html'),
     path: '/gallery',
@@ -246,12 +254,17 @@ ${figuresHtml}
 }
 
 function buildStaticPageShell(page, worbData) {
+  const headingHtml =
+    page.id === 'home'
+      ? `Project WoRB <span class="sr-only">- The Home of WoRB</span>`
+      : escapeHtml(page.title);
+
   const mainContent =
     page.id === 'gallery'
       ? buildStaticGalleryMainHtml(worbData)
       : `<main class="flex-1 bg-[#041138] text-white">
       <section class="max-w-[1140px] mx-auto px-5 py-12">
-        <h1 class="text-white mt-0 mb-4">${escapeHtml(page.title)}</h1>
+        <h1 class="text-white mt-0 mb-4">${headingHtml}</h1>
         <p class="text-neutral-100 max-w-[66ch] mt-0 mb-6">${escapeHtml(page.description)}</p>
         <p class="m-0">
           <a href="/gallery" class="text-white underline">Explore the WoRB Gallery</a>
@@ -481,6 +494,13 @@ const pageImageMap = {
     }),
     ...collectImagesFromFile('src/views/ProjectsView.tsx').map((loc) => ({ loc, title: 'Project WoRB Showcase' })),
   ],
+  'the-product': worbData.WORB_PROJECTS.filter((proj) => proj.id === 'the-product').flatMap((proj) => {
+    const list = [{ loc: proj.image, title: proj.title }];
+    if (proj.posterImage) {
+      list.push({ loc: proj.posterImage, title: `${proj.title} Poster` });
+    }
+    return list;
+  }),
   gallery: [
     ...worbData.WORB_GALLERY_ITEMS.map((item) => ({ loc: item.src, title: item.alt })),
     ...collectImagesFromFile('src/views/GalleryView.tsx').map((loc) => ({ loc, title: 'WoRB Gallery Hero' })),
@@ -504,6 +524,7 @@ const pagePriorityMap = {
   home: { changefreq: 'weekly', priority: '1.0' },
   about: { changefreq: 'monthly', priority: '0.9' },
   projects: { changefreq: 'weekly', priority: '0.9' },
+  'the-product': { changefreq: 'weekly', priority: '0.9' },
   gallery: { changefreq: 'weekly', priority: '0.8' },
   roadmap: { changefreq: 'weekly', priority: '0.9' },
   donate: { changefreq: 'monthly', priority: '0.7' },

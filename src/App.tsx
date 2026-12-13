@@ -37,6 +37,13 @@ function parseRouteFromLocation(): RouteId {
       return cleanPath as RouteId;
     }
 
+    if (cleanPath.startsWith('projects/')) {
+      const projectSlug = cleanPath.slice('projects/'.length);
+      if (WORB_PROJECTS.some((project) => project.id === projectSlug)) {
+        return 'projects';
+      }
+    }
+
     if (!cleanPath && VALID_ROUTES.includes(hashRaw)) {
       return hashRaw;
     }
@@ -63,8 +70,16 @@ export default function App() {
 
   useEffect(() => {
     const meta = ROUTE_META[activeRoute];
+    const cleanPath = window.location.pathname
+      .replace(/\/index\.html$/i, '')
+      .replace(/^\/+|\/+$/g, '')
+      .toLowerCase();
+    const pathProjectSlug = cleanPath.startsWith('projects/')
+      ? cleanPath.slice('projects/'.length)
+      : '';
     const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
-    if (activeRoute === 'projects' && projectParam === 'the-product') {
+    const activeProjectSlug = pathProjectSlug || projectParam;
+    if (activeRoute === 'projects' && activeProjectSlug === 'the-product') {
       document.title = 'The Product - Webcomic';
     } else {
       document.title = meta.title;

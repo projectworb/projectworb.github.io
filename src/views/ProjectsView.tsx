@@ -28,11 +28,8 @@ function syncUrlProjectParam(projectId: string | null) {
   if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
   try {
     const url = new URL(window.location.href);
-    if (projectId) {
-      url.searchParams.set('project', projectId);
-    } else {
-      url.searchParams.delete('project');
-    }
+    url.searchParams.delete('project');
+    url.pathname = projectId ? `/projects/${projectId}` : '/projects';
     const nextHref = `${url.pathname}${url.search}${url.hash}`;
     const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextHref !== currentHref) {
@@ -45,9 +42,15 @@ function syncUrlProjectParam(projectId: string | null) {
 
 function readInitialProjectFromLocation(): WorbProject | null {
   if (typeof window === 'undefined') return null;
-  const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
-  if (!projectParam) return null;
-  return WORB_PROJECTS.find((project) => project.id === projectParam) ?? null;
+  const cleanPath = window.location.pathname
+    .replace(/\/index\.html$/i, '')
+    .replace(/^\/+|\/+$/g, '')
+    .toLowerCase();
+  const pathSlug = cleanPath.startsWith('projects/') ? cleanPath.slice('projects/'.length) : '';
+  const querySlug = new URLSearchParams(window.location.search).get('project')?.toLowerCase() ?? '';
+  const targetSlug = pathSlug || querySlug;
+  if (!targetSlug) return null;
+  return WORB_PROJECTS.find((project) => project.id === targetSlug) ?? null;
 }
 
 export function ProjectsView({ onNavigate }: ProjectsViewProps) {
@@ -80,6 +83,12 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
     setInspectedProject(null);
     syncUrlProjectParam(null);
   }
+
+  useEffect(() => {
+    if (inspectedProject) {
+      syncUrlProjectParam(inspectedProject.id);
+    }
+  }, [inspectedProject]);
 
   useEffect(() => {
     function handlePopState() {
@@ -415,19 +424,25 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   01. Read The Product
                 </h3>
                 <p className="text-[#1e356d] m-0">
-                  Dive straight into our featured webcomic—where{' '}
-                  <strong className="text-[#06184c]">Atary Niatzon</strong> ships a wildly
-                  unfiltered AI rival and triggers supersonic international chaos.
+                  Dive straight into our flagship webcomic—where 14-year-old CEO{' '}
+                  <strong className="text-[#06184c]">Atary Niatzon</strong> launches an experimental
+                  AI chatbot that gets hijacked and sparks an international manhunt.
                 </p>
               </div>
               <div>
-                <button
-                  type="button"
-                  onClick={() => openProjectModal(WORB_PROJECTS[0])}
-                  className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 bg-transparent border-0 p-0 cursor-pointer hover:text-[#06184c] whitespace-nowrap"
+                <a
+                  href="/projects/the-product"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                      return;
+                    }
+                    e.preventDefault();
+                    openProjectModal(WORB_PROJECTS[0]);
+                  }}
+                  className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 hover:text-[#06184c] whitespace-nowrap"
                 >
                   Open The Product preview
-                </button>
+                </a>
               </div>
             </Panel>
           </Reveal>
@@ -436,12 +451,13 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
             <Panel variant="royal" className="h-full flex flex-col justify-between gap-4">
               <div>
                 <h3 className="text-[1.65rem] text-[#06184c] tabular-nums mt-0 mb-2">
-                  02. Meet Atary &amp; Synworld
+                  02. Learn About WoRB
                 </h3>
                 <p className="text-[#1e356d] m-0">
-                  Curious about the creator vision, <strong className="text-[#06184c]">Roahnland</strong>{' '}
-                  satire, and narrative DNA shaping <strong className="text-[#06184c]">The Product</strong>?
-                  Explore the universe backstory.
+                  Curious how <strong className="text-[#06184c]">Rohan Baldua</strong> founded
+                  WoRB-CU, what we aim to build first, and how to preview{' '}
+                  <strong className="text-[#06184c]">WoRB Abridged</strong> lore? Start with our
+                  origins and universe database.
                 </p>
               </div>
               <div>
@@ -450,7 +466,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   onClick={(e) => handleSpaClick(e, 'about', onNavigate)}
                   className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 hover:text-[#06184c] whitespace-nowrap"
                 >
-                  Read the Atary case study
+                  Explore About &amp; WoRB Lore
                 </a>
               </div>
             </Panel>
@@ -460,12 +476,12 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
             <Panel variant="deep" className="h-full flex flex-col justify-between gap-4">
               <div>
                 <h3 className="text-[1.65rem] text-[#06184c] tabular-nums mt-0 mb-2">
-                  03. Explore the Universe
+                  03. Follow the Roadmaps
                 </h3>
                 <p className="text-[#1e356d] m-0">
-                  Curious where <strong className="text-[#06184c]">Roahnland</strong>, Synworld,
-                  and future webcomic and animated releases head next? Follow our multi-tier
-                  universe roadmap.
+                  Want to see how Project WoRB builds its ecosystem, completes core webcomic
+                  instalments, and grows toward animation and multimedia releases? Inspect all four
+                  strategy dossiers.
                 </p>
               </div>
               <div>
@@ -474,7 +490,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   onClick={(e) => handleSpaClick(e, 'roadmap', onNavigate)}
                   className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 hover:text-[#06184c] whitespace-nowrap"
                 >
-                  See where the universe goes
+                  See the Project WoRB Roadmaps
                 </a>
               </div>
             </Panel>

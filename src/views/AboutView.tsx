@@ -288,22 +288,44 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             <div className="space-y-4">
               <Reveal direction="left" distance={24} delay={0.08}>
                 <p className="m-0">
-                  As outlined in our roadmap, Project WoRB progresses through a series of phases. As
-                  these phases evolve, so too do our objectives.
+                  Across the milestone-driven stages outlined in our{' '}
+                  <a
+                    href={getRoutePath('roadmap')}
+                    onClick={(e) => handleSpaClick(e, 'roadmap', onNavigate)}
+                    className="font-semibold text-[#0a3ea8] underline decoration-[#3868d6] decoration-2 underline-offset-4 hover:text-[#06184c] transition-colors"
+                  >
+                    roadmaps
+                  </a>
+                  , Project WoRB advances as goals are met rather than racing arbitrary calendar
+                  dates. At its core, our immediate priority is twofold: building a thriving WoRB
+                  ecosystem and seeing the foundational WoRB instalments through to completion.
                 </p>
               </Reveal>
-              <Reveal direction="right" distance={24} delay={0.14}>
+              <Reveal direction="right" distance={24} delay={0.12}>
                 <p className="m-0">
-                  Our immediate priority is to establish WoRB, expand its creative foundations, and
-                  build a community around its humour, absurdity, storytelling, and themes.
+                  That starts with turning a complex fictional universe into an approachable world
+                  to step into—uniting our website, social and art channels, Discord community,
+                  real-world outreach, and structured companion lore inside the WoRB Database—while
+                  finishing and publishing core instalments led by{' '}
+                  <em className="italic">The Product</em> and{' '}
+                  <em className="italic">The Synworld Office</em>.
                 </p>
               </Reveal>
-              <Reveal direction="left" distance={24} delay={0.18}>
+              <Reveal direction="left" distance={24} delay={0.16}>
                 <p className="m-0">
-                  In later phases, our ambition is to see WoRB grow across a wide range of platforms
-                  and media. Through original productions, adaptations, and fan-created works, we
-                  envision WoRB developing into a recognised multimedia franchise spanning
-                  animation, television, film, video games, literature, and other creative works.
+                  Once the ecosystem and core instalments are firmly established, the focus shifts
+                  to expansion: scaling from a solo endeavour into volunteer-supported Executive and
+                  Fanbase Committees, spotlighting community creations and universe dispatches, and
+                  raising a $20,000 AUD seed reserve to launch the WoRB-HR Fund for contracted
+                  creative talent.
+                </p>
+              </Reveal>
+              <Reveal direction="right" distance={24} delay={0.2}>
+                <p className="m-0">
+                  From there, those foundations enable formal Pty Ltd studio incorporation backed by
+                  a $100,000 AUD operating budget for staffing, logistics, and public conventions
+                  and expos—opening the door for WoRB-CU to expand into animated pilots, screen
+                  adaptations, video games, books, and an enduring multimedia franchise.
                 </p>
               </Reveal>
             </div>

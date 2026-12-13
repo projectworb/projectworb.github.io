@@ -238,7 +238,7 @@ async function startServer() {
     );
     app.get(['/sitemap.xml', '/sitemap-:page.xml'], (req: Request, res: Response, next) => {
       const requestedName = path.basename(req.path);
-      if (!/^sitemap(?:-[a-z]+)?\.xml$/.test(requestedName)) {
+      if (!/^sitemap(?:-[a-z-]+)?\.xml$/.test(requestedName)) {
         next();
         return;
       }
@@ -274,7 +274,11 @@ async function startServer() {
           );
         const projectQuery =
           typeof req.query.project === 'string' ? req.query.project.toLowerCase() : '';
-        if (projectQuery === 'the-product') {
+        const normalizedReqPath = req.path
+          .replace(/\/index\.html$/i, '')
+          .replace(/\/+$/, '')
+          .toLowerCase();
+        if (projectQuery === 'the-product' || normalizedReqPath === '/projects/the-product') {
           devHtml = devHtml
             .replace(/<title>[\s\S]*?<\/title>/i, '<title>The Product - Webcomic</title>')
             .replace(
@@ -306,6 +310,23 @@ async function startServer() {
       }
       next();
     });
+
+    app.get(
+      ['/projects/the-product', '/projects/the-product/', '/projects/the-product/index.html'],
+      (req: Request, res: Response, next) => {
+        const productHtmlPath = path.resolve(__dirname, 'projects', 'the-product', 'index.html');
+        if (fs.existsSync(productHtmlPath)) {
+          void serveDevHtml(req, res, productHtmlPath);
+          return;
+        }
+        const projectsHtmlPath = path.resolve(__dirname, 'projects', 'index.html');
+        if (fs.existsSync(projectsHtmlPath)) {
+          void serveDevHtml(req, res, projectsHtmlPath);
+          return;
+        }
+        next();
+      }
+    );
 
     for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
       app.get([`/${routeName}`, `/${routeName}/`, `/${routeName}/index.html`], (req: Request, res: Response, next) => {
