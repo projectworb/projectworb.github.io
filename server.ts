@@ -257,6 +257,27 @@ async function startServer() {
       }
       next();
     });
+    app.get(/^\/([a-zA-Z0-9-]{8,128})\.txt$/, (req: Request, res: Response, next) => {
+      const candidateKey = path.basename(req.path, '.txt');
+      if (!/^[a-zA-Z0-9-]{8,128}$/.test(candidateKey)) {
+        next();
+        return;
+      }
+      const envKey = process.env.INDEXNOW_KEY?.trim() || '';
+      if (envKey && envKey === candidateKey) {
+        res.type('text/plain; charset=utf-8').send(envKey);
+        return;
+      }
+      const keyFilePath = path.resolve(__dirname, `${candidateKey}.txt`);
+      if (fs.existsSync(keyFilePath) && fs.statSync(keyFilePath).isFile()) {
+        const fileKey = fs.readFileSync(keyFilePath, 'utf8').trim();
+        if (fileKey === candidateKey) {
+          res.type('text/plain; charset=utf-8').send(fileKey);
+          return;
+        }
+      }
+      next();
+    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },

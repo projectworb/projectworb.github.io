@@ -4,7 +4,7 @@
  */
 
 import { MotionConfig } from 'motion/react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { AtaryProfileProvider } from './components/AtaryProfile';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -67,6 +67,10 @@ export default function App() {
   const [messageDraft, setMessageDraft] = useState<string>('');
   const [focusMessageTrigger, setFocusMessageTrigger] = useState<number>(0);
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove('worb-booting');
+  }, []);
 
   useEffect(() => {
     const meta = ROUTE_META[activeRoute];

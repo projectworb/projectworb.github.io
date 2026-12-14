@@ -195,7 +195,9 @@ function buildHeadTags(page, worbData) {
     <link
       href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Amaranth:ital,wght@0,400;1,400&family=Figtree:wght@400;500&family=Signika:wght@400;500&display=swap"
       rel="stylesheet"
-    />${jsonLdScript}`;
+    />
+    <style>html.worb-booting,html.worb-booting body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 44%,#00318a 0%,#001f5b 46%,#000e2e 100%) !important}html.worb-booting #root>.worb-static-shell{visibility:hidden !important;opacity:0 !important;pointer-events:none !important}</style>
+    <script>(function(){document.documentElement.classList.add('worb-booting');window.setTimeout(function(){document.documentElement.classList.remove('worb-booting');},4000);})();</script>${jsonLdScript}`;
 }
 
 function buildStaticNavHtml() {
@@ -276,7 +278,7 @@ function buildStaticPageShell(page, worbData) {
       </section>
     </main>`;
 
-  return `<div class="min-h-screen flex flex-col bg-[#041138] text-white">
+  return `<div class="worb-static-shell min-h-screen flex flex-col bg-[#041138] text-white">
       ${buildStaticNavHtml()}
       ${mainContent}
     </div>`;
@@ -598,6 +600,13 @@ Allow: /
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
 fs.writeFileSync(path.join(rootDir, 'robots.txt'), robotsTxt, 'utf8');
+
+const envIndexNowKey = process.env.INDEXNOW_KEY?.trim() || '';
+if (/^[a-zA-Z0-9-]{8,128}$/.test(envIndexNowKey)) {
+  fs.writeFileSync(path.join(rootDir, `${envIndexNowKey}.txt`), envIndexNowKey, 'utf8');
+  fs.mkdirSync(path.join(rootDir, 'public'), { recursive: true });
+  fs.writeFileSync(path.join(rootDir, 'public', `${envIndexNowKey}.txt`), envIndexNowKey, 'utf8');
+}
 
 console.log(
   `Built ${PAGES.length} HTML pages + ${generatedXmlFiles.length + 1} XML sitemaps + robots.txt + assets/site/app.{css,js} + public/project-worb-full.html`

@@ -26,11 +26,13 @@
       href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Amaranth:ital,wght@0,400;1,400&family=Figtree:wght@400;500&family=Signika:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <style>html.worb-booting,html.worb-booting body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 44%,#00318a 0%,#001f5b 46%,#000e2e 100%) !important}html.worb-booting #root>.worb-static-shell{visibility:hidden !important;opacity:0 !important;pointer-events:none !important}</style>
+    <script>(function(){document.documentElement.classList.add('worb-booting');window.setTimeout(function(){document.documentElement.classList.remove('worb-booting');},4000);})();</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Projects — Project WoRB (WoRB-CU)","url":"https://projectworb.com/projects","description":"Explore Project WoRB webcomics, characters, and animated universe projects including The Product and Synworld.","isPartOf":{"@type":"WebSite","name":"Project WoRB","url":"https://projectworb.com"}}</script>
     <link rel="stylesheet" href="/assets/site/app.css" />
   </head>
   <body>
-    <div id="root"><div class="min-h-screen flex flex-col bg-[#041138] text-white">
+    <div id="root"><div class="worb-static-shell min-h-screen flex flex-col bg-[#041138] text-white">
       <header class="bg-[#06184c] text-white border-b-2 border-[#002e8b]">
       <nav aria-label="Primary" class="max-w-[1140px] mx-auto px-5 py-4 flex flex-wrap items-center gap-4">
         <a href="/" class="font-display text-white font-bold no-underline">Project WoRB</a>

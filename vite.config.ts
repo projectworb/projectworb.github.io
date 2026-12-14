@@ -56,6 +56,17 @@ export default defineConfig(() => {
               fs.copyFileSync(srcRootFile, distRootFile);
             }
           }
+          if (fs.existsSync(distDir)) {
+            for (const entry of fs.readdirSync(__dirname)) {
+              const match = entry.match(/^([a-zA-Z0-9-]{8,128})\.txt$/);
+              if (!match) continue;
+              const srcKeyFile = path.resolve(__dirname, entry);
+              const content = fs.readFileSync(srcKeyFile, 'utf8').trim();
+              if (content === match[1]) {
+                fs.copyFileSync(srcKeyFile, path.resolve(distDir, entry));
+              }
+            }
+          }
         },
       },
     ],
