@@ -79,8 +79,43 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
   },
 };
 
+export const THE_PRODUCT_META: RouteMeta = {
+  id: 'projects',
+  path: '/projects/the-product',
+  title: 'The Product - Webcomic',
+  description:
+    'Atary Niatzon, a 14-year-old CEO in Roahnland, launches an experimental AI chatbot — sparking a cyber-hijack, global scandal, and an international manhunt.',
+  canonicalUrl: `${SITE_ORIGIN}/projects/the-product`,
+};
+
 export function getRoutePath(route: RouteId): string {
   return ROUTE_META[route]?.path ?? '/';
+}
+
+export function syncDocumentMeta(route: RouteId, projectSlug?: string | null): void {
+  if (typeof document === 'undefined') return;
+  const normalizedSlug = projectSlug?.toLowerCase() ?? '';
+  const meta =
+    route === 'projects' && normalizedSlug === 'the-product'
+      ? THE_PRODUCT_META
+      : ROUTE_META[route];
+
+  document.title = meta.title;
+
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl) descEl.setAttribute('content', meta.description);
+
+  const ogTitleEl = document.querySelector('meta[property="og:title"]');
+  if (ogTitleEl) ogTitleEl.setAttribute('content', meta.title);
+
+  const ogDescEl = document.querySelector('meta[property="og:description"]');
+  if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
+
+  const ogUrlEl = document.querySelector('meta[property="og:url"]');
+  if (ogUrlEl) ogUrlEl.setAttribute('content', meta.canonicalUrl);
+
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute('href', meta.canonicalUrl);
 }
 
 export function handleSpaClick(
@@ -803,10 +838,12 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-character-ensemble',
+    title: 'WoRB Lineup #2',
     detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes', 'clover'],
     creator: 'Rohan Baldua',
+    date: '11 April 2026',
     src: '/assets/aistudio/Character_Ensemble_2bb3929e.png',
-    alt: 'Wide multi-panel character ensemble across colorful diagonal bands',
+    alt: 'WoRB Lineup #2 — wide multi-panel character ensemble across colorful diagonal bands',
     width: 8192,
     height: 3000,
     atarySpot: { x: 43, y: 68 },
@@ -833,21 +870,24 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-four-heroes-triangles',
+    title: 'WoRB Lineup #1',
     detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine'],
     creator: 'Rohan Baldua',
     date: '17 July 2026',
     src: '/assets/aistudio/Untitled_-_17_July_2026_20.48.29_30c17cb1.png',
-    alt: 'Four WoRB characters framed inside colorful geometric triangles',
+    alt: 'WoRB Lineup #1 — four WoRB characters framed inside colorful geometric triangles',
     width: 2560,
     height: 1440,
     atarySpot: { x: 29, y: 46 },
   },
   {
     id: 'gallery-bench-friends',
+    title: 'Four Friends On A Bench',
     detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes'],
     creator: 'Rohan Baldua',
+    date: '7 December 2025',
     src: '/assets/aistudio/download_7176ae7b.jpg',
-    alt: 'Four WoRB characters sitting together on a park bench overlooking the city skyline',
+    alt: 'Four Friends On A Bench — four WoRB characters sitting together on a park bench overlooking the city skyline',
     width: 1703,
     height: 1277,
     atarySpot: { x: 28, y: 54 },
@@ -864,20 +904,23 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-narrative-fuel',
+    title: 'NARRATIVE FUEL',
     detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes'],
     creator: 'Rohan Baldua',
+    date: '27 November 2026',
     src: '/assets/aistudio/NARRATIVE_FUEL_dce32d9c.jpg',
-    alt: 'WoRB characters working in the studio beside a sketch easel and Narrative Fuel beaker',
+    alt: 'NARRATIVE FUEL — WoRB characters working in the studio beside a sketch easel and Narrative Fuel beaker',
     width: 2732,
     height: 2048,
     atarySpot: { x: 20, y: 52 },
   },
   {
     id: 'gallery-office-interior',
+    title: 'Office Interior',
     detectedCharacters: [],
     creator: 'Rohan Baldua',
     src: '/assets/aistudio/Office_Interior_331b05ec.jpg',
-    alt: 'Synworld blue-and-yellow corporate office interior with glass partitions, desks, and hanging globe lamp',
+    alt: 'Office Interior — Synworld blue-and-yellow corporate office interior with glass partitions, desks, and hanging globe lamp',
     width: 2732,
     height: 2048,
   },
@@ -989,22 +1032,24 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-feb-22-2026',
+    title: 'Uhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh',
     detectedCharacters: [],
     hasUnnamedCharacters: true,
     creator: 'Rohan Baldua',
     date: '22 February 2026',
     src: '/assets/aistudio/Untitled_-_22_February_2026_21.57.40_copy_53631478.png',
-    alt: 'Cartoon girl in a bright blue cardigan and navy skirt squinting suspiciously near a cliff edge overlooking pine forests and snow-capped mountains',
+    alt: 'Uhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh — cartoon girl in a bright blue cardigan and navy skirt squinting suspiciously near a cliff edge overlooking pine forests and snow-capped mountains',
     width: 2732,
     height: 2048,
   },
   {
     id: 'gallery-jan-19-2025',
+    title: 'Pointing Out',
     detectedCharacters: ['atary-niatzon'],
     creator: 'Rohan Baldua',
     date: '19 January 2025',
     src: '/assets/aistudio/Untitled_-_19_January_2025_00.29.14_copy_935f33f0.jpg',
-    alt: 'Atary Niatzon in her blue cardigan and yellow dress standing beside a blonde companion in a black jacket and pink skirt on a red-brick boardwalk',
+    alt: 'Pointing Out — Atary Niatzon in her blue cardigan and yellow dress standing beside a blonde companion in a black jacket and pink skirt on a red-brick boardwalk',
     width: 2732,
     height: 2048,
     atarySpot: { x: 49, y: 60 },
@@ -1111,11 +1156,12 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-apr-25-2026',
+    title: 'Office Run',
     detectedCharacters: ['atary-niatzon', 'charley', 'rajesh', 'rosemary-sunshine', 'johannes', 'clover'],
     creator: 'Rohan Baldua',
     date: '25 April 2026',
     src: '/assets/aistudio/Untitled_-_25_April_2026_20.17.05_conflict__1__dd8184cf.jpg',
-    alt: 'Dynamic hallway scramble featuring the WoRB cast—Atary, Rajesh, Rosemary, Charley, Clover, and Johannes—rushing past a smoky burst',
+    alt: 'Office Run — dynamic hallway scramble featuring the WoRB cast—Atary, Rajesh, Rosemary, Charley, Clover, and Johannes—rushing past a smoky burst',
     width: 6000,
     height: 4096,
     atarySpot: { x: 26, y: 63 },
@@ -1167,11 +1213,12 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gallery-jan-25-2026',
+    title: 'WoRB Legacy Collage',
     detectedCharacters: ['atary-niatzon', 'charley', 'rosemary-sunshine', 'johannes', 'clover'],
     creator: 'Rohan Baldua',
     date: '25 January 2026',
     src: '/assets/aistudio/Untitled_-_25_January_2026_22.37_dc296c26.jpg',
-    alt: 'Wide black-backdrop WoRB Gallery showcase collage arranging fourteen key illustrations around Charley Bwincha, Clover, and +IUP lettering',
+    alt: 'WoRB Legacy Collage — wide black-backdrop WoRB Gallery showcase collage arranging fourteen key illustrations around Charley Bwincha, Clover, and +IUP lettering',
     width: 7000,
     height: 4000,
     atarySpot: { x: 47, y: 24 },

@@ -11,8 +11,8 @@ import {
   handleSpaClick,
   PROJECT_CATEGORIES,
   ProjectCategory,
-  ROUTE_META,
   RouteId,
+  syncDocumentMeta,
   WORB_GALLERY_ITEMS,
   WORB_PROJECTS,
   WorbProject,
@@ -110,14 +110,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
   }, [inspectedProject]);
 
   useEffect(() => {
-    if (inspectedProject) {
-      document.title =
-        inspectedProject.id === 'the-product'
-          ? 'The Product - Webcomic'
-          : `${inspectedProject.title} — Project WoRB`;
-    } else {
-      document.title = ROUTE_META.projects.title;
-    }
+    syncDocumentMeta('projects', inspectedProject?.id ?? null);
   }, [inspectedProject]);
 
   function scrollToCreations() {
@@ -208,7 +201,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                       height={1037}
                       fetchPriority="high"
                       referrerPolicy="no-referrer"
-                      alt="Atary Niatzon sprinting forward with the Synworld emblem as Prof. Rosemary Sunshine, Rajesh, Charley, Clover, and the WoRB cast chase behind him"
+                      alt="Atary Niatzon sprinting forward with the Synworld emblem as Prof. Rosemary Sunshine, Rajesh, Charley, Clover, and the WoRB cast chase behind her"
                       className="block w-full h-auto"
                     />
                     <AtaryInfoDot x={24} y={58} />
@@ -659,7 +652,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   onClick={closeProjectModal}
                   className="font-display text-base bg-[#eef3ff] text-[#06184c] border-2 border-[#3868d6] rounded-[10px] px-4 py-2 cursor-pointer whitespace-nowrap shrink-0 hover:bg-white transition-colors"
                 >
-                  Back to Gallery
+                  Back to Projects
                 </button>
               </div>
             </div>

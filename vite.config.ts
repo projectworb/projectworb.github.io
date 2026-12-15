@@ -19,19 +19,20 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const rootDir = import.meta.dirname;
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distSrcAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distSrcAssets, {recursive: true, force: true});
           }
-          const rootAssets = path.resolve(__dirname, 'assets');
+          const rootAssets = path.resolve(rootDir, 'assets');
           const distRootAssets = path.resolve(distDir, 'assets');
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
           }
           for (const routeDir of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
-            const srcRouteDir = path.resolve(__dirname, routeDir);
+            const srcRouteDir = path.resolve(rootDir, routeDir);
             const distRouteDir = path.resolve(distDir, routeDir);
             if (fs.existsSync(distDir) && fs.existsSync(srcRouteDir)) {
               fs.cpSync(srcRouteDir, distRouteDir, {recursive: true, force: true});
@@ -50,17 +51,17 @@ export default defineConfig(() => {
             'sitemap-privacy.xml',
             'robots.txt',
           ]) {
-            const srcRootFile = path.resolve(__dirname, rootFile);
+            const srcRootFile = path.resolve(rootDir, rootFile);
             const distRootFile = path.resolve(distDir, rootFile);
             if (fs.existsSync(distDir) && fs.existsSync(srcRootFile)) {
               fs.copyFileSync(srcRootFile, distRootFile);
             }
           }
           if (fs.existsSync(distDir)) {
-            for (const entry of fs.readdirSync(__dirname)) {
+            for (const entry of fs.readdirSync(rootDir)) {
               const match = entry.match(/^([a-zA-Z0-9-]{8,128})\.txt$/);
               if (!match) continue;
-              const srcKeyFile = path.resolve(__dirname, entry);
+              const srcKeyFile = path.resolve(rootDir, entry);
               const content = fs.readFileSync(srcKeyFile, 'utf8').trim();
               if (content === match[1]) {
                 fs.copyFileSync(srcKeyFile, path.resolve(distDir, entry));
@@ -72,7 +73,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': import.meta.dirname,
       },
     },
     server: {

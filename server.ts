@@ -208,12 +208,35 @@ async function startServer() {
     res.download(exportPath, 'index.html');
   });
 
+  app.get(/^\/([a-zA-Z0-9-]{8,128})\.txt$/, (req: Request, res: Response, next) => {
+    const candidateKey = path.basename(req.path, '.txt');
+    if (!/^[a-zA-Z0-9-]{8,128}$/.test(candidateKey)) {
+      next();
+      return;
+    }
+    const envKey = process.env.INDEXNOW_KEY?.trim() || '';
+    if (envKey && envKey === candidateKey) {
+      res.type('text/plain; charset=utf-8').send(envKey);
+      return;
+    }
+    const keyFilePath = path.resolve(__dirname, `${candidateKey}.txt`);
+    if (fs.existsSync(keyFilePath) && fs.statSync(keyFilePath).isFile()) {
+      const fileKey = fs.readFileSync(keyFilePath, 'utf8').trim();
+      if (fileKey === candidateKey) {
+        res.type('text/plain; charset=utf-8').send(fileKey);
+        return;
+      }
+    }
+    next();
+  });
+
   const distDir = path.resolve(__dirname, 'dist');
   const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distDir);
 
   if (isProd) {
     app.use(
       express.static(distDir, {
+        redirect: false,
         setHeaders: (res, filePath) => {
           if (filePath.endsWith('.html')) {
             res.setHeader('Cache-Control', 'no-cache');
@@ -221,7 +244,30 @@ async function startServer() {
         },
       })
     );
-    app.get('*', (_req: Request, res: Response) => {
+
+    app.get(
+      ['/projects/the-product', '/projects/the-product/', '/projects/the-product/index.html'],
+      (_req: Request, res: Response) => {
+        const productHtmlPath = path.join(distDir, 'projects', 'the-product', 'index.html');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.sendFile(fs.existsSync(productHtmlPath) ? productHtmlPath : path.join(distDir, 'index.html'));
+      }
+    );
+
+    for (const routeName of ['about', 'projects', 'gallery', 'roadmap', 'donate', 'contact', 'privacy']) {
+      app.get([`/${routeName}`, `/${routeName}/`, `/${routeName}/index.html`], (_req: Request, res: Response) => {
+        const pageHtmlPath = path.join(distDir, routeName, 'index.html');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.sendFile(fs.existsSync(pageHtmlPath) ? pageHtmlPath : path.join(distDir, 'index.html'));
+      });
+    }
+
+    app.get('*', (req: Request, res: Response) => {
+      const reqPath = req.path || '/';
+      if (reqPath.startsWith('/api/') || path.extname(reqPath) !== '') {
+        res.status(404).end('Not found');
+        return;
+      }
       res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
@@ -257,27 +303,6 @@ async function startServer() {
       }
       next();
     });
-    app.get(/^\/([a-zA-Z0-9-]{8,128})\.txt$/, (req: Request, res: Response, next) => {
-      const candidateKey = path.basename(req.path, '.txt');
-      if (!/^[a-zA-Z0-9-]{8,128}$/.test(candidateKey)) {
-        next();
-        return;
-      }
-      const envKey = process.env.INDEXNOW_KEY?.trim() || '';
-      if (envKey && envKey === candidateKey) {
-        res.type('text/plain; charset=utf-8').send(envKey);
-        return;
-      }
-      const keyFilePath = path.resolve(__dirname, `${candidateKey}.txt`);
-      if (fs.existsSync(keyFilePath) && fs.statSync(keyFilePath).isFile()) {
-        const fileKey = fs.readFileSync(keyFilePath, 'utf8').trim();
-        if (fileKey === candidateKey) {
-          res.type('text/plain; charset=utf-8').send(fileKey);
-          return;
-        }
-      }
-      next();
-    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -290,7 +315,7 @@ async function startServer() {
         let devHtml = rawHtml
           .replace(/<link\s+rel="stylesheet"\s+href="\/assets\/site\/app\.css"\s*\/?>/i, '')
           .replace(
-            /<script\s+defer\s+src="\/assets\/site\/app\.js"\s*><\/script>/i,
+            /<script[^>]*src="\/assets\/site\/app\.js"[^>]*><\/script>/i,
             '<script type="module" src="/src/main.tsx"></script>'
           );
         const projectQuery =
@@ -300,11 +325,30 @@ async function startServer() {
           .replace(/\/+$/, '')
           .toLowerCase();
         if (projectQuery === 'the-product' || normalizedReqPath === '/projects/the-product') {
+          const theProductDescription =
+            'Atary Niatzon, a 14-year-old CEO in Roahnland, launches an experimental AI chatbot — sparking a cyber-hijack, global scandal, and an international manhunt.';
+          const theProductCanonical = 'https://projectworb.com/projects/the-product';
           devHtml = devHtml
             .replace(/<title>[\s\S]*?<\/title>/i, '<title>The Product - Webcomic</title>')
             .replace(
+              /(<meta\s+name="description"\s+content=")[^"]*(")/i,
+              `$1${theProductDescription}$2`
+            )
+            .replace(
+              /(<link\s+rel="canonical"\s+href=")[^"]*(")/i,
+              `$1${theProductCanonical}$2`
+            )
+            .replace(
               /(<meta\s+property="og:title"\s+content=")[^"]*(")/i,
               '$1The Product - Webcomic$2'
+            )
+            .replace(
+              /(<meta\s+property="og:description"\s+content=")[^"]*(")/i,
+              `$1${theProductDescription}$2`
+            )
+            .replace(
+              /(<meta\s+property="og:url"\s+content=")[^"]*(")/i,
+              `$1${theProductCanonical}$2`
             );
         }
         const transformed = await vite.transformIndexHtml(req.originalUrl, devHtml);

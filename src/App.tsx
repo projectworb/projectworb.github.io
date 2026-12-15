@@ -10,7 +10,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { SocialSideRail } from './components/SocialSideRail';
 import { WorbLoader } from './components/WorbLoader';
-import { getRoutePath, ROUTE_META, RouteId, VALID_ROUTES, WORB_PROJECTS } from './data/worbData';
+import { getRoutePath, RouteId, syncDocumentMeta, VALID_ROUTES, WORB_PROJECTS } from './data/worbData';
 import { AboutView } from './views/AboutView';
 import { ContactView } from './views/ContactView';
 import { DonateView } from './views/DonateView';
@@ -73,7 +73,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const meta = ROUTE_META[activeRoute];
     const cleanPath = window.location.pathname
       .replace(/\/index\.html$/i, '')
       .replace(/^\/+|\/+$/g, '')
@@ -83,21 +82,7 @@ export default function App() {
       : '';
     const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
     const activeProjectSlug = pathProjectSlug || projectParam;
-    if (activeRoute === 'projects' && activeProjectSlug === 'the-product') {
-      document.title = 'The Product - Webcomic';
-    } else {
-      document.title = meta.title;
-    }
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
-    const ogTitleEl = document.querySelector('meta[property="og:title"]');
-    if (ogTitleEl) ogTitleEl.setAttribute('content', meta.title);
-    const ogDescEl = document.querySelector('meta[property="og:description"]');
-    if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
-    const ogUrlEl = document.querySelector('meta[property="og:url"]');
-    if (ogUrlEl) ogUrlEl.setAttribute('content', meta.canonicalUrl);
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) canonicalEl.setAttribute('href', meta.canonicalUrl);
+    syncDocumentMeta(activeRoute, activeProjectSlug);
   }, [activeRoute]);
 
   useEffect(() => {
@@ -159,44 +144,68 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const minDurationMs = reducedMotion ? 900 : 3000;
-    const maxTimeoutMs = 5500;
+    const maxTimeoutMs = 8000;
 
-    let minElapsed = false;
-    let docLoaded = document.readyState === 'complete';
-
-    function maybeFinish() {
-      if (!cancelled && minElapsed && docLoaded) {
-        setIsInitialLoading(false);
-      }
-    }
-
-    function handleLoad() {
-      docLoaded = true;
-      maybeFinish();
-    }
-
-    const minTimer = window.setTimeout(() => {
-      minElapsed = true;
-      maybeFinish();
-    }, minDurationMs);
-
-    const safetyTimer = window.setTimeout(() => {
+    function finishLoading() {
       if (!cancelled) {
         setIsInitialLoading(false);
       }
-    }, maxTimeoutMs);
-
-    if (!docLoaded) {
-      window.addEventListener('load', handleLoad, { once: true });
     }
+
+    function waitForWindowLoad(): Promise<void> {
+      if (document.readyState === 'complete') {
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        window.addEventListener('load', () => resolve(), { once: true });
+      });
+    }
+
+    function waitForFonts(): Promise<void> {
+      if (!document.fonts?.ready) {
+        return Promise.resolve();
+      }
+      return document.fonts.ready.then(
+        () => undefined,
+        () => undefined
+      );
+    }
+
+    function waitForEagerImages(): Promise<void> {
+      const eagerImages = Array.from(document.querySelectorAll('main img')).filter(
+        (img): img is HTMLImageElement => img instanceof HTMLImageElement && img.loading !== 'lazy'
+      );
+      if (eagerImages.length === 0) return Promise.resolve();
+
+      return Promise.all(
+        eagerImages.map((img) => {
+          const decodeImage = () =>
+            img.naturalWidth > 0 && typeof img.decode === 'function'
+              ? img.decode().catch(() => undefined)
+              : Promise.resolve();
+
+          if (img.complete) return decodeImage();
+          return new Promise<void>((resolve) => {
+            const done = () => {
+              void decodeImage().finally(resolve);
+            };
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+          });
+        })
+      ).then(() => undefined);
+    }
+
+    const safetyTimer = window.setTimeout(finishLoading, maxTimeoutMs);
+
+    Promise.all([waitForWindowLoad(), waitForFonts()]).then(() => {
+      if (cancelled) return;
+      return waitForEagerImages().then(finishLoading);
+    });
 
     return () => {
       cancelled = true;
-      window.clearTimeout(minTimer);
       window.clearTimeout(safetyTimer);
-      window.removeEventListener('load', handleLoad);
     };
   }, []);
 

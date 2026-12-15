@@ -45,6 +45,11 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
   }
 
   useEffect(() => {
+    const preRenderedJsonLd = document.getElementById('worb-page-jsonld');
+    if (preRenderedJsonLd?.textContent?.includes('"ImageGallery"')) {
+      return;
+    }
+
     const schemaScriptId = 'worb-gallery-jsonld';
     const existing = document.getElementById(schemaScriptId);
     if (existing) existing.remove();
@@ -66,7 +71,7 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
         '@type': 'ImageGallery',
         name: 'WoRB Gallery',
         description:
-          'Curated collection of 41 official illustrations, character designs, and world-building artworks from Project WoRB.',
+          `Curated collection of ${WORB_GALLERY_ITEMS.length} official illustrations, character designs, and world-building artworks from Project WoRB.`,
         url: `${origin}/gallery`,
         associatedMedia: WORB_GALLERY_ITEMS.map((item, idx) => ({
           '@type': 'ImageObject',
@@ -111,7 +116,7 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  });
+  }, [inspectedItem, inspectedIndex]);
 
   return (
     <section className="worb-view-enter" aria-labelledby="gallery-title">
@@ -332,7 +337,7 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
               <div className="px-5 sm:px-6 py-4 bg-white">
                 <h2
                   id="gallery-lightbox-title"
-                  className="font-display text-[1.35rem] sm:text-[1.6rem] leading-tight text-[#06184c] text-balance m-0"
+                  className="font-display text-[1.35rem] sm:text-[1.6rem] leading-tight text-[#06184c] text-balance break-words m-0"
                 >
                   {inspectedItem.title ?? `Artwork #${inspectedIndex + 1}`}
                 </h2>

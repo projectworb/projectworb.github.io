@@ -168,7 +168,7 @@ function buildHeadTags(page, worbData) {
   const title = escapeAttr(page.title);
   const description = escapeAttr(page.description);
   const jsonLdScript = worbData
-    ? `\n    <script type="application/ld+json">${escapeJsonLd(buildPageJsonLd(page, worbData))}</script>`
+    ? `\n    <script id="worb-page-jsonld" type="application/ld+json">${escapeJsonLd(buildPageJsonLd(page, worbData))}</script>`
     : '';
 
   return `    <meta charset="UTF-8" />
@@ -293,7 +293,7 @@ ${buildHeadTags(page, worbData)}
   </head>
   <body>
     <div id="root">${buildStaticPageShell(page, worbData)}</div>
-    <script defer src="/assets/site/app.js"></script>
+    <script defer src="/assets/site/app.js" vite-ignore></script>
   </body>
 </html>
 `;
@@ -560,6 +560,7 @@ for (const page of PAGES) {
     )
     .join('\n');
 
+  const imageBlock = imageXml ? `\n${imageXml}` : '';
   const pageXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -567,8 +568,7 @@ for (const page of PAGES) {
     <loc>${escapeXml(canonicalUrl)}</loc>
     <lastmod>${lastModDate}</lastmod>
     <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-${imageXml}
+    <priority>${priority}</priority>${imageBlock}
   </url>
 </urlset>
 `;

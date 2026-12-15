@@ -355,6 +355,12 @@ export function DonateView({ onNavigate }: DonateViewProps) {
                     onFocus={() => setActiveSliceId(item.id)}
                     onBlur={() => setActiveSliceId(null)}
                     onClick={() => setActiveSliceId((prev) => (prev === item.id ? null : item.id))}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveSliceId((prev) => (prev === item.id ? null : item.id));
+                      }
+                    }}
                     initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
@@ -518,6 +524,8 @@ export function DonateView({ onNavigate }: DonateViewProps) {
             >
               <img
                 src="/assets/aistudio/patron_robot_transparent.png"
+                width={1150}
+                height={1232}
                 alt="WoRB robot character with orange visor eyes"
                 referrerPolicy="no-referrer"
                 className="block w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[390px] h-auto object-contain select-none drop-shadow-[0_18px_36px_rgba(65,18,0,0.45)]"

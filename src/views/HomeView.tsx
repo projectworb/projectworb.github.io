@@ -633,7 +633,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
         </div>
       </div>
 
-      {/* 5. Explore the app */}
+      {/* 5. Explore the site! */}
       <div className="w-full overflow-x-clip bg-[#eef3ff] text-[#06184c] py-16 sm:py-24">
         <div className="max-w-[1100px] mx-auto px-5">
           <Reveal direction="down" distance={18}>
@@ -643,7 +643,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
                   Navigate the Universe
                 </span>
                 <h2 className="text-[clamp(2.3rem,5vw,3.6rem)] text-[#06184c] m-0">
-                  Explore the app
+                  Explore the site!
                 </h2>
               </div>
               <p className="text-[#1e356d] m-0 max-w-sm">
