@@ -74,6 +74,7 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
           `Curated collection of ${WORB_GALLERY_ITEMS.length} official illustrations, character designs, and world-building artworks from Project WoRB.`,
         url: `${origin}/gallery`,
         associatedMedia: WORB_GALLERY_ITEMS.map((item, idx) => ({
+          '@context': 'https://schema.org/',
           '@type': 'ImageObject',
           position: idx + 1,
           name: item.title ?? `WoRB Artwork #${idx + 1}`,
@@ -83,6 +84,10 @@ export function GalleryView({ onNavigate }: GalleryViewProps) {
           url: `${origin}${item.src}`,
           width: item.width,
           height: item.height,
+          license: `${origin}/license`,
+          acquireLicensePage: `${origin}/contact/`,
+          creditText: 'Project WoRB',
+          copyrightNotice: '© 2026 Project WoRB. All Rights Reserved',
           creator: {
             '@type': 'Person',
             name: item.creator ?? 'Rohan Baldua',

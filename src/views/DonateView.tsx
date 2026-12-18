@@ -526,7 +526,7 @@ export function DonateView({ onNavigate }: DonateViewProps) {
                 src="/assets/aistudio/patron_robot_transparent.png"
                 width={1150}
                 height={1232}
-                alt="WoRB robot character with orange visor eyes"
+                alt="EO, the white WoRB robot character with glowing orange circular visor eyes"
                 referrerPolicy="no-referrer"
                 className="block w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[390px] h-auto object-contain select-none drop-shadow-[0_18px_36px_rgba(65,18,0,0.45)]"
               />

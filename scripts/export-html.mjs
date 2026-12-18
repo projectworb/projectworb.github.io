@@ -130,6 +130,7 @@ function buildPageJsonLd(page, worbData) {
         description: page.description,
         url: canonicalUrl,
         associatedMedia: worbData.WORB_GALLERY_ITEMS.map((item, idx) => ({
+          '@context': 'https://schema.org/',
           '@type': 'ImageObject',
           position: idx + 1,
           name: item.title ?? `WoRB Artwork #${idx + 1}`,
@@ -139,6 +140,10 @@ function buildPageJsonLd(page, worbData) {
           url: `${SITE_ORIGIN}${item.src}`,
           width: item.width,
           height: item.height,
+          license: `${SITE_ORIGIN}/license`,
+          acquireLicensePage: `${SITE_ORIGIN}/contact/`,
+          creditText: 'Project WoRB',
+          copyrightNotice: '© 2026 Project WoRB. All Rights Reserved',
           creator: {
             '@type': 'Person',
             name: item.creator ?? 'Rohan Baldua',
