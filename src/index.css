@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source not "../assets/site";
+@source not "../public";
+@source not "../dist";
 
 @theme {
   --font-display: "Amaranth", Georgia, serif;

@@ -93,15 +93,17 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
                 Support on Patreon &rarr;
               </a>
             </div>
-            <div className="mt-4 flex flex-wrap items-center md:justify-end gap-x-5 gap-y-2 text-sm sm:text-[0.95rem]">
-              <span className="text-[#a9c7ff]/90 font-display tracking-[0.04em]">
+            <div className="mt-4 flex flex-wrap items-center md:justify-end gap-x-4 gap-y-2 text-sm sm:text-[0.95rem]">
+              <span className="text-[#a9c7ff]/90 font-display tracking-[0.04em] whitespace-nowrap">
                 Follow WoRB:
               </span>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6]"
+                aria-label="Instagram (@project.worb)"
+                title="Instagram (@project.worb)"
+                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6] whitespace-nowrap shrink-0"
               >
                 <svg
                   aria-hidden="true"
@@ -117,13 +119,15 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
-                Instagram (@project.worb)
+                Instagram
               </a>
               <a
                 href={DEVIANTART_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6]"
+                aria-label="DeviantArt Gallery"
+                title="DeviantArt Gallery"
+                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6] whitespace-nowrap shrink-0"
               >
                 <svg
                   aria-hidden="true"
@@ -133,13 +137,15 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
                 >
                   <path d="M19.207 4.794l.23-.43V0H15.07l-.436.44-2.058 3.925-.646.436H4.58v5.993h4.04l.36.436-4.175 7.98-.24.43V24H8.93l.436-.44 2.07-3.925.644-.436h7.35v-5.993h-4.05l-.36-.438 4.187-7.974z" />
                 </svg>
-                DeviantArt Gallery
+                DeviantArt
               </a>
               <a
                 href={YOUTUBE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6]"
+                aria-label="YouTube (@ProjectWoRB)"
+                title="YouTube (@ProjectWoRB)"
+                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6] whitespace-nowrap shrink-0"
               >
                 <svg
                   aria-hidden="true"
@@ -149,7 +155,7 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
                 >
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
                 </svg>
-                YouTube (@ProjectWoRB)
+                YouTube
               </a>
             </div>
           </Reveal>

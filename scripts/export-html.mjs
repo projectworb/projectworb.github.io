@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import * as esbuild from 'esbuild';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -318,16 +319,16 @@ function buildStaticPageShell(page, worbData) {
     </div>`;
 }
 
-function buildMultiPageHtml(page, worbData) {
+function buildMultiPageHtml(page, worbData, assetVersions) {
   return `<!doctype html>
 <html lang="en">
   <head>
 ${buildHeadTags(page, worbData)}
-    <link rel="stylesheet" href="/assets/site/app.css" />
+    <link rel="stylesheet" href="/assets/site/app.css?v=${assetVersions.css}" />
   </head>
   <body>
     <div id="root">${buildStaticPageShell(page, worbData)}</div>
-    <script defer src="/assets/site/app.js" vite-ignore></script>
+    <script defer src="/assets/site/app.js?v=${assetVersions.js}" vite-ignore></script>
   </body>
 </html>
 `;
@@ -440,13 +441,23 @@ async function loadWorbData() {
   }
 }
 
+const siteAssetsDir = path.join(rootDir, 'assets', 'site');
+// Remove stale compiled site bundles before Tailwind scans workspace so old classes never leak forward.
+fs.rmSync(siteAssetsDir, { recursive: true, force: true });
+
 const [compiledCss, compiledJs, worbData] = await Promise.all([
   compileCss(),
   compileJs(),
   loadWorbData(),
 ]);
 
-const siteAssetsDir = path.join(rootDir, 'assets', 'site');
+const shortHash = (content) =>
+  crypto.createHash('sha256').update(content).digest('hex').slice(0, 10);
+const assetVersions = {
+  css: shortHash(compiledCss),
+  js: shortHash(compiledJs),
+};
+
 fs.mkdirSync(siteAssetsDir, { recursive: true });
 fs.writeFileSync(path.join(siteAssetsDir, 'app.css'), compiledCss, 'utf8');
 fs.writeFileSync(path.join(siteAssetsDir, 'app.js'), compiledJs, 'utf8');
@@ -454,7 +465,7 @@ fs.writeFileSync(path.join(siteAssetsDir, 'app.js'), compiledJs, 'utf8');
 for (const page of PAGES) {
   const outFile = path.join(rootDir, page.outRelPath);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, buildMultiPageHtml(page, worbData), 'utf8');
+  fs.writeFileSync(outFile, buildMultiPageHtml(page, worbData, assetVersions), 'utf8');
 }
 
 const standaloneCss = compiledCss

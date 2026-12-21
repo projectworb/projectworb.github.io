@@ -99,7 +99,7 @@ export function SocialSideRail() {
   return (
     <nav
       aria-label="Official Project WoRB social media links"
-      className="fixed right-2 sm:right-3.5 top-1/2 -translate-y-1/2 z-[38] flex flex-col items-center gap-1.5 bg-[#041138]/95 backdrop-blur-md border-2 border-white rounded-[14px] sm:rounded-[16px] shadow-[4px_4px_0_#020922] sm:shadow-[5px_5px_0_#020922] p-1 sm:p-1.5"
+      className="fixed right-2 sm:right-3.5 top-1/2 -translate-y-1/2 z-[38] flex flex-col items-center gap-1 sm:gap-1.5 bg-[#041138]/95 backdrop-blur-md border-2 border-white rounded-[14px] sm:rounded-[16px] shadow-[4px_4px_0_#020922] sm:shadow-[5px_5px_0_#020922] p-1 sm:p-1.5"
     >
       {SOCIAL_LINKS.map((item) => (
         <a
@@ -109,7 +109,7 @@ export function SocialSideRail() {
           rel="noopener noreferrer"
           aria-label={`${item.label} (${item.handle})`}
           title={`${item.label} — ${item.handle}`}
-          className={`group relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-[9px] sm:rounded-[10px] border transition-all duration-150 hover:scale-105 hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd426] ${item.tileClass}`}
+          className={`group relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-[8px] sm:rounded-[10px] border transition-all duration-150 hover:scale-105 hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd426] ${item.tileClass}`}
         >
           {item.icon}
           <span

@@ -200,7 +200,9 @@ async function startServer() {
   });
 
   app.get('/download-html', (_req: Request, res: Response) => {
-    const exportPath = path.resolve(__dirname, 'public', 'project-worb-full.html');
+    const publicExportPath = path.resolve(__dirname, 'public', 'project-worb-full.html');
+    const distExportPath = path.resolve(__dirname, 'dist', 'project-worb-full.html');
+    const exportPath = fs.existsSync(publicExportPath) ? publicExportPath : distExportPath;
     if (!fs.existsSync(exportPath)) {
       res.status(404).send('Standalone HTML export not generated yet. Run npm run build:html.');
       return;
@@ -238,8 +240,13 @@ async function startServer() {
       express.static(distDir, {
         redirect: false,
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith('.html')) {
-            res.setHeader('Cache-Control', 'no-cache');
+          if (
+            filePath.endsWith('.html') ||
+            filePath.endsWith('.xml') ||
+            filePath.endsWith('robots.txt') ||
+            filePath.includes(`${path.sep}site${path.sep}`)
+          ) {
+            res.setHeader('Cache-Control', 'no-cache, must-revalidate');
           }
         },
       })
@@ -313,9 +320,12 @@ async function startServer() {
       try {
         const rawHtml = fs.readFileSync(htmlPath, 'utf8');
         let devHtml = rawHtml
-          .replace(/<link\s+rel="stylesheet"\s+href="\/assets\/site\/app\.css"\s*\/?>/i, '')
           .replace(
-            /<script[^>]*src="\/assets\/site\/app\.js"[^>]*><\/script>/i,
+            /<link\s+rel="stylesheet"\s+href="\/assets\/site\/app\.css(?:\?[^"]*)?"\s*\/?>/i,
+            ''
+          )
+          .replace(
+            /<script[^>]*src="\/assets\/site\/app\.js(?:\?[^"]*)?"[^>]*><\/script>/i,
             '<script type="module" src="/src/main.tsx"></script>'
           );
         const projectQuery =
