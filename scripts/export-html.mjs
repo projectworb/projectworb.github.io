@@ -154,6 +154,35 @@ function buildPageJsonLd(page, worbData) {
     };
   }
 
+  if (page.id === 'roadmap') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: page.title,
+      url: canonicalUrl,
+      description: page.description,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Project WoRB',
+        url: SITE_ORIGIN,
+      },
+      mainEntity: {
+        '@type': 'VideoObject',
+        name: 'WoRBMas 2026 : The Road Ahead for WoRB',
+        description:
+          'Official Project WoRB roadmap presentation covering the road ahead for WoRB and the World of Rohan Baldua Cartoon Universe.',
+        thumbnailUrl: 'https://i.ytimg.com/vi/B8GvZ-1EQts/hqdefault.jpg',
+        embedUrl: 'https://www.youtube.com/embed/B8GvZ-1EQts',
+        contentUrl: 'https://www.youtube.com/watch?v=B8GvZ-1EQts',
+        author: {
+          '@type': 'Organization',
+          name: 'WoRB',
+          url: 'https://www.youtube.com/@ProjectWoRB',
+        },
+      },
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',

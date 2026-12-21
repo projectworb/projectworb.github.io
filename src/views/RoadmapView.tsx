@@ -25,12 +25,19 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
   const [pdfModal, setPdfModal] = useState<PdfModalState | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement | null>(null);
+  const videoSectionRef = useRef<HTMLDivElement | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
   const heroBgY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+
+  const videoScroll = useScroll({
+    target: videoSectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const videoBgY = useTransform(videoScroll.scrollYProgress, [0, 1], [-48, 48]);
 
   const activeDossier =
     ROADMAP_DOSSIERS.find((dossier) => dossier.id === selectedDossierId) ?? ROADMAP_DOSSIERS[0];
@@ -146,7 +153,66 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
         </div>
       </div>
 
-      {/* 2. Dossier Library & Interactive Dossier Reader */}
+      {/* 2. Featured Roadmap Video */}
+      <div
+        id="roadmap-video"
+        ref={videoSectionRef}
+        className="relative w-full overflow-hidden bg-[#033a1e] text-white border-b-2 border-white scroll-mt-20"
+      >
+        <motion.div
+          aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { y: videoBgY }}
+          className="pointer-events-none absolute -inset-y-16 inset-x-0 scale-[1.06] bg-[url('/assets/aistudio/Untitled_Design_-_4_10ce27ff.png')] bg-cover bg-center opacity-90 will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,42,22,0.52)_0%,rgba(2,24,12,0.82)_100%)]"
+        />
+        <div className="relative z-[1] max-w-[1060px] mx-auto px-5 py-12 sm:py-16">
+          <Reveal direction="up" distance={18}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-xs sm:text-sm tracking-[0.04em] text-[#a7f3c8] font-bold mt-0 mb-1.5 drop-shadow-[0_1px_4px_rgba(2,24,12,0.85)]">
+                  Featured Roadmap Presentation · YouTube
+                </p>
+                <h2 className="text-[clamp(1.9rem,4.4vw,3rem)] leading-tight text-white text-balance mt-0 mb-2 drop-shadow-[0_3px_14px_rgba(2,24,12,0.75)]">
+                  WoRBMas 2026 : The Road Ahead for WoRB
+                </h2>
+                <p className="text-[#e7fbf0] max-w-[64ch] m-0 drop-shadow-[0_2px_8px_rgba(2,24,12,0.7)]">
+                  Watch the official roadmap presentation covering where Project WoRB and the
+                  WoRB Cartoon Universe are headed next.
+                </p>
+              </div>
+              <a
+                href="https://www.youtube.com/watch?v=B8GvZ-1EQts"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block font-display text-sm sm:text-base bg-white text-[#06184c] border-2 border-white rounded-[10px] shadow-[4px_4px_0_#022412] px-4 py-2 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#e7fbf0] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#022412]"
+              >
+                Watch on YouTube &rarr;
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal direction="up" distance={20} delay={0.08}>
+            <div className="w-full rounded-[18px] overflow-hidden border-[3px] border-white shadow-[8px_8px_0_#022412] bg-[#021f10]">
+              <div className="relative w-full aspect-video">
+                <iframe
+                  src="https://www.youtube.com/embed/B8GvZ-1EQts?rel=0"
+                  title="WoRBMas 2026 : The Road Ahead for WoRB"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full border-0"
+                />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* 3. Dossier Library & Interactive Dossier Reader */}
       <PageBand tone="deep">
         <div id="dossiers-hub" className="scroll-mt-24">
           <Reveal direction="up" distance={18}>
