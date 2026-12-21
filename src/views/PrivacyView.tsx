@@ -9,6 +9,7 @@ import {
   INSTAGRAM_URL,
   PATREON_URL,
   RouteId,
+  YOUTUBE_URL,
 } from '../data/worbData';
 
 interface PrivacyViewProps {
@@ -271,7 +272,7 @@ export function PrivacyView({ onNavigate }: PrivacyViewProps) {
                 >
                   Patreon
                 </a>
-                , and{' '}
+                ,{' '}
                 <a
                   href={DEVIANTART_URL}
                   target="_blank"
@@ -279,6 +280,15 @@ export function PrivacyView({ onNavigate }: PrivacyViewProps) {
                   className="text-[#002e8b] font-bold underline underline-offset-2"
                 >
                   DeviantArt
+                </a>
+                , and{' '}
+                <a
+                  href={YOUTUBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#002e8b] font-bold underline underline-offset-2"
+                >
+                  YouTube
                 </a>
                 , as well as any external reference links included in our pages or dossiers.
               </p>

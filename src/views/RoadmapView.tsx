@@ -5,7 +5,14 @@ import { getModalCardMotion } from '../components/CardMotion';
 import { Panel, PlainList } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
-import { getRoutePath, handleSpaClick, ROADMAP_DOSSIERS, RoadmapDossier, RouteId } from '../data/worbData';
+import {
+  getRoutePath,
+  handleSpaClick,
+  ROADMAP_DOSSIERS,
+  RoadmapDossier,
+  RouteId,
+  YOUTUBE_URL,
+} from '../data/worbData';
 
 interface RoadmapViewProps {
   onNavigate: (route: RouteId) => void;
@@ -183,14 +190,24 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                   WoRB Cartoon Universe are headed next.
                 </p>
               </div>
-              <a
-                href="https://www.youtube.com/watch?v=B8GvZ-1EQts"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block font-display text-sm sm:text-base bg-white text-[#06184c] border-2 border-white rounded-[10px] shadow-[4px_4px_0_#022412] px-4 py-2 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#e7fbf0] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#022412]"
-              >
-                Watch on YouTube &rarr;
-              </a>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href="https://www.youtube.com/watch?v=B8GvZ-1EQts"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-display text-sm sm:text-base bg-white text-[#06184c] border-2 border-white rounded-[10px] shadow-[4px_4px_0_#022412] px-4 py-2 no-underline whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#e7fbf0] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#022412]"
+                >
+                  Watch on YouTube &rarr;
+                </a>
+                <a
+                  href={YOUTUBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-display text-sm sm:text-base bg-[#022412]/80 text-white border-2 border-white/85 rounded-[10px] px-4 py-2 no-underline whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-white/15 hover:border-white"
+                >
+                  @ProjectWoRB Channel
+                </a>
+              </div>
             </div>
           </Reveal>
 

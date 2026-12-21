@@ -7,6 +7,7 @@ import {
   INSTAGRAM_URL,
   PATREON_URL,
   RouteId,
+  YOUTUBE_URL,
 } from '../data/worbData';
 
 interface FooterProps {
@@ -81,6 +82,15 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="text-white hover:text-[#dce6ff] underline underline-offset-2"
               >
                 DeviantArt
+              </a>
+              {' · '}
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#dce6ff] underline underline-offset-2"
+              >
+                YouTube
               </a>
             </p>
           </div>

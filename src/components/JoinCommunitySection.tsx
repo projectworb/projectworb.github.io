@@ -6,6 +6,7 @@ import {
   DISCORD_INVITE_URL,
   INSTAGRAM_URL,
   PATREON_URL,
+  YOUTUBE_URL,
 } from '../data/worbData';
 
 interface JoinCommunitySectionProps {
@@ -133,6 +134,22 @@ export function JoinCommunitySection({ placement = 'bottom' }: JoinCommunitySect
                   <path d="M19.207 4.794l.23-.43V0H15.07l-.436.44-2.058 3.925-.646.436H4.58v5.993h4.04l.36.436-4.175 7.98-.24.43V24H8.93l.436-.44 2.07-3.925.644-.436h7.35v-5.993h-4.05l-.36-.438 4.187-7.974z" />
                 </svg>
                 DeviantArt Gallery
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-display text-white hover:text-[#dce6ff] underline underline-offset-4 decoration-[#3868d6]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-4 h-4 shrink-0"
+                >
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+                </svg>
+                YouTube (@ProjectWoRB)
               </a>
             </div>
           </Reveal>

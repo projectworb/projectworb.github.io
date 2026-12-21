@@ -134,6 +134,7 @@ export const PATREON_URL = 'https://www.patreon.com/cw/projectworb';
 export const DISCORD_INVITE_URL = 'https://discord.com/invite/J5gNesaHVZ';
 export const INSTAGRAM_URL = 'https://www.instagram.com/project.worb';
 export const DEVIANTART_URL = 'https://www.deviantart.com/projectworb/gallery';
+export const YOUTUBE_URL = 'https://www.youtube.com/@ProjectWoRB';
 
 export const WORB_LORE_ABRIDGED_URL =
   'https://www.patreon.com/projectworb/posts/worb-abridged-176337040?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link';
