@@ -30,6 +30,7 @@ export interface EbookReaderData {
   coverSolo?: boolean;
   contentWarning?: string;
   pageAltPrefix?: string;
+  layoutMode?: 'ebook' | 'slideshow';
 }
 
 export function buildEbookSpreads(pageCount: number, coverSolo = true): number[][] {
@@ -108,7 +109,10 @@ export function EbookReaderSurface({
   allowKeyboardGlobal = false,
 }: EbookReaderSurfaceProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [viewMode, setViewMode] = useState<EbookViewMode>(getDefaultViewMode);
+  const isSlideshow = book.layoutMode === 'slideshow';
+  const [viewMode, setViewMode] = useState<EbookViewMode>(() =>
+    isSlideshow ? 'single' : getDefaultViewMode()
+  );
   const [activePage, setActivePage] = useState<number>(() =>
     Math.min(Math.max(0, initialPage), Math.max(0, book.slides.length - 1))
   );
@@ -122,13 +126,14 @@ export function EbookReaderSurface({
 
   const totalPages = book.slides.length;
   const coverSolo = book.coverSolo ?? true;
+  const effectiveViewMode: EbookViewMode = isSlideshow ? 'single' : viewMode;
 
   const spreads = useMemo(() => {
-    if (viewMode === 'single') {
+    if (effectiveViewMode === 'single') {
       return Array.from({ length: totalPages }, (_, idx) => [idx]);
     }
     return buildEbookSpreads(totalPages, coverSolo);
-  }, [viewMode, totalPages, coverSolo]);
+  }, [effectiveViewMode, totalPages, coverSolo]);
 
   // Reset active page when switching to a different book
   useEffect(() => {
@@ -140,10 +145,12 @@ export function EbookReaderSurface({
 
   const activeSpreadIndex = findSpreadIndexForPage(spreads, activePage);
   const activeSpread = spreads[activeSpreadIndex] ?? [0];
-  const isTwoPageSpread = viewMode === 'spread' && activeSpread.length === 2;
+  const isTwoPageSpread = !isSlideshow && effectiveViewMode === 'spread' && activeSpread.length === 2;
   const canGoPrev = activeSpreadIndex > 0;
   const canGoNext = activeSpreadIndex < spreads.length - 1;
-  const spreadLabel = formatSpreadLabel(activeSpread, totalPages);
+  const spreadLabel = isSlideshow
+    ? `Slide ${activeSpread[0] + 1} / ${totalPages}`
+    : formatSpreadLabel(activeSpread, totalPages);
 
   function goToSpread(nextSpreadIdx: number, directionHint?: -1 | 1) {
     if (spreads.length === 0) return;
@@ -291,7 +298,7 @@ export function EbookReaderSurface({
 
   const bookPageAspect = isPortrait ? 'aspect-[1191/1685]' : 'aspect-[16/9]';
   const thumbAspect = isPortrait ? 'aspect-[1191/1685] w-14 sm:w-16' : 'aspect-[16/9] w-24 sm:w-28';
-  const spreadMotionKey = `${book.id}-${viewMode}-${activeSpread.join('-')}`;
+  const spreadMotionKey = `${book.id}-${effectiveViewMode}-${activeSpread.join('-')}`;
 
   return (
     <div
@@ -299,14 +306,22 @@ export function EbookReaderSurface({
       onKeyDown={handleInlineKeyDown}
       tabIndex={variant === 'inline' ? 0 : undefined}
       role={variant === 'inline' ? 'region' : undefined}
-      aria-label={variant === 'inline' ? `${book.title} two-page ebook reader` : undefined}
+      aria-label={
+        variant === 'inline'
+          ? `${book.title} ${isSlideshow ? 'slide deck' : 'two-page ebook reader'}`
+          : undefined
+      }
     >
       {/* Top Toolbar */}
       <div className="px-4 sm:px-5 py-3 border-b-2 border-[#06184c] bg-[#eef3ff] flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-xs tracking-[0.03em] text-[#0a3ea8] font-bold tabular-nums">
             {book.code ? `${book.code} · ` : ''}
-            {viewMode === 'spread' ? 'Two-Page Ebook' : 'Single Page'}
+            {isSlideshow
+              ? 'Slide Deck'
+              : effectiveViewMode === 'spread'
+                ? 'Two-Page Ebook'
+                : 'Single Page'}
             <span aria-hidden="true"> · </span>
             {spreadLabel}
           </div>
@@ -325,45 +340,47 @@ export function EbookReaderSurface({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Two-Page / Single Toggle */}
-          <div
-            className="inline-flex items-center p-0.5 bg-[#dce6ff] border-2 border-[#3868d6] rounded-[9px]"
-            role="group"
-            aria-label="Page layout mode"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode('spread');
-                setIsZoomed(false);
-              }}
-              aria-pressed={viewMode === 'spread'}
-              className={`inline-flex items-center gap-1.5 font-display text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-[7px] border-0 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                viewMode === 'spread'
-                  ? 'bg-[#002e8b] text-white'
-                  : 'bg-transparent text-[#06184c] hover:bg-white/70'
-              }`}
+          {/* Two-Page / Single Toggle (ebook mode only) */}
+          {!isSlideshow && (
+            <div
+              className="inline-flex items-center p-0.5 bg-[#dce6ff] border-2 border-[#3868d6] rounded-[9px]"
+              role="group"
+              aria-label="Page layout mode"
             >
-              <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Two-Page</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode('single');
-                setIsZoomed(false);
-              }}
-              aria-pressed={viewMode === 'single'}
-              className={`inline-flex items-center gap-1.5 font-display text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-[7px] border-0 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                viewMode === 'single'
-                  ? 'bg-[#002e8b] text-white'
-                  : 'bg-transparent text-[#06184c] hover:bg-white/70'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Single</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode('spread');
+                  setIsZoomed(false);
+                }}
+                aria-pressed={effectiveViewMode === 'spread'}
+                className={`inline-flex items-center gap-1.5 font-display text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-[7px] border-0 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                  effectiveViewMode === 'spread'
+                    ? 'bg-[#002e8b] text-white'
+                    : 'bg-transparent text-[#06184c] hover:bg-white/70'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Two-Page</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode('single');
+                  setIsZoomed(false);
+                }}
+                aria-pressed={effectiveViewMode === 'single'}
+                className={`inline-flex items-center gap-1.5 font-display text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-[7px] border-0 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                  effectiveViewMode === 'single'
+                    ? 'bg-[#002e8b] text-white'
+                    : 'bg-transparent text-[#06184c] hover:bg-white/70'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Single</span>
+              </button>
+            </div>
+          )}
 
           <button
             type="button"
@@ -456,7 +473,7 @@ export function EbookReaderSurface({
                 stepSpread(-1);
               }}
               disabled={!canGoPrev}
-              aria-label="Previous spread"
+              aria-label={isSlideshow ? 'Previous slide' : 'Previous spread'}
               className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-10 h-10 rounded-full bg-[#041138]/85 text-white border-2 border-white/75 cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.45)] transition-all hover:bg-[#0a3ea8] disabled:opacity-25 disabled:cursor-not-allowed"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -468,7 +485,7 @@ export function EbookReaderSurface({
                 stepSpread(1);
               }}
               disabled={!canGoNext}
-              aria-label="Next spread"
+              aria-label={isSlideshow ? 'Next slide' : 'Next spread'}
               className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-10 h-10 rounded-full bg-[#041138]/85 text-white border-2 border-white/75 cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.45)] transition-all hover:bg-[#0a3ea8] disabled:opacity-25 disabled:cursor-not-allowed"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -495,25 +512,31 @@ export function EbookReaderSurface({
               initial={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : {
-                      opacity: 0.2,
-                      x: turnDirection * 22,
-                      rotateY: turnDirection * -3.5,
-                    }
+                  : isSlideshow
+                    ? { opacity: 0.2, x: turnDirection * 24 }
+                    : {
+                        opacity: 0.2,
+                        x: turnDirection * 22,
+                        rotateY: turnDirection * -3.5,
+                      }
               }
               animate={
                 prefersReducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 1, x: 0, rotateY: 0 }
+                  : isSlideshow
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 1, x: 0, rotateY: 0 }
               }
               exit={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : {
-                      opacity: 0.2,
-                      x: turnDirection * -22,
-                      rotateY: turnDirection * 3.5,
-                    }
+                  : isSlideshow
+                    ? { opacity: 0.2, x: turnDirection * -24 }
+                    : {
+                        opacity: 0.2,
+                        x: turnDirection * -22,
+                        rotateY: turnDirection * 3.5,
+                      }
               }
               transition={{ duration: prefersReducedMotion ? 0.08 : 0.22, ease: PAGE_TURN_EASE }}
               className={`relative will-change-transform [transform-style:preserve-3d] ${
@@ -529,7 +552,7 @@ export function EbookReaderSurface({
                   <div key={pageIdx} className="relative bg-black flex items-center justify-center">
                     <img
                       src={book.slides[pageIdx]}
-                      alt={`${pageAltPrefix} — Page ${pageIdx + 1} of ${totalPages}`}
+                      alt={`${pageAltPrefix} — ${isSlideshow ? 'Slide' : 'Page'} ${pageIdx + 1} of ${totalPages}`}
                       referrerPolicy="no-referrer"
                       draggable={false}
                       className={`block ${bookPageAspect} object-contain bg-black ${
@@ -594,7 +617,11 @@ export function EbookReaderSurface({
 
         <div className="flex items-center gap-3 text-sm sm:text-base">
           <span className="hidden md:inline text-xs text-[#1e356d]">
-            {isZoomed ? 'Scroll to inspect · Click Fit to reset' : 'Click page edges or use arrow keys'}
+            {isZoomed
+              ? 'Scroll to inspect · Click Fit to reset'
+              : isSlideshow
+                ? 'Click slide edges or use arrow keys'
+                : 'Click page edges or use arrow keys'}
           </span>
           <span className="font-display text-[#06184c] tabular-nums whitespace-nowrap">
             {spreadLabel}
@@ -606,7 +633,7 @@ export function EbookReaderSurface({
       <div
         ref={thumbStripRef}
         className="px-4 sm:px-5 py-2.5 bg-[#f4f7ff] flex items-center gap-2 overflow-x-auto"
-        aria-label="Page thumbnails"
+        aria-label={isSlideshow ? 'Slide thumbnails' : 'Page thumbnails'}
       >
         {book.slides.map((slideUrl, idx) => {
           const isInCurrentSpread = activeSpread.includes(idx);
@@ -618,7 +645,7 @@ export function EbookReaderSurface({
               }}
               type="button"
               onClick={() => jumpToPage(idx)}
-              aria-label={`Jump to page ${idx + 1}`}
+              aria-label={`Jump to ${isSlideshow ? 'slide' : 'page'} ${idx + 1}`}
               aria-current={isInCurrentSpread ? 'true' : undefined}
               className={`relative shrink-0 ${thumbAspect} rounded-[7px] overflow-hidden border-2 cursor-pointer p-0 bg-[#070d24] transition-all ${
                 isInCurrentSpread
@@ -628,7 +655,7 @@ export function EbookReaderSurface({
             >
               <img
                 src={slideUrl}
-                alt={`Thumbnail page ${idx + 1}`}
+                alt={`Thumbnail ${isSlideshow ? 'slide' : 'page'} ${idx + 1}`}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"

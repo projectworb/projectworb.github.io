@@ -27,7 +27,7 @@ interface PdfModalState {
   pageIndex: number;
 }
 
-function dossierToEbook(dossier: RoadmapDossier): EbookReaderData {
+function dossierToSlideshow(dossier: RoadmapDossier): EbookReaderData {
   return {
     id: dossier.id,
     code: `${dossier.code} · ${dossier.phaseLabel}`,
@@ -37,7 +37,7 @@ function dossierToEbook(dossier: RoadmapDossier): EbookReaderData {
     pdfUrl: dossier.pdfUrl,
     pdfDownloadName: dossier.pdfDownloadName,
     orientation: 'landscape',
-    coverSolo: true,
+    layoutMode: 'slideshow',
     pageAltPrefix: `${dossier.title} — ${dossier.phaseLabel}`,
   };
 }
@@ -322,7 +322,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                         onClick={() => openPdfViewer(dossier, 0)}
                         className="font-display text-base bg-white text-[#06184c] border-2 border-[#06184c] rounded-[9px] px-4 py-2 cursor-pointer whitespace-nowrap shrink-0 hover:bg-[#dce6ff] transition-colors duration-150"
                       >
-                        Read Ebook ({dossier.pageCount})
+                        View Slides ({dossier.pageCount})
                       </button>
                     </div>
                   </article>
@@ -389,7 +389,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                         : 'bg-transparent text-[#06184c] hover:bg-white/60'
                     }`}
                   >
-                    Two-Page Ebook ({activeDossier.pageCount})
+                    Slide Deck ({activeDossier.pageCount})
                   </button>
                 </div>
               </div>
@@ -420,7 +420,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                       onClick={() => openPdfViewer(activeDossier, inlineSlideIndex)}
                       className="font-display text-[1.08rem] bg-[#002e8b] text-white border-2 border-[#06184c] rounded-[10px] shadow-[3px_3px_0_#06184c] px-5 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#0a3ea8] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#06184c]"
                     >
-                      Open Two-Page Ebook
+                      Open Slide Deck
                     </button>
                     <a
                       href={activeDossier.pdfUrl}
@@ -462,7 +462,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                 <div className="pt-7">
                   <div className="rounded-[14px] overflow-hidden border-2 border-[#06184c] shadow-[5px_5px_0_#002e8b] bg-white">
                     <EbookReaderSurface
-                      book={dossierToEbook(activeDossier)}
+                      book={dossierToSlideshow(activeDossier)}
                       initialPage={inlineSlideIndex}
                       variant="inline"
                       onPageChange={setInlineSlideIndex}
@@ -627,11 +627,11 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
         </Reveal>
       </PageBand>
 
-      {/* Interactive Two-Page PDF Ebook Modal */}
+      {/* Interactive Slide Deck Modal */}
       <AnimatePresence>
         {pdfModal && (
           <EbookReaderModal
-            book={dossierToEbook(pdfModal.dossier)}
+            book={dossierToSlideshow(pdfModal.dossier)}
             initialPage={pdfModal.pageIndex}
             onClose={() => setPdfModal(null)}
           />
