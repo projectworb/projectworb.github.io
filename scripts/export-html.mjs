@@ -155,6 +155,44 @@ function buildPageJsonLd(page, worbData) {
     };
   }
 
+  if (page.id === 'the-product') {
+    const product = worbData.WORB_PROJECTS.find((p) => p.id === 'the-product');
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: page.title,
+      url: canonicalUrl,
+      description: page.description,
+      primaryImageOfPage: `${SITE_ORIGIN}/assets/aistudio/image_82432ff9.png`,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Project WoRB',
+        url: SITE_ORIGIN,
+      },
+      mainEntity: {
+        '@type': 'ComicSeries',
+        name: 'The Product',
+        genre: 'Satirical Science Fiction',
+        url: canonicalUrl,
+        description: product?.synopsis?.replace(/\n\n/g, ' ') ?? page.description,
+        image: [
+          `${SITE_ORIGIN}/assets/aistudio/image_82432ff9.png`,
+          `${SITE_ORIGIN}/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png`,
+          `${SITE_ORIGIN}/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png`,
+        ],
+        creator: {
+          '@type': 'Person',
+          name: 'Rohan Baldua',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Project WoRB',
+          url: SITE_ORIGIN,
+        },
+      },
+    };
+  }
+
   if (page.id === 'roadmap') {
     return {
       '@context': 'https://schema.org',
@@ -202,6 +240,10 @@ function buildHeadTags(page, worbData) {
   const canonicalUrl = `${SITE_ORIGIN}${page.path}`;
   const title = escapeAttr(page.title);
   const description = escapeAttr(page.description);
+  const socialImage =
+    page.id === 'the-product'
+      ? `${SITE_ORIGIN}/assets/aistudio/image_82432ff9.png`
+      : SOCIAL_IMAGE;
   const jsonLdScript = worbData
     ? `\n    <script id="worb-page-jsonld" type="application/ld+json">${escapeJsonLd(buildPageJsonLd(page, worbData))}</script>`
     : '';
@@ -216,9 +258,9 @@ function buildHeadTags(page, worbData) {
     <meta property="og:description" content="${description}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${canonicalUrl}" />
-    <meta property="og:image" content="${SOCIAL_IMAGE}" />
+    <meta property="og:image" content="${socialImage}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="${SOCIAL_IMAGE}" />
+    <meta name="twitter:image" content="${socialImage}" />
     <meta name="theme-color" content="#06184c" />
     <link
       rel="icon"
@@ -296,10 +338,35 @@ function buildStaticPageShell(page, worbData) {
       ? `Project WoRB <span class="sr-only">- The Home of WoRB</span>`
       : escapeHtml(page.title);
 
+  const buildStaticTheProductMainHtml = () => {
+    const product = worbData.WORB_PROJECTS.find((p) => p.id === 'the-product');
+    const paragraphsHtml = (product?.synopsis ?? page.description)
+      .split('\n\n')
+      .map((paragraph) => `<p class="text-neutral-100 max-w-[66ch] mt-0 mb-4">${escapeHtml(paragraph)}</p>`)
+      .join('\n        ');
+    return `<main class="flex-1 bg-[#041138] text-white">
+      <section aria-labelledby="the-product-title" class="max-w-[1140px] mx-auto px-5 py-12">
+        <p class="text-sm text-[#a9c7ff] mt-0 mb-2">Flagship Webcomic · Satirical Science Fiction · Story &amp; Illustrations by Rohan Baldua</p>
+        <h1 id="the-product-title" class="text-white mt-0 mb-6">The Product</h1>
+        <img src="/assets/aistudio/image_82432ff9.png" alt="Charley B'wincha riding an airborne rocket engine with Clover beside her across a bright blue sky with clouds" width="2732" height="2048" class="block w-full max-w-[780px] h-auto rounded-[16px] border-2 border-white mb-8" />
+        ${paragraphsHtml}
+        <p class="m-0">
+          <a href="/projects" class="text-white underline">Back to Projects</a>
+          &middot;
+          <a href="/gallery" class="text-white underline">Explore the WoRB Gallery</a>
+          &middot;
+          <a href="/about" class="text-white underline">Read the Atary Case Study</a>
+        </p>
+      </section>
+    </main>`;
+  };
+
   const mainContent =
     page.id === 'gallery'
       ? buildStaticGalleryMainHtml(worbData)
-      : `<main class="flex-1 bg-[#041138] text-white">
+      : page.id === 'the-product'
+        ? buildStaticTheProductMainHtml()
+        : `<main class="flex-1 bg-[#041138] text-white">
       <section class="max-w-[1140px] mx-auto px-5 py-12">
         <h1 class="text-white mt-0 mb-4">${headingHtml}</h1>
         <p class="text-neutral-100 max-w-[66ch] mt-0 mb-6">${escapeHtml(page.description)}</p>
@@ -541,13 +608,21 @@ const pageImageMap = {
     }),
     ...collectImagesFromFile('src/views/ProjectsView.tsx').map((loc) => ({ loc, title: 'Project WoRB Showcase' })),
   ],
-  'the-product': worbData.WORB_PROJECTS.filter((proj) => proj.id === 'the-product').flatMap((proj) => {
-    const list = [{ loc: proj.image, title: proj.title }];
-    if (proj.posterImage) {
-      list.push({ loc: proj.posterImage, title: `${proj.title} Poster` });
-    }
-    return list;
-  }),
+  'the-product': [
+    { loc: '/assets/aistudio/image_82432ff9.png', title: "The Product — Charley B'wincha & Clover Key Hero Art" },
+    ...worbData.WORB_PROJECTS.filter((proj) => proj.id === 'the-product').flatMap((proj) => {
+      const list = [{ loc: proj.image, title: proj.title }];
+      if (proj.posterImage) {
+        list.push({ loc: proj.posterImage, title: `${proj.title} Poster` });
+      }
+      return list;
+    }),
+    { loc: '/assets/aistudio/Office_Interior_331b05ec.jpg', title: 'Synworld Office Interior' },
+    { loc: '/assets/aistudio/Untitled_-_17_July_2026_20.48.29_30c17cb1.png', title: 'WoRB Lineup #1' },
+    { loc: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png', title: 'Anantha Aerodistrict' },
+    { loc: '/assets/aistudio/Untitled_-_1_October_2024_21.28.27_98418ab0.png', title: 'Official Flag of Roahnland' },
+    { loc: '/assets/aistudio/Untitled_-_3_October_2024_19.53_895c1842.jpg', title: 'Roahnland Passport' },
+  ],
   gallery: [
     ...worbData.WORB_GALLERY_ITEMS.map((item) => ({ loc: item.src, title: item.alt })),
     ...collectImagesFromFile('src/views/GalleryView.tsx').map((loc) => ({ loc, title: 'WoRB Gallery Hero' })),
@@ -590,8 +665,13 @@ for (const page of PAGES) {
   const uniqueImages = [];
   for (const img of pageImageMap[page.id] || []) {
     if (!img.loc || seenLocs.has(img.loc)) continue;
-    const diskPath = path.join(rootDir, img.loc.replace(/^\//, ''));
-    if (!fs.existsSync(diskPath) || !fs.statSync(diskPath).isFile()) continue;
+    const relPath = img.loc.replace(/^\//, '');
+    const rootDiskPath = path.join(rootDir, relPath);
+    const publicDiskPath = path.join(rootDir, 'public', relPath);
+    const exists =
+      (fs.existsSync(rootDiskPath) && fs.statSync(rootDiskPath).isFile()) ||
+      (fs.existsSync(publicDiskPath) && fs.statSync(publicDiskPath).isFile());
+    if (!exists) continue;
     seenLocs.add(img.loc);
     uniqueImages.push(img);
   }

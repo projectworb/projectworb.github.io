@@ -3,9 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://projectworb.com/projects/the-product</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/image_82432ff9.png</image:loc>
+      <image:title>The Product — Charley B&apos;wincha &amp; Clover Key Hero Art</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://projectworb.com/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png</image:loc>
       <image:title>The Product</image:title>
@@ -13,6 +17,26 @@
     <image:image>
       <image:loc>https://projectworb.com/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png</image:loc>
       <image:title>The Product Poster</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Office_Interior_331b05ec.jpg</image:loc>
+      <image:title>Synworld Office Interior</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Untitled_-_17_July_2026_20.48.29_30c17cb1.png</image:loc>
+      <image:title>WoRB Lineup #1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png</image:loc>
+      <image:title>Anantha Aerodistrict</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Untitled_-_1_October_2024_21.28.27_98418ab0.png</image:loc>
+      <image:title>Official Flag of Roahnland</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://projectworb.com/assets/aistudio/Untitled_-_3_October_2024_19.53_895c1842.jpg</image:loc>
+      <image:title>Roahnland Passport</image:title>
     </image:image>
   </url>
 </urlset>

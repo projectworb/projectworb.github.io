@@ -19,6 +19,7 @@ import { HomeView } from './views/HomeView';
 import { PrivacyView } from './views/PrivacyView';
 import { ProjectsView } from './views/ProjectsView';
 import { RoadmapView } from './views/RoadmapView';
+import { TheProductView } from './views/TheProductView';
 
 function isFileProtocol(): boolean {
   return window.location.protocol === 'file:';
@@ -62,8 +63,41 @@ function parseRouteFromLocation(): RouteId {
   return 'home';
 }
 
+function parseProjectSlugFromLocation(): string | null {
+  if (isFileProtocol()) {
+    const hashRaw = window.location.hash.replace('#', '').toLowerCase();
+    if (hashRaw.startsWith('projects/')) {
+      const slug = hashRaw.slice('projects/'.length);
+      if (WORB_PROJECTS.some((project) => project.id === slug)) {
+        return slug;
+      }
+    }
+    return null;
+  }
+
+  const cleanPath = window.location.pathname
+    .replace(/\/index\.html$/i, '')
+    .replace(/^\/+|\/+$/g, '')
+    .toLowerCase();
+  if (cleanPath.startsWith('projects/')) {
+    const slug = cleanPath.slice('projects/'.length);
+    if (WORB_PROJECTS.some((project) => project.id === slug)) {
+      return slug;
+    }
+  }
+
+  const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
+  if (projectParam && WORB_PROJECTS.some((project) => project.id === projectParam)) {
+    return projectParam;
+  }
+  return null;
+}
+
 export default function App() {
   const [activeRoute, setActiveRoute] = useState<RouteId>(() => parseRouteFromLocation());
+  const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(() =>
+    parseProjectSlugFromLocation()
+  );
   const [messageDraft, setMessageDraft] = useState<string>('');
   const [focusMessageTrigger, setFocusMessageTrigger] = useState<number>(0);
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
@@ -73,17 +107,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const cleanPath = window.location.pathname
-      .replace(/\/index\.html$/i, '')
-      .replace(/^\/+|\/+$/g, '')
-      .toLowerCase();
-    const pathProjectSlug = cleanPath.startsWith('projects/')
-      ? cleanPath.slice('projects/'.length)
-      : '';
-    const projectParam = new URLSearchParams(window.location.search).get('project')?.toLowerCase();
-    const activeProjectSlug = pathProjectSlug || projectParam;
-    syncDocumentMeta(activeRoute, activeProjectSlug);
-  }, [activeRoute]);
+    syncDocumentMeta(activeRoute, activeRoute === 'projects' ? activeProjectSlug : null);
+  }, [activeRoute, activeProjectSlug]);
 
   useEffect(() => {
     if (isFileProtocol()) return;
@@ -102,6 +127,7 @@ export default function App() {
   const navigateTo = useCallback((route: RouteId, pushHistory = true) => {
     const nextRoute = VALID_ROUTES.includes(route) ? route : 'home';
     setActiveRoute(nextRoute);
+    setActiveProjectSlug(null);
 
     if (pushHistory) {
       if (isFileProtocol()) {
@@ -130,9 +156,42 @@ export default function App() {
     });
   }, []);
 
+  const openProjectPage = useCallback((projectId: string) => {
+    const normalizedId = projectId.toLowerCase();
+    if (!WORB_PROJECTS.some((project) => project.id === normalizedId)) {
+      navigateTo('projects');
+      return;
+    }
+
+    setActiveRoute('projects');
+    setActiveProjectSlug(normalizedId);
+
+    if (isFileProtocol()) {
+      window.location.hash = `projects/${normalizedId}`;
+    } else {
+      const nextPath = `/projects/${normalizedId}`;
+      const normalizedCurrent =
+        window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
+      if (normalizedCurrent !== nextPath || window.location.search || window.location.hash) {
+        try {
+          window.history.pushState(null, '', nextPath);
+        } catch {
+          window.location.assign(nextPath);
+        }
+      }
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [navigateTo]);
+
   useEffect(() => {
     function handleLocationChange() {
       setActiveRoute(parseRouteFromLocation());
+      setActiveProjectSlug(parseProjectSlugFromLocation());
     }
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
@@ -219,7 +278,18 @@ export default function App() {
           <main className="flex-1 overflow-x-clip">
             {activeRoute === 'home' && <HomeView onNavigate={(route) => navigateTo(route)} />}
             {activeRoute === 'about' && <AboutView onNavigate={(route) => navigateTo(route)} />}
-            {activeRoute === 'projects' && <ProjectsView onNavigate={(route) => navigateTo(route)} />}
+            {activeRoute === 'projects' &&
+              (activeProjectSlug === 'the-product' ? (
+                <TheProductView
+                  onNavigate={(route) => navigateTo(route)}
+                  onBackToProjects={() => navigateTo('projects')}
+                />
+              ) : (
+                <ProjectsView
+                  onNavigate={(route) => navigateTo(route)}
+                  onOpenProject={openProjectPage}
+                />
+              ))}
             {activeRoute === 'gallery' && <GalleryView onNavigate={(route) => navigateTo(route)} />}
             {activeRoute === 'roadmap' && <RoadmapView onNavigate={(route) => navigateTo(route)} />}
             {activeRoute === 'donate' && <DonateView onNavigate={(route) => navigateTo(route)} />}

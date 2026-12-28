@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { AtaryInfoDot } from '../components/AtaryProfile';
-import { getModalCardMotion } from '../components/CardMotion';
+import {
+  EbookReaderData,
+  EbookReaderModal,
+  EbookReaderSurface,
+} from '../components/EbookReader';
 import { Panel, PlainList } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { PageBand, WaveDivider } from '../components/SectionDivider';
@@ -23,7 +27,20 @@ interface PdfModalState {
   pageIndex: number;
 }
 
-const MODAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+function dossierToEbook(dossier: RoadmapDossier): EbookReaderData {
+  return {
+    id: dossier.id,
+    code: `${dossier.code} · ${dossier.phaseLabel}`,
+    title: dossier.title,
+    subtitle: dossier.subtitle,
+    slides: dossier.slides,
+    pdfUrl: dossier.pdfUrl,
+    pdfDownloadName: dossier.pdfDownloadName,
+    orientation: 'landscape',
+    coverSolo: true,
+    pageAltPrefix: `${dossier.title} — ${dossier.phaseLabel}`,
+  };
+}
 
 export function RoadmapView({ onNavigate }: RoadmapViewProps) {
   const [selectedDossierId, setSelectedDossierId] = useState<string>(ROADMAP_DOSSIERS[0].id);
@@ -52,35 +69,6 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
   function openPdfViewer(dossier: RoadmapDossier, startPage = 0) {
     setPdfModal({ dossier, pageIndex: startPage });
   }
-
-  function stepModalSlide(direction: -1 | 1) {
-    setPdfModal((prev) => {
-      if (!prev) return prev;
-      const total = prev.dossier.slides.length;
-      const next = (prev.pageIndex + direction + total) % total;
-      return { ...prev, pageIndex: next };
-    });
-  }
-
-  function stepInlineSlide(direction: -1 | 1) {
-    const total = activeDossier.slides.length;
-    setInlineSlideIndex((prev) => (prev + direction + total) % total);
-  }
-
-  useEffect(() => {
-    if (!pdfModal) return;
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        setPdfModal(null);
-      } else if (e.key === 'ArrowRight') {
-        stepModalSlide(1);
-      } else if (e.key === 'ArrowLeft') {
-        stepModalSlide(-1);
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [pdfModal]);
 
   function handleSelectDossier(
     dossierId: string,
@@ -334,7 +322,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                         onClick={() => openPdfViewer(dossier, 0)}
                         className="font-display text-base bg-white text-[#06184c] border-2 border-[#06184c] rounded-[9px] px-4 py-2 cursor-pointer whitespace-nowrap shrink-0 hover:bg-[#dce6ff] transition-colors duration-150"
                       >
-                        View PDF Slides ({dossier.pageCount})
+                        Read Ebook ({dossier.pageCount})
                       </button>
                     </div>
                   </article>
@@ -401,7 +389,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                         : 'bg-transparent text-[#06184c] hover:bg-white/60'
                     }`}
                   >
-                    PDF Slide Deck ({activeDossier.pageCount})
+                    Two-Page Ebook ({activeDossier.pageCount})
                   </button>
                 </div>
               </div>
@@ -432,7 +420,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
                       onClick={() => openPdfViewer(activeDossier, inlineSlideIndex)}
                       className="font-display text-[1.08rem] bg-[#002e8b] text-white border-2 border-[#06184c] rounded-[10px] shadow-[3px_3px_0_#06184c] px-5 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#0a3ea8] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#06184c]"
                     >
-                      Open Fullscreen PDF Deck
+                      Open Two-Page Ebook
                     </button>
                     <a
                       href={activeDossier.pdfUrl}
@@ -472,71 +460,14 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
 
               {readerMode === 'slides' ? (
                 <div className="pt-7">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => stepInlineSlide(-1)}
-                        className="font-display text-base bg-[#eef3ff] text-[#002e8b] border-2 border-[#3868d6] rounded-[9px] px-4 py-1.5 cursor-pointer whitespace-nowrap shrink-0 hover:bg-[#002e8b] hover:text-white hover:border-[#06184c] transition-colors"
-                      >
-                        &larr; Prev Slide
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => stepInlineSlide(1)}
-                        className="font-display text-base bg-[#eef3ff] text-[#002e8b] border-2 border-[#3868d6] rounded-[9px] px-4 py-1.5 cursor-pointer whitespace-nowrap shrink-0 hover:bg-[#002e8b] hover:text-white hover:border-[#06184c] transition-colors"
-                      >
-                        Next Slide &rarr;
-                      </button>
-                    </div>
-
-                    <div className="font-display text-base text-[#06184c] tabular-nums">
-                      Page {inlineSlideIndex + 1} / {activeDossier.slides.length}
-                    </div>
-                  </div>
-
-                  <div className="rounded-[14px] overflow-hidden border-2 border-[#06184c] bg-[#14042e] mb-4">
-                    <img
-                      src={activeDossier.slides[inlineSlideIndex]}
-                      alt={`${activeDossier.title} — Slide ${inlineSlideIndex + 1} of ${activeDossier.slides.length}`}
-                      referrerPolicy="no-referrer"
-                      className="block w-full aspect-[16/9] object-contain bg-[#14042e]"
+                  <div className="rounded-[14px] overflow-hidden border-2 border-[#06184c] shadow-[5px_5px_0_#002e8b] bg-white">
+                    <EbookReaderSurface
+                      book={dossierToEbook(activeDossier)}
+                      initialPage={inlineSlideIndex}
+                      variant="inline"
+                      onPageChange={setInlineSlideIndex}
+                      onOpenFullscreen={(pageIndex) => openPdfViewer(activeDossier, pageIndex)}
                     />
-                  </div>
-
-                  <div
-                    className="flex items-center gap-2.5 overflow-x-auto pb-2"
-                    aria-label="Slide thumbnails"
-                  >
-                    {activeDossier.slides.map((slideUrl, idx) => {
-                      const isCurrentSlide = idx === inlineSlideIndex;
-                      return (
-                        <button
-                          key={slideUrl}
-                          type="button"
-                          onClick={() => setInlineSlideIndex(idx)}
-                          aria-label={`Go to slide ${idx + 1}`}
-                          aria-current={isCurrentSlide ? 'true' : undefined}
-                          className={`relative shrink-0 w-28 sm:w-32 rounded-[8px] overflow-hidden border-2 cursor-pointer p-0 transition-all ${
-                            isCurrentSlide
-                              ? 'border-[#002e8b] ring-2 ring-[#002e8b] opacity-100'
-                              : 'border-[#3868d6]/40 opacity-75 hover:opacity-100 hover:border-[#002e8b]'
-                          }`}
-                        >
-                          <img
-                            src={slideUrl}
-                            alt={`Thumbnail for slide ${idx + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                            referrerPolicy="no-referrer"
-                            className="block w-full aspect-[16/9] object-cover"
-                          />
-                          <span className="absolute bottom-1 right-1 bg-[#020922]/85 text-white text-[11px] font-bold px-1.5 py-0.5 rounded tabular-nums">
-                            {idx + 1}
-                          </span>
-                        </button>
-                      );
-                    })}
                   </div>
                 </div>
               ) : (
@@ -629,7 +560,7 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
               <h3 className="text-[1.4rem] text-[#06184c] mt-0 mb-2">Phase 1: Consolidation</h3>
               <p className="text-sm leading-[1.6] text-[#1e356d] m-0">
                 Launch <em>The Product</em> &amp; <em>The Synworld Office</em>, execute Operation
-                Brightstorm™, publish the WoRB Database, and spark grassroots outreach.
+                Brightstorm™, publish the WoRB encyclopedia, and spark grassroots outreach.
               </p>
             </Panel>
           </Reveal>
@@ -696,129 +627,14 @@ export function RoadmapView({ onNavigate }: RoadmapViewProps) {
         </Reveal>
       </PageBand>
 
-      {/* Interactive PDF Slide Deck Modal */}
+      {/* Interactive Two-Page PDF Ebook Modal */}
       <AnimatePresence>
         {pdfModal && (
-          <motion.div
-            key={pdfModal.dossier.id}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="pdf-dossier-modal-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: MODAL_EASE }}
-            className="fixed inset-0 z-50 bg-[#020922]/88 backdrop-blur-sm p-3 sm:p-5 flex items-center justify-center overflow-y-auto [perspective:1400px]"
-            onClick={() => setPdfModal(null)}
-          >
-            <motion.div
-              {...getModalCardMotion(prefersReducedMotion)}
-              className="w-full max-w-[1060px] bg-white text-[#06184c] border-[3px] border-[#06184c] rounded-[20px] shadow-[10px_10px_0_#002e8b] overflow-hidden my-auto will-change-transform [transform-style:preserve-3d]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="px-5 py-3.5 border-b-2 border-[#06184c] bg-[#eef3ff] flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="text-xs tracking-[0.03em] text-[#0a3ea8] font-bold tabular-nums">
-                    {pdfModal.dossier.code} · {pdfModal.dossier.phaseLabel} · Slide{' '}
-                    {pdfModal.pageIndex + 1} / {pdfModal.dossier.slides.length}
-                  </div>
-                  <h3
-                    id="pdf-dossier-modal-title"
-                    className="font-display text-xl sm:text-2xl text-[#06184c] m-0"
-                  >
-                    {pdfModal.dossier.title}
-                  </h3>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <a
-                    href={pdfModal.dossier.pdfUrl}
-                    download={pdfModal.dossier.pdfDownloadName}
-                    className="font-display text-sm sm:text-base bg-[#002e8b] text-white border-2 border-[#06184c] rounded-[8px] px-4 py-1.5 no-underline whitespace-nowrap shrink-0 shadow-[2px_2px_0_#06184c] hover:bg-[#0a3ea8] transition-colors"
-                  >
-                    Download PDF
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setPdfModal(null)}
-                    aria-label="Close PDF dossier viewer"
-                    className="font-display text-sm sm:text-base bg-white text-[#06184c] border-2 border-[#06184c] rounded-[8px] px-3.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 shadow-[2px_2px_0_#06184c] hover:bg-[#dce6ff] transition-colors"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative bg-[#14042e] border-b-2 border-[#06184c] flex items-center justify-center">
-                <img
-                  src={pdfModal.dossier.slides[pdfModal.pageIndex]}
-                  alt={`${pdfModal.dossier.title} — Page ${pdfModal.pageIndex + 1} of ${pdfModal.dossier.slides.length}`}
-                  referrerPolicy="no-referrer"
-                  className="block w-full max-h-[66svh] aspect-[16/9] object-contain"
-                />
-              </div>
-
-              <div className="px-5 py-3 bg-white border-b border-[#3868d6]/25 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => stepModalSlide(-1)}
-                    className="font-display text-base bg-[#eef3ff] text-[#002e8b] border-2 border-[#3868d6] rounded-[9px] px-4 py-1.5 cursor-pointer whitespace-nowrap shrink-0 hover:bg-[#002e8b] hover:text-white hover:border-[#06184c] transition-colors"
-                  >
-                    &larr; Previous
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepModalSlide(1)}
-                    className="font-display text-base bg-[#eef3ff] text-[#002e8b] border-2 border-[#3868d6] rounded-[9px] px-4 py-1.5 cursor-pointer whitespace-nowrap shrink-0 hover:bg-[#002e8b] hover:text-white hover:border-[#06184c] transition-colors"
-                  >
-                    Next &rarr;
-                  </button>
-                </div>
-
-                <span className="font-display text-sm sm:text-base text-[#0a3ea8] tabular-nums">
-                  Slide {pdfModal.pageIndex + 1} / {pdfModal.dossier.slides.length}
-                </span>
-              </div>
-
-              <div
-                className="px-5 py-3 bg-[#f4f7ff] flex items-center gap-2.5 overflow-x-auto"
-                aria-label="Dossier page selector"
-              >
-                {pdfModal.dossier.slides.map((slideUrl, idx) => {
-                  const isCurrent = idx === pdfModal.pageIndex;
-                  return (
-                    <button
-                      key={slideUrl}
-                      type="button"
-                      onClick={() =>
-                        setPdfModal((prev) => (prev ? { ...prev, pageIndex: idx } : prev))
-                      }
-                      aria-label={`View page ${idx + 1}`}
-                      aria-current={isCurrent ? 'true' : undefined}
-                      className={`relative shrink-0 w-24 sm:w-28 rounded-[8px] overflow-hidden border-2 cursor-pointer p-0 transition-all ${
-                        isCurrent
-                          ? 'border-[#002e8b] ring-2 ring-[#002e8b] opacity-100'
-                          : 'border-[#3868d6]/40 opacity-70 hover:opacity-100 hover:border-[#002e8b]'
-                      }`}
-                    >
-                      <img
-                        src={slideUrl}
-                        alt={`Page ${idx + 1} thumbnail`}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="block w-full aspect-[16/9] object-cover"
-                      />
-                      <span className="absolute bottom-1 right-1 bg-[#020922]/85 text-white text-[11px] font-bold px-1.5 py-0.5 rounded tabular-nums">
-                        {idx + 1}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </motion.div>
+          <EbookReaderModal
+            book={dossierToEbook(pdfModal.dossier)}
+            initialPage={pdfModal.pageIndex}
+            onClose={() => setPdfModal(null)}
+          />
         )}
       </AnimatePresence>
     </section>

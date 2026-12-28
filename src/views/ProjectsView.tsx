@@ -20,6 +20,7 @@ import {
 
 interface ProjectsViewProps {
   onNavigate: (route: RouteId) => void;
+  onOpenProject?: (projectId: string) => void;
 }
 
 const PREVIEW_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -53,11 +54,12 @@ function readInitialProjectFromLocation(): WorbProject | null {
   return WORB_PROJECTS.find((project) => project.id === targetSlug) ?? null;
 }
 
-export function ProjectsView({ onNavigate }: ProjectsViewProps) {
+export function ProjectsView({ onNavigate, onOpenProject }: ProjectsViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
-  const [inspectedProject, setInspectedProject] = useState<WorbProject | null>(() =>
-    readInitialProjectFromLocation()
-  );
+  const [inspectedProject, setInspectedProject] = useState<WorbProject | null>(() => {
+    const initial = readInitialProjectFromLocation();
+    return initial && initial.id === 'the-product' ? null : initial;
+  });
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement | null>(null);
 
@@ -75,6 +77,10 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
       : WORB_PROJECTS.filter((project) => project.category === selectedCategory);
 
   function openProjectModal(project: WorbProject) {
+    if (project.id === 'the-product' && onOpenProject) {
+      onOpenProject(project.id);
+      return;
+    }
     setInspectedProject(project);
     syncUrlProjectParam(project.id);
   }
@@ -173,13 +179,19 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
 
               <Reveal direction="up" distance={16} delay={0.14} mode="mount">
                 <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => openProjectModal(WORB_PROJECTS[0])}
-                    className="font-display text-[1.2rem] bg-[#0a3ea8] text-[#eef3ff] border-2 border-[#3868d6] rounded-[10px] shadow-[4px_4px_0_#020922] px-6 py-3 cursor-pointer whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#154ec4] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#020922]"
+                  <a
+                    href="/projects/the-product"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                        return;
+                      }
+                      e.preventDefault();
+                      openProjectModal(WORB_PROJECTS[0]);
+                    }}
+                    className="inline-block font-display text-[1.2rem] bg-[#0a3ea8] text-[#eef3ff] border-2 border-[#3868d6] rounded-[10px] shadow-[4px_4px_0_#020922] px-6 py-3 no-underline cursor-pointer whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-[#154ec4] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#020922]"
                   >
-                    Preview The Product
-                  </button>
+                    Explore The Product
+                  </a>
                   <button
                     type="button"
                     onClick={scrollToCreations}
@@ -323,7 +335,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                       onClick={() => openProjectModal(project)}
                       className="font-display text-base bg-[#eef3ff] text-[#002e8b] border-2 border-[#3868d6] rounded-[9px] px-4 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#002e8b] hover:text-white hover:border-[#06184c]"
                     >
-                      Preview Story &amp; Art
+                      {project.id === 'the-product' ? 'Open Full Page →' : 'Preview Story & Art'}
                     </button>
                     <span className="text-xs text-[#1e356d] whitespace-nowrap shrink-0">
                       {project.entryPoint}
@@ -434,7 +446,7 @@ export function ProjectsView({ onNavigate }: ProjectsViewProps) {
                   }}
                   className="font-display text-base text-[#002e8b] underline decoration-[#3868d6]/70 decoration-2 underline-offset-4 hover:text-[#06184c] whitespace-nowrap"
                 >
-                  Open The Product preview
+                  Open The Product page
                 </a>
               </div>
             </Panel>

@@ -116,6 +116,17 @@ export function syncDocumentMeta(route: RouteId, projectSlug?: string | null): v
 
   const canonicalEl = document.querySelector('link[rel="canonical"]');
   if (canonicalEl) canonicalEl.setAttribute('href', meta.canonicalUrl);
+
+  const imageUrl =
+    route === 'projects' && normalizedSlug === 'the-product'
+      ? `${SITE_ORIGIN}/assets/aistudio/image_82432ff9.png`
+      : `${SITE_ORIGIN}/assets/aistudio/image_207fe95b.png`;
+
+  const ogImageEl = document.querySelector('meta[property="og:image"]');
+  if (ogImageEl) ogImageEl.setAttribute('content', imageUrl);
+
+  const twitterImageEl = document.querySelector('meta[name="twitter:image"]');
+  if (twitterImageEl) twitterImageEl.setAttribute('content', imageUrl);
 }
 
 export function handleSpaClick(
@@ -157,6 +168,101 @@ function buildDossierSlides(folder: string, count: number): string[] {
     return `/assets/aistudio/dossiers/${folder}/page-${pageNum}.jpg`;
   });
 }
+
+function buildComicPages(folder: string, count: number): string[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const pageNum = String(idx + 1).padStart(2, '0');
+    return `/assets/aistudio/comics/${folder}/page-${pageNum}.jpg`;
+  });
+}
+
+export interface ComicIssue {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  pageCount: number;
+  pdfUrl: string;
+  pdfDownloadName: string;
+  slides: string[];
+  coverImage: string;
+  contentWarning: string;
+}
+
+export const THE_PRODUCT_ISSUES: ComicIssue[] = [
+  {
+    id: 'the-product-ep1-pt1',
+    code: 'Episode 1 · Part 1',
+    title: 'The Creation (Pt. 1)',
+    subtitle: 'Story and Illustrations by Rohan Baldua · Rotopia, April 2023',
+    summary:
+      'Opens in Rotopia inside Synworld Incorporation on Monday 17 April 2023, introducing Atary Niatzon, EO, Clover, Rosemary Sunshine, and Rajesh Mehta.',
+    pageCount: 27,
+    pdfUrl: '/assets/aistudio/Episode_1_The_Creation_Pt_1._f00b62be.pdf',
+    pdfDownloadName: 'The-Product-Episode-1-The-Creation-Pt-1.pdf',
+    slides: buildComicPages('the-product-ep1-pt1-v2', 27),
+    coverImage: '/assets/aistudio/comics/the-product-ep1-pt1-v2/page-01.jpg',
+    contentWarning:
+      'This may include strong language, graphic violence, and mature themes.',
+  },
+  {
+    id: 'the-product-ep2-pt2',
+    code: 'Episode 2 · Part 2',
+    title: 'The Creation (Pt. 2)',
+    subtitle: 'Story and Illustrations by Rohan Baldua · Synworld Incorporation',
+    summary:
+      'After an all-nighter at Synworld, Rosemary Sunshine and Rajesh Mehta unveil the first working prototype of ChatBot TPI to Atary—and EO warns them about the authorities.',
+    pageCount: 10,
+    pdfUrl: '/assets/aistudio/Episode_2_The_Creation_Pt_2._6fe0e72e.pdf',
+    pdfDownloadName: 'The-Product-Episode-2-The-Creation-Pt-2.pdf',
+    slides: buildComicPages('the-product-ep2-pt2', 10),
+    coverImage: '/assets/aistudio/comics/the-product-ep2-pt2/page-01.jpg',
+    contentWarning: 'This may include strong language and mature themes.',
+  },
+  {
+    id: 'the-product-ep3',
+    code: 'Episode 3',
+    title: 'It Gets Even Better',
+    subtitle: 'Story and Illustrations by Rohan Baldua · Synworld Incorporation',
+    summary:
+      'The next day, Atary tests ChatBot TPI with disastrous results—sparking an exploding desktop, a clash with Antoinette over the hacked bot, and rising tension over Roahnland’s hate-speech laws.',
+    pageCount: 15,
+    pdfUrl: '/assets/aistudio/Episode_3_It_Gets_Even_Better_04e59ab6.pdf',
+    pdfDownloadName: 'The-Product-Episode-3-It-Gets-Even-Better.pdf',
+    slides: buildComicPages('the-product-ep3-v2', 15),
+    coverImage: '/assets/aistudio/comics/the-product-ep3-v2/page-01.jpg',
+    contentWarning: 'This may include strong language, sensitive language, and mature themes.',
+  },
+  {
+    id: 'the-product-ep4',
+    code: 'Episode 4',
+    title: 'Hierarchy of Control',
+    subtitle: 'Story and Illustrations by Rohan Baldua · Synworld Incorporation',
+    summary:
+      'As ChatBot TPI compromises Synworld’s network, security officer Samuel confronts Atary, Antoinette traces the breach to online trolls, and a hallway safety poster inspires Atary’s drastic plan in the server room.',
+    pageCount: 21,
+    pdfUrl: '/assets/aistudio/Episode_4_Hierachy_of_Control_41f15f79.pdf',
+    pdfDownloadName: 'The-Product-Episode-4-Hierarchy-of-Control.pdf',
+    slides: buildComicPages('the-product-ep4', 21),
+    coverImage: '/assets/aistudio/comics/the-product-ep4/page-01.jpg',
+    contentWarning: 'This may include strong language, sensitive language, and mature themes.',
+  },
+  {
+    id: 'the-product-ep5',
+    code: 'Episode 5',
+    title: 'Murphy’s Law',
+    subtitle: 'Story and Illustrations by Rohan Baldua · Synworld Incorporation',
+    summary:
+      'Atary wipes Synworld’s servers to erase ChatBot TPI—only for EO to reveal the bot is back online across Roahnland just as S.Y.S.T.E.M.S. closes in on the building.',
+    pageCount: 14,
+    pdfUrl: '/assets/aistudio/Episode_5_Murphy_s_Law_51f50e8d.pdf',
+    pdfDownloadName: 'The-Product-Episode-5-Murphys-Law.pdf',
+    slides: buildComicPages('the-product-ep5', 14),
+    coverImage: '/assets/aistudio/comics/the-product-ep5/page-01.jpg',
+    contentWarning: 'This may include strong language, sensitive language, violence, and mature themes.',
+  },
+];
 
 export interface AtarySpot {
   x: number;
@@ -206,7 +312,7 @@ export const ROADMAP_DOSSIERS: RoadmapDossier[] = [
     coverHeight: 1080,
     atarySpot: { x: 28, y: 51 },
     summary:
-      'Defines WoRB’s “foundation era”—moving Project WoRB into the public eye through primary webcomics, the WoRB Database, centralised community moderation, and grassroots awareness.',
+      'Defines WoRB’s “foundation era”—moving Project WoRB into the public eye through primary webcomics, the WoRB encyclopedia, centralised community moderation, and grassroots awareness.',
     disclaimerNote:
       'Information in this dossier (published 12/11/2026) is not absolute and may be modified as circumstances evolve. Contact project.worb@gmail.com for enquiries.',
     sections: [
@@ -233,7 +339,7 @@ export const ROADMAP_DOSSIERS: RoadmapDossier[] = [
       },
       {
         heading: '1.3 Developing the Early Fanbase',
-        body: 'Launches the WoRB Database to clarify universe canon and sustain an ongoing creator-reader feedback loop ahead of expansion.',
+        body: 'Launches the WoRB encyclopedia to clarify universe canon and sustain an ongoing creator-reader feedback loop ahead of expansion.',
         points: [
           'Public reference access including the WoRB-CU Main Sequence Dossier, Character Bible, Appendices, and WoRcyGloBedia articles.',
         ],
@@ -251,7 +357,7 @@ export const ROADMAP_DOSSIERS: RoadmapDossier[] = [
       'Establish a dedicated Project WoRB bank account for organised funding',
       'Build consistent online presence (Website, Gallery, Patreon, Twitter, Instagram, YouTube)',
       'Continue and publish The Product and The Synworld Office on Webtoon & GlobalComix',
-      'Complete structural WoRB Database material to power a future WoRB Wiki',
+      'Complete structural WoRB encyclopedia material to power a future WoRB Wiki',
     ],
   },
   {

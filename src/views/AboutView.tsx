@@ -94,7 +94,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
               id="about-title"
               className="text-[clamp(2.1rem,4.4vw,3.35rem)] leading-[1.1] text-white text-balance max-w-[26ch] mx-auto mt-0 mb-4 drop-shadow-[0_3px_12px_rgba(65,18,0,0.45)]"
             >
-              We will be launching beta access to the WoRB Database
+              We will be launching beta access to the WoRB encyclopedia
             </h1>
           </Reveal>
           <Reveal direction="up" distance={18} delay={0.14} mode="mount">
@@ -305,7 +305,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
                 <p className="m-0">
                   That starts with turning a complex fictional universe into an approachable world
                   to step into—uniting our website, social and art channels, Discord community,
-                  real-world outreach, and structured companion lore inside the WoRB Database—while
+                  real-world outreach, and structured companion lore inside the WoRB encyclopedia—while
                   finishing and publishing core instalments led by{' '}
                   <em className="italic">The Product</em> and{' '}
                   <em className="italic">The Synworld Office</em>.
