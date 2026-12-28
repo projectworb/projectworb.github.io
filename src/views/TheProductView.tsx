@@ -97,8 +97,8 @@ const SHOWCASE_ARTWORKS: ProductArtwork[] = [
     subtitle: 'Futuristic Roahnland skyline & transit hub',
     src: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png',
     alt: 'Futuristic cityscape of Anantha Aerodistrict in Roahnland with high-speed rail at Anantha Central Station, aircraft, and sky-blue eagle banners',
-    width: 6140,
-    height: 4096,
+    width: 2400,
+    height: 1601,
   },
   {
     id: 'the-product-roahnland-flag',
@@ -515,7 +515,6 @@ export function TheProductView({ onNavigate, onBackToProjects }: TheProductViewP
                         <img
                           src={issue.coverImage}
                           alt={`Cover for The Product — ${issue.title}`}
-                          loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
                           className="block w-full aspect-[1191/1685] object-cover transition-transform duration-200 group-hover:scale-[1.03]"

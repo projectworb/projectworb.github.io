@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 export type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'none';
 
@@ -24,16 +24,19 @@ export function Reveal({
   className = '',
   children,
 }: RevealProps) {
+  const prefersReducedMotion = useReducedMotion();
   const offset = {
     x: direction === 'left' ? -distance : direction === 'right' ? distance : 0,
     y: direction === 'up' ? distance : direction === 'down' ? -distance : 0,
   };
 
-  const initial = { opacity: 0, x: offset.x, y: offset.y };
+  const initial = prefersReducedMotion
+    ? { opacity: 1, x: 0, y: 0 }
+    : { opacity: 0, x: offset.x, y: offset.y };
   const target = { opacity: 1, x: 0, y: 0 };
-  const transition = { duration, delay, ease: EASE };
+  const transition = prefersReducedMotion ? { duration: 0 } : { duration, delay, ease: EASE };
 
-  if (mode === 'mount') {
+  if (mode === 'mount' || prefersReducedMotion) {
     return (
       <motion.div
         initial={initial}
@@ -50,7 +53,7 @@ export function Reveal({
     <motion.div
       initial={initial}
       whileInView={target}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={transition}
       className={className}
     >

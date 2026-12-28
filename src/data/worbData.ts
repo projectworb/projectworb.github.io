@@ -1349,8 +1349,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '4 July 2026',
     src: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png',
     alt: 'Futuristic cityscape of Anantha Aerodistrict in Roahnland with high-speed rail at Anantha Central Station, aircraft, and sky-blue eagle banners',
-    width: 6140,
-    height: 4096,
+    width: 2400,
+    height: 1601,
   },
   {
     id: 'gallery-the-product-banner',
