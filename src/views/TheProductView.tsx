@@ -550,15 +550,20 @@ export function TheProductView({ onNavigate, onBackToProjects }: TheProductViewP
                         <p className="text-[0.95rem] leading-[1.6] text-[#1e356d] mt-0 mb-3">
                           {issue.summary}
                         </p>
-                        <p className="text-xs sm:text-[13px] font-bold text-[#b91c1c] flex items-start gap-1.5 m-0">
-                          <AlertTriangle
-                            className="w-4 h-4 shrink-0 mt-0.5 text-[#dc2626]"
-                            aria-hidden="true"
-                          />
-                          <span>
-                            Reader&rsquo;s Discretion Advised — {issue.contentWarning.replace(/^This may include\s+/i, '').replace(/\.$/, '')}
-                          </span>
-                        </p>
+                        {issue.contentWarning && (
+                          <p className="text-xs sm:text-[13px] font-bold text-[#b91c1c] flex items-start gap-1.5 m-0">
+                            <AlertTriangle
+                              className="w-4 h-4 shrink-0 mt-0.5 text-[#dc2626]"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              Reader&rsquo;s Discretion Advised —{' '}
+                              {issue.contentWarning
+                                .replace(/^This may include\s+/i, '')
+                                .replace(/\.$/, '')}
+                            </span>
+                          </p>
+                        )}
                       </div>
                     </div>
 

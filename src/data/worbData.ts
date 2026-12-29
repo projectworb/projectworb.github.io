@@ -187,7 +187,7 @@ export interface ComicIssue {
   pdfDownloadName: string;
   slides: string[];
   coverImage: string;
-  contentWarning: string;
+  contentWarning?: string;
 }
 
 export const THE_PRODUCT_ISSUES: ComicIssue[] = [
@@ -218,7 +218,6 @@ export const THE_PRODUCT_ISSUES: ComicIssue[] = [
     pdfDownloadName: 'The-Product-Episode-2-The-Creation-Pt-2.pdf',
     slides: buildComicPages('the-product-ep2-pt2', 10),
     coverImage: '/assets/aistudio/comics/the-product-ep2-pt2/page-01.jpg',
-    contentWarning: 'This may include strong language and mature themes.',
   },
   {
     id: 'the-product-ep3',
@@ -232,7 +231,6 @@ export const THE_PRODUCT_ISSUES: ComicIssue[] = [
     pdfDownloadName: 'The-Product-Episode-3-It-Gets-Even-Better.pdf',
     slides: buildComicPages('the-product-ep3-v2', 15),
     coverImage: '/assets/aistudio/comics/the-product-ep3-v2/page-01.jpg',
-    contentWarning: 'This may include strong language, sensitive language, and mature themes.',
   },
   {
     id: 'the-product-ep4',
@@ -246,7 +244,6 @@ export const THE_PRODUCT_ISSUES: ComicIssue[] = [
     pdfDownloadName: 'The-Product-Episode-4-Hierarchy-of-Control.pdf',
     slides: buildComicPages('the-product-ep4', 21),
     coverImage: '/assets/aistudio/comics/the-product-ep4/page-01.jpg',
-    contentWarning: 'This may include strong language, sensitive language, and mature themes.',
   },
   {
     id: 'the-product-ep5',
@@ -260,7 +257,6 @@ export const THE_PRODUCT_ISSUES: ComicIssue[] = [
     pdfDownloadName: 'The-Product-Episode-5-Murphys-Law.pdf',
     slides: buildComicPages('the-product-ep5', 14),
     coverImage: '/assets/aistudio/comics/the-product-ep5/page-01.jpg',
-    contentWarning: 'This may include strong language, sensitive language, violence, and mature themes.',
   },
 ];
 
