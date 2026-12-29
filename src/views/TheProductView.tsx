@@ -268,8 +268,19 @@ export function TheProductView({ onNavigate, onBackToProjects }: TheProductViewP
           style={prefersReducedMotion ? undefined : { y: heroBgY }}
           className={`pointer-events-none absolute ${
             prefersReducedMotion ? 'inset-0' : 'top-0 -bottom-12 inset-x-0'
-          } bg-[url('/assets/aistudio/image_82432ff9.png')] bg-cover bg-[24%_22%] md:bg-[left_22%] will-change-transform`}
-        />
+          } will-change-transform`}
+        >
+          <img
+            src={HERO_ARTWORK.src}
+            alt=""
+            width={HERO_ARTWORK.width}
+            height={HERO_ARTWORK.height}
+            fetchPriority="high"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="block w-full h-full object-cover object-[24%_22%] md:object-[left_22%]"
+          />
+        </motion.div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,17,56,0.08)_0%,rgba(4,17,56,0.52)_58%,rgba(4,17,56,0.92)_100%)] md:bg-[linear-gradient(to_right,rgba(4,17,56,0.0)_0%,rgba(4,17,56,0.06)_44%,rgba(4,17,56,0.78)_66%,rgba(4,17,56,0.92)_100%)]"
@@ -686,7 +697,6 @@ export function TheProductView({ onNavigate, onBackToProjects }: TheProductViewP
                       alt={character.imageAlt}
                       width={character.imageWidth}
                       height={character.imageHeight}
-                      loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="block w-full aspect-[16/10] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
@@ -769,7 +779,6 @@ export function TheProductView({ onNavigate, onBackToProjects }: TheProductViewP
                       alt={art.alt}
                       width={art.width}
                       height={art.height}
-                      loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="block w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]"
