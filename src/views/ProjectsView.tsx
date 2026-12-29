@@ -359,8 +359,8 @@ export function ProjectsView({ onNavigate, onOpenProject }: ProjectsViewProps) {
                         <img
                           src="/assets/aistudio/Untitled_-_25_January_2026_22.37_dc296c26.jpg"
                           alt="WoRB Gallery artwork collage featuring Atary, Charley, and scenes across the WoRB Cartoon Universe"
-                          width={7000}
-                          height={4000}
+                          width={2200}
+                          height={1257}
                           referrerPolicy="no-referrer"
                           className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.02]"
                         />

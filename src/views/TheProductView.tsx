@@ -69,8 +69,8 @@ const SHOWCASE_ARTWORKS: ProductArtwork[] = [
     subtitle: 'Official webcomic banner · Story and Illustrations by Rohan Baldua',
     src: '/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png',
     alt: "The Product — Story and Illustrations by Rohan Baldua key visual featuring Charley B'wincha riding an airborne rocket engine with Clover",
-    width: 2732,
-    height: 2048,
+    width: 1800,
+    height: 1349,
   },
   {
     id: 'the-product-synworld-office',
@@ -97,8 +97,8 @@ const SHOWCASE_ARTWORKS: ProductArtwork[] = [
     subtitle: 'Futuristic Roahnland skyline & transit hub',
     src: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png',
     alt: 'Futuristic cityscape of Anantha Aerodistrict in Roahnland with high-speed rail at Anantha Central Station, aircraft, and sky-blue eagle banners',
-    width: 2400,
-    height: 1601,
+    width: 1800,
+    height: 1201,
   },
   {
     id: 'the-product-roahnland-flag',

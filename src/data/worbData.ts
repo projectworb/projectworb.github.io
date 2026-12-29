@@ -636,8 +636,8 @@ export const WORB_PROJECTS: WorbProject[] = [
     image: '/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png',
     imageAlt:
       'The Product — Story and Illustrations by The Master Himself, featuring Charley riding an airborne rocket engine against a bright blue sky',
-    imageWidth: 2732,
-    imageHeight: 2048,
+    imageWidth: 1800,
+    imageHeight: 1349,
     posterImage: '/assets/aistudio/PR_DUCT.pdf_1fa2f5be.png',
     posterAlt:
       'Official vertical cover poster for The Product webcomic by The Master Himself, featuring Charley riding a rocket, flying purple locomotives, a bearded diplomat, and the Synworld crew',
@@ -920,8 +920,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     creator: 'Rohan Baldua',
     src: '/assets/aistudio/image_207fe95b.png',
     alt: 'WoRB Cartoon Universe multi-panel showcase collage centered around the WoRB globe emblem',
-    width: 3840,
-    height: 2160,
+    width: 1920,
+    height: 1080,
     atarySpot: { x: 29, y: 73 },
   },
   {
@@ -953,8 +953,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '11 April 2026',
     src: '/assets/aistudio/Character_Ensemble_2bb3929e.png',
     alt: 'WoRB Lineup #2 — wide multi-panel character ensemble across colorful diagonal bands',
-    width: 8192,
-    height: 3000,
+    width: 2400,
+    height: 879,
     atarySpot: { x: 43, y: 68 },
   },
   {
@@ -1304,8 +1304,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '11 April 2026',
     src: '/assets/aistudio/Untitled_-_11_April_2026_22.35.40_6a618a72.png',
     alt: 'Cartoon traveler in a lavender coat and hat leaning on the wooden-deck railing of a ship gazing across the open sea',
-    width: 3000,
-    height: 2048,
+    width: 1800,
+    height: 1229,
   },
   {
     id: 'gallery-mar-1-2025',
@@ -1314,8 +1314,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '1 March 2025',
     src: '/assets/aistudio/Untitled_-_1_March_2025_18.15.37_ce36e12b.png',
     alt: 'Atary Niatzon in a navy coat and yellow scarf lying in the snow beside Charley Bwincha under falling winter snowflakes',
-    width: 3000,
-    height: 2048,
+    width: 1800,
+    height: 1229,
     atarySpot: { x: 25, y: 55 },
   },
   {
@@ -1326,8 +1326,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '5 April 2026',
     src: '/assets/aistudio/Untitled_-_5_April_2026_23.56.41_19242d2a.png',
     alt: 'WoRB Ensemble — vertical group portrait of Atary, Charley, Rajesh, Rosemary, Johannes, and Clover',
-    width: 2480,
-    height: 3508,
+    width: 1414,
+    height: 2000,
     atarySpot: { x: 51, y: 76 },
   },
   {
@@ -1338,8 +1338,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '25 January 2026',
     src: '/assets/aistudio/Untitled_-_25_January_2026_22.37_dc296c26.jpg',
     alt: 'WoRB Legacy Collage — wide black-backdrop WoRB Gallery showcase collage arranging fourteen key illustrations around Charley Bwincha, Clover, and +IUP lettering',
-    width: 7000,
-    height: 4000,
+    width: 2200,
+    height: 1257,
     atarySpot: { x: 47, y: 24 },
   },
   {
@@ -1349,8 +1349,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     date: '4 July 2026',
     src: '/assets/aistudio/Untitled_-_4_July_2026_22.06.04_dd6d0cec.png',
     alt: 'Futuristic cityscape of Anantha Aerodistrict in Roahnland with high-speed rail at Anantha Central Station, aircraft, and sky-blue eagle banners',
-    width: 2400,
-    height: 1601,
+    width: 1800,
+    height: 1201,
   },
   {
     id: 'gallery-the-product-banner',
@@ -1358,8 +1358,8 @@ export const WORB_GALLERY_ITEMS: GalleryItem[] = [
     creator: 'Rohan Baldua',
     src: '/assets/aistudio/Story_and_Illustrations_by_ROHAN_BALDUA_0626de8e.png',
     alt: 'The Product — Story and Illustrations by The Master Himself key visual',
-    width: 2732,
-    height: 2048,
+    width: 1800,
+    height: 1349,
   },
   {
     id: 'gallery-the-product-poster',

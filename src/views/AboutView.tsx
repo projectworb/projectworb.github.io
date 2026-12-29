@@ -228,8 +228,8 @@ export function AboutView({ onNavigate }: AboutViewProps) {
                     <img
                       src="/assets/aistudio/Untitled_-_5_April_2026_23.56.41_19242d2a.png"
                       alt="WoRB cast ensemble"
-                      width={2480}
-                      height={3508}
+                      width={1414}
+                      height={2000}
                       referrerPolicy="no-referrer"
                       className="block w-12 h-16 object-cover object-[50%_20%] select-none"
                     />
