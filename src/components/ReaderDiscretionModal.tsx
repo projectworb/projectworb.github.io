@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { WorbLogo } from './WorbLogo';
 import { getModalCardMotion } from './CardMotion';
+import { useBodyScrollLock } from '../utils/bodyScrollLock';
 
 interface ReaderDiscretionModalProps {
   episodeLabel: string;
@@ -22,10 +23,9 @@ export function ReaderDiscretionModal({
 }: ReaderDiscretionModalProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  useBodyScrollLock();
 
+  useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         onCancel();
@@ -33,7 +33,6 @@ export function ReaderDiscretionModal({
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [onCancel]);

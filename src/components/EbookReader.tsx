@@ -14,6 +14,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { getModalCardMotion } from './CardMotion';
+import { useBodyScrollLock } from '../utils/bodyScrollLock';
 
 export type EbookViewMode = 'spread' | 'single';
 export type EbookOrientation = 'portrait' | 'landscape';
@@ -683,13 +684,7 @@ export function EbookReaderModal({ book, initialPage = 0, onClose }: EbookReader
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, []);
+  useBodyScrollLock();
 
   useEffect(() => {
     function handleFsChange() {
