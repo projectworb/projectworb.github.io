@@ -185,7 +185,7 @@ export function AtaryProfileProvider({
     >
       {children}
 
-      {/* Global WoRB Character Profile Modal (All 6 Characters) */}
+      {/* Global WoRB Character Profile Modal */}
       <AnimatePresence>
         {activeCharacter && (
           <motion.div
@@ -231,9 +231,7 @@ export function AtaryProfileProvider({
 
               {/* Official Character Sheet / Artwork Preview */}
               <div
-                className={`${
-                  activeCharacter.id === 'atary-niatzon' ? 'bg-[#0044b5]' : 'bg-[#041138]'
-                } border-b-2 border-[#06184c]`}
+                className={`${activeCharacter.sheetBgClass ?? 'bg-[#041138]'} border-b-2 border-[#06184c]`}
               >
                 <img
                   src={activeCharacter.image}
@@ -241,7 +239,7 @@ export function AtaryProfileProvider({
                   width={activeCharacter.imageWidth}
                   height={activeCharacter.imageHeight}
                   referrerPolicy="no-referrer"
-                  className="block w-full h-auto max-h-[40vh] object-contain mx-auto"
+                  className="block w-full h-auto max-h-[46vh] object-contain mx-auto"
                 />
               </div>
 

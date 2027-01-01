@@ -122,9 +122,11 @@ const SHOWCASE_ARTWORKS: ProductArtwork[] = [
 
 const FEATURED_CAST_IDS: WorbCharacterId[] = [
   'atary-niatzon',
+  'antoinette',
   'charley',
-  'rajesh',
   'rosemary-sunshine',
+  'samuel-dong',
+  'rajesh',
   'clover',
 ];
 
@@ -695,7 +697,7 @@ export function TheProductView({ onNavigate, onBackToProjects }: TheProductViewP
                     type="button"
                     onClick={() => openCharacterProfile(character.id)}
                     aria-label={`Open profile dossier for ${character.name}`}
-                    className="group block w-full bg-[#eef3ff] border-b-2 border-[#002e8b] p-0 cursor-pointer overflow-hidden"
+                    className={`group block w-full ${character.sheetBgClass ?? 'bg-[#eef3ff]'} border-b-2 border-[#002e8b] p-0 cursor-pointer overflow-hidden`}
                   >
                     <img
                       src={character.image}
